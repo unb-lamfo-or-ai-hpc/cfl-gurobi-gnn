@@ -40,6 +40,7 @@ def policy():
         "transfer_subdirectory": "incoming",
         "home_root_outputs_allowed": False,
         "partition_scope": "one_explicit_partition_per_profile",
+        "python_isolated_mode_required": True,
         "profiles": PROFILES,
         "tasks": 1,
         "logical_CPUs": 64,

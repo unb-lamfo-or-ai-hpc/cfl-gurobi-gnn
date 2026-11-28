@@ -6,6 +6,33 @@ import os
 import site
 import sys
 
+from ..contract import require
+
+
+def isolation_evidence():
+    return {
+        "isolated": sys.flags.isolated,
+        "ignore_environment": sys.flags.ignore_environment,
+        "no_user_site": sys.flags.no_user_site,
+        "user_site_enabled": site.ENABLE_USER_SITE,
+    }
+
+
+def require_isolation_evidence(value):
+    require(
+        isinstance(value, dict)
+        and all(
+            type(value.get(name)) is int and value[name] == 1
+            for name in ("isolated", "ignore_environment", "no_user_site")
+        )
+        and value.get("user_site_enabled") is False,
+        "Production stages require python -I with the user site disabled",
+    )
+
+
+def require_isolated_runtime():
+    require_isolation_evidence(isolation_evidence())
+
 
 def environment_provenance(*, distributions=None, spec_finder=None):
     distributions = distributions or importlib.metadata.distributions
@@ -36,6 +63,7 @@ def environment_provenance(*, distributions=None, spec_finder=None):
         "python_executable": sys.executable,
         "python_prefix": sys.prefix,
         "python_base_prefix": sys.base_prefix,
+        "runtime_isolation": isolation_evidence(),
         "sys_path": list(sys.path),
         "user_site_enabled": site.ENABLE_USER_SITE,
         "user_site_directory": site.getusersitepackages(),

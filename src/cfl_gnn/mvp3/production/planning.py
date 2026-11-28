@@ -8,6 +8,7 @@ from pathlib import Path
 
 from ..contract import digest, load_json, require
 from ..journal import durable_json, file_sha256
+from .environment import require_isolation_evidence
 from .layout import DEFAULT_EXECUTION_ROOT, plan_paths, run_paths
 from .layout import execution_root as checked_root
 from .policy import PROFILES, ascii_path, policy, token
@@ -35,6 +36,9 @@ def make_plan(
     python = ascii_path(python, resolve_links=False)
     manifest = verify_bundle(bundle, manifest_sha256)
     discovery = load_json(discovery_path)
+    require_isolation_evidence(
+        discovery.get("environment_provenance", {}).get("runtime_isolation")
+    )
     require(
         discovery["source_commit"] == manifest["source_commit"]
         and Path(discovery["execution_root"]).resolve() == execution_root
@@ -140,6 +144,7 @@ def make_plan(
         path = output / f"{profile}.sbs"
         args = [
             str(python),
+            "-I",
             "-B",
             str(bundle / "scripts/mvp3/qualify_production.py"),
             "--bundle",

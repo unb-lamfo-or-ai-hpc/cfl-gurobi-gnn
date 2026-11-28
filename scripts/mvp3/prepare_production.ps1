@@ -16,7 +16,7 @@ $productionStart.UseShellExecute = $false
 $productionStart.WorkingDirectory = $productionRepo
 # ProcessStartInfo inherits the normal environment; only the child route changes.
 $productionStart.Environment['GRB_LICENSE_FILE'] = $LicenseFile
-foreach ($productionArgument in @('-B', $productionEntry, 'prepare', '--repository', $productionRepo, '--source-commit', $SourceCommit, '--ci-receipt', $CIReceipt, '--output', $Output, '--local-license-file', $LicenseFile)) {
+foreach ($productionArgument in @('-I', '-B', $productionEntry, 'prepare', '--repository', $productionRepo, '--source-commit', $SourceCommit, '--ci-receipt', $CIReceipt, '--output', $Output, '--local-license-file', $LicenseFile)) {
     [void]$productionStart.ArgumentList.Add($productionArgument)
 }
 $productionProcess = [System.Diagnostics.Process]::Start($productionStart)

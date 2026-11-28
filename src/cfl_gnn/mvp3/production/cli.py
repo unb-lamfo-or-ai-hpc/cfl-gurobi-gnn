@@ -7,6 +7,7 @@ from pathlib import Path
 
 from ..contract import require
 from .collection import collect
+from .environment import require_isolated_runtime
 from .inventory import discover
 from .layout import DEFAULT_EXECUTION_ROOT, run_paths
 from .layout import execution_root as checked_root
@@ -82,6 +83,7 @@ def main(argv=None):
                 args.local_license_file,
             )
         else:
+            require_isolated_runtime()
             root = checked_root(args.execution_root)
             require(
                 args.bundle and args.manifest_sha256,

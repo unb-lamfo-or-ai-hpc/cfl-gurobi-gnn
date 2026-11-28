@@ -19,6 +19,7 @@ from ..observer import NativeObserver, available
 from ..qualification import TINY_LP, safe_worker_error
 from .allocation import cgroup_memory, live_allocation
 from .collection import tiny_geometry
+from .environment import isolation_evidence, require_isolated_runtime
 from .inventory import bounded_read
 from .layout import plan_paths
 from .planning import load_plan
@@ -42,6 +43,7 @@ def task_ticks(proc="/proc/self/task"):
 
 
 def admission(plan, profile, runner=bounded_read):
+    require_isolated_runtime()
     require(platform.system() == "Linux", "Compute qualification is Linux/Slurm only")
     require(
         Path(sys.executable).absolute() == Path(plan["python"]).absolute()
@@ -67,6 +69,7 @@ def admission(plan, profile, runner=bounded_read):
 def probe(plan, profile, source_commit, *, api=None):
     """No primary model path exists in this interface; exactly one tiny optimize."""
     plan_paths(plan)
+    require_isolated_runtime()
     folder = ascii_path(plan["slots"][profile]["output"])
     allocation = admission(plan, profile)
     require(
@@ -195,6 +198,7 @@ def probe(plan, profile, source_commit, *, api=None):
                 "gurobi_version": list(api.gurobi.version()),
                 "python_executable": str(Path(sys.executable).absolute()),
                 "python_prefix": sys.prefix,
+                "runtime_isolation": isolation_evidence(),
                 "python_version": platform.python_version(),
                 "kernel_release": platform.release(),
                 "native_status": int(model.Status),
@@ -291,6 +295,7 @@ def worker(
         phase = "owned_probe_process"
         argv = [
             sys.executable,
+            "-I",
             "-B",
             str(Path(bundle) / "scripts/mvp3/qualify_production.py"),
             "--bundle",

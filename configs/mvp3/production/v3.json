@@ -31,6 +31,7 @@
       "memory_GiB": 384
     }
   },
+  "python_isolated_mode_required": true,
   "requested_GPUs": 0,
   "runtime_subdirectory": "runs",
   "schema_version": "mvp3-s2-production-v3",

@@ -10,9 +10,13 @@ The returned source7cc1ecb inventory completed without read-command errors and r
 
 The current generator correctly blocks proposal creation when gurobipy metadata differs from14.0.0. It must not be relaxed to accept13. Environment names are not version proof; duplicate metadata, search-path shadowing or changed installation remain possible explanations until provenance is inspected. The read-only provenance helper records Python prefixes/search paths, selected path environment variables, all visible gurobipy metadata installations and the module specification origin. It does not import the solver, query a native version, create Env or open a license. Native-version evidence remains explicitly unavailable at this stage. An author diagnostic can run that inspection in the already created dedicated run, without package installation or source replacement.
 
+The author's follow-up audit confirms shadowing: the user-site13.0.2 installation precedes the prefix's14.0.0 installation and supplies the module specification. A reinstall or removal is not the first response. Preserve both and use explicit `python -I -B` for production launchers, the Windows preparation child, Slurm jobs and owned probes. The portable entry deliberately inserts its reviewed source directory, so isolation does not require using the old installed CFL checkout. Discovery records isolation/user-site flags; plan admission requires isolated evidence, and native admission/closed-return collection verify that state again. Nonisolated calls or returns are rejected. GRB_LICENSE_FILE is not a Python search-path variable and remains explicitly passed to the worker.
+
+The next author check is metadata-only under -I: confirm the selected14.0.0 distribution/module origin, disabled user site and remaining dependency gaps without importing Gurobi, starting Env, reading a license or installing anything. A successful metadata check is not native DLL/license or compute-node qualification. Python's [isolated-mode documentation](https://docs.python.org/3.13/using/cmdline.html#cmdoption-I) describes the search-path and PYTHON-environment effects; it does not remove installed packages. Tests use real tiny child interpreters with invented user-site/PYTHONPATH shadow modules, never the solver.
+
 The scheduler inventory also shows separate Intel256/512 partitions. The former common-partition interface cannot represent those resources. V3 requires `--intel-256-partition` and `--intel-512-partition`, validates account/QOS/node membership independently for each, binds each slot to its partition and emits the corresponding SBATCH directive. Worker admission compares the actual partition to its own slot. Partition QOS metadata must not be substituted for the user's observed QOS association. Candidate state is a snapshot; actual resource qualification remains a separate compute-node gate.
 
-No environment is changed by this reconciliation. After provenance review, any proposed clean environment must use a new directory inside the dedicated project, with a concrete author CLI release, explicit dependencies and preserved logs; the original interpreter and historical environment remain untouched. A corrected environment then needs fresh exact-source discovery before native proposals. The two technical calls and all 177 scientific calls remain unreleased.
+No environment is changed by this reconciliation. If dependency preparation remains necessary after isolated inspection, any proposed supplementary environment must use a new directory inside the dedicated project, with a concrete author CLI release, explicit dependencies and preserved logs; the original interpreter and user site remain untouched. A corrected invocation/environment then needs fresh exact-source isolated discovery before native proposals. The two technical calls and all 177 scientific calls remain unreleased.
 
 ## Dedicated execution directory - author correction, 27 November 2026
 
@@ -51,7 +55,7 @@ The review handoff supplies a concrete source commit, portable archive, SHA256 v
 
 ```bash
 GRB_LICENSE_FILE=/home/vrrcelestino/cfl-gurobi-gnn/secrets/gurobi.lic \
-  /home/vrrcelestino/venv313_g14/bin/python -B \
+  /home/vrrcelestino/venv313_g14/bin/python -I -B \
   /home/vrrcelestino/cfl-gurobi-gnn-mvp30/runs/SOURCE/bundle/scripts/mvp3/qualify_production.py \
   --bundle /home/vrrcelestino/cfl-gurobi-gnn-mvp30/runs/SOURCE/bundle \
   --manifest-sha256 MANIFEST_SHA256 \

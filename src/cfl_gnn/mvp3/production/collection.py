@@ -11,6 +11,7 @@ from ..identity import model_identity
 from ..journal import durable_json, file_sha256
 from ..matrix import DescriptionMatrix
 from ..qualification import TINY_LP
+from .environment import require_isolation_evidence
 from .inventory import bounded_read
 from .layout import plan_paths
 from .policy import PROFILES, memory_bytes, technical_parameters
@@ -128,6 +129,7 @@ def collect(plan, output, runner=bounded_read):
                 "Native attempt binding changed",
             )
             native = attempt["native_result"]
+            require_isolation_evidence(native["native"].get("runtime_isolation"))
             require(
                 native["native"]["gurobi_version"] == [14, 0, 0], "Wrong native version"
             )

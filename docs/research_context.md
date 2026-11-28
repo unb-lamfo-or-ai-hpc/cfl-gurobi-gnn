@@ -1,5 +1,7 @@
 # MVP3 received discovery and environment admission - 28 November 2026
 
+The returned metadata-origin audit resolves the discrepancy: user-site13.0.2 shadows the prefix's installed14.0.0. Preserve both and isolate each production Python invocation with -I -B. Fresh isolation flags/user-site state are mandatory at discovery-to-plan and native-return admission; -I affects Python search/environment handling, while the explicit GRB_LICENSE_FILE path remains applicable. No SDK is imported or package installed by the proposed isolated metadata verification. Original prefix/user site and all S1 evidence remain historical and unchanged.
+
 The author returned the dedicated-root read-only inventory at source7cc1ecb. Names/sizes cover the 66 inputs and no Env/start/optimise/job is reported. The G14-named interpreter's distribution metadata says gurobipy13.0.2, with jsonschema/gurobi-logtools missing. Do not infer the actual loaded SDK version solely from that metadata or the environment name. Keep admission at14.0.0 and inspect module/distribution search paths without importing Gurobi or reading a license before proposing a separate isolated-environment CLI operation. Intel256 and Intel512 require distinct profile partitions; v3 adds per-slot partition binding and package-origin reporting. Original environments, license routing, installed source, historical packets and all S1 evidence remain unchanged; no merge or native/scientific release is granted by the returned inventory.
 
 # MVP3 execution-directory correction - 27 November 2026

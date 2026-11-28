@@ -30,7 +30,10 @@ from cfl_gnn.mvp3.production.allocation import (
 )
 from cfl_gnn.mvp3.production.cli import main as production_main
 from cfl_gnn.mvp3.production.collection import collect
-from cfl_gnn.mvp3.production.environment import environment_provenance
+from cfl_gnn.mvp3.production.environment import (
+    environment_provenance,
+    require_isolation_evidence,
+)
 from cfl_gnn.mvp3.production.handoff import write_handoff
 from cfl_gnn.mvp3.production.inventory import (
     bounded_read,
@@ -52,6 +55,13 @@ from cfl_gnn.mvp3.production.policy import (
 )
 from cfl_gnn.mvp3.production.release import prepare, verify_bundle
 from cfl_gnn.mvp3.production.worker import admission, probe
+
+ISOLATED = {
+    "isolated": 1,
+    "ignore_environment": 1,
+    "no_user_site": 1,
+    "user_site_enabled": False,
+}
 
 
 def node(name="n256", memory="250000"):
@@ -154,6 +164,7 @@ class ProductionTests(unittest.TestCase):
             "commands_failed": {},
             "created_utc": "2026-11-26T12:00:00+00:00",
             "package_versions": {"gurobipy": "14.0.0"},
+            "environment_provenance": {"runtime_isolation": dict(ISOLATED)},
             "license_file_exists": True,
             "license_file_path": str(license_file.resolve()),
             "python_executable": str(python),
@@ -218,6 +229,69 @@ class ProductionTests(unittest.TestCase):
         self.assertFalse(result["Env_or_optimize_called_by_audit"])
         self.assertIsNone(result["native_version"])
 
+    def test_runtime_isolation_evidence_rejects_user_site_or_missing_flags(self):
+        require_isolation_evidence(dict(ISOLATED))
+        for value in (
+            {},
+            {**ISOLATED, "isolated": 0},
+            {**ISOLATED, "user_site_enabled": True},
+        ):
+            with self.assertRaises(ContractError):
+                require_isolation_evidence(value)
+
+    def test_real_isolated_child_ignores_user_site_and_pythonpath_shadow_modules(self):
+        userbase = self.folder / "userbase"
+        injected = self.folder / "injected"
+        injected.mkdir()
+        (injected / "mvp3_forbidden_path.py").write_text(
+            "raise AssertionError('must not import')"
+        )
+        environ = {
+            **os.environ,
+            "PYTHONUSERBASE": str(userbase),
+            "PYTHONPATH": str(injected),
+        }
+        userdir = Path(
+            subprocess.check_output(
+                [
+                    sys.executable,
+                    "-B",
+                    "-c",
+                    "import site; print(site.getusersitepackages())",
+                ],
+                env=environ,
+                text=True,
+            ).strip()
+        )
+        self.assertTrue(userdir.resolve().is_relative_to(userbase.resolve()))
+        userdir.mkdir(parents=True)
+        (userdir / "mvp3_forbidden_user.py").write_text(
+            "raise AssertionError('must not import')"
+        )
+        query = "import json,sys,site,importlib.util; print(json.dumps(dict(isolated=sys.flags.isolated, user_site=site.ENABLE_USER_SITE, path_origin=str(importlib.util.find_spec('mvp3_forbidden_path')), user_origin=str(importlib.util.find_spec('mvp3_forbidden_user')))))"
+        ordinary = json.loads(
+            subprocess.check_output(
+                [sys.executable, "-B", "-c", query], env=environ, text=True
+            )
+        )
+        isolated = json.loads(
+            subprocess.check_output(
+                [sys.executable, "-I", "-B", "-c", query], env=environ, text=True
+            )
+        )
+        self.assertNotEqual(ordinary["path_origin"], "None")
+        if ordinary["user_site"]:
+            self.assertNotEqual(ordinary["user_origin"], "None")
+        self.assertEqual(
+            isolated,
+            {
+                "isolated": 1,
+                "user_site": False,
+                "path_origin": "None",
+                "user_origin": "None",
+            },
+        )
+
     def test_plan_rejects_gurobi13_metadata_without_creating_a_proposal(self):
         plan, proposal, path = self.plan()
         discovery_path = self.run_dir / "discovery.json"
@@ -277,6 +351,7 @@ class ProductionTests(unittest.TestCase):
             "Restarts": "0",
         }
         with (
+            patch("cfl_gnn.mvp3.production.worker.require_isolated_runtime"),
             patch(
                 "cfl_gnn.mvp3.production.worker.platform.system", return_value="Linux"
             ),
@@ -364,6 +439,9 @@ class ProductionTests(unittest.TestCase):
         bundle, checksum, _ = self.bundle()
         result = {"source_commit": "a" * 40, "commands_failed": {}}
         with (
+            patch(
+                "cfl_gnn.mvp3.production.cli.require_isolated_runtime"
+            ) as isolation_check,
             patch("cfl_gnn.mvp3.production.cli.os.chdir") as change,
             patch(
                 "cfl_gnn.mvp3.production.cli.discover", return_value=result
@@ -390,6 +468,7 @@ class ProductionTests(unittest.TestCase):
                 ]
             )
         self.assertEqual(code, 0)
+        isolation_check.assert_called_once_with()
         change.assert_called_once_with(bundle.resolve().parent)
         self.assertEqual(
             discover.call_args.kwargs["execution_root"], self.execution_root.resolve()
@@ -675,6 +754,7 @@ class ProductionTests(unittest.TestCase):
             "--mem=192G",
             "--time=00:05:00",
             "--no-requeue",
+            " -I -B ",
             "--partition=intel-256",
             "--execution-root",
             "#SBATCH --chdir=",
@@ -795,6 +875,11 @@ class ProductionTests(unittest.TestCase):
 
         model.optimize = optimize
         with (
+            patch("cfl_gnn.mvp3.production.worker.require_isolated_runtime"),
+            patch(
+                "cfl_gnn.mvp3.production.worker.isolation_evidence",
+                return_value=dict(ISOLATED),
+            ),
             patch(
                 "cfl_gnn.mvp3.production.worker.os.environ",
                 {**os.environ, "SLURM_JOB_ID": job},
@@ -887,6 +972,7 @@ class ProductionTests(unittest.TestCase):
         plan, _, _ = self.plan()
         api, model, env = fake_api()
         with (
+            patch("cfl_gnn.mvp3.production.worker.require_isolated_runtime"),
             patch(
                 "cfl_gnn.mvp3.production.worker.admission",
                 return_value={"allocation_qualified": False},

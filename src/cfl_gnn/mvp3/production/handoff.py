@@ -55,7 +55,7 @@ def write_handoff(output, prepared, *, root=DEFAULT_EXECUTION_ROOT):
         'cd -- "$production_run"',
         'tar --extract --file="$production_archive" --directory="$production_run/bundle" --no-same-owner --no-same-permissions',
         "GRB_LICENSE_FILE=/home/vrrcelestino/cfl-gurobi-gnn/secrets/gurobi.lic \\",
-        "  /home/vrrcelestino/venv313_g14/bin/python -B \\",
+        "  /home/vrrcelestino/venv313_g14/bin/python -I -B \\",
         '  "$production_run/bundle/scripts/mvp3/qualify_production.py" \\',
         f'  --bundle "$production_run/bundle" --manifest-sha256 {prepared["manifest_sha256"]} \\',
         '  --execution-root "$production_project" \\',

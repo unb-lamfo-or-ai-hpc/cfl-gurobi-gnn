@@ -1,5 +1,7 @@
 # MVP3 production discovery reviewed - 28 November 2026
 
+Follow-up provenance identifies13.0.2 in the user site as the selected module, ahead of14.0.0 already installed in the interpreter prefix. The preparation now requires python -I -B for author launchers, jobs and child probes, with sealed runtime-isolation evidence and rejection of nonisolated input/returns. Neither package installation is removed or changed. A zero-SDK isolated metadata check is the next author CLI step; dependency gaps and native/production qualification remain separate and unresolved.
+
 The received source7cc1ecb discovery completed read-only: zero native environments, optimisation calls or submitted jobs, and all 66 catalogue names/stored sizes present. The named G14 interpreter reports gurobipy distribution metadata13.0.2; jsonschema and gurobi-logtools are absent. Native SDK provenance and a qualified Gurobi14 environment remain unresolved, so no allocation probes or scientific calls are released. The observed CPU profiles have distinct Intel256/512 partitions; the generator now binds each slot to its own reviewed partition. Production policy v3 preserves the prior v1/v2 configurations and dedicated execution directory. A zero-solver metadata-origin diagnostic is prepared for the author CLI; the original environment is not modified. See the [runbook](research/mvp3/s2-production-qualification.md).
 
 # MVP3 dedicated execution directory - 27 November 2026
