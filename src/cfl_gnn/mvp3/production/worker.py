@@ -53,7 +53,7 @@ def admission(plan, profile, runner=bounded_read):
     slot = plan["slots"][profile]
     extra = {
         "reviewed_node": fields["NodeList"] == slot["node"],
-        "reviewed_partition": fields["Partition"] == plan["partition"],
+        "reviewed_partition": fields["Partition"] == slot["partition"],
         "reviewed_account": fields["Account"] == plan["account"],
         "reviewed_qos": fields["QOS"] == plan["qos"],
         "five_minute_job": fields["TimeLimit"] == "00:05:00",

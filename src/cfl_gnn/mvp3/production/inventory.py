@@ -11,6 +11,7 @@ from pathlib import Path
 from ..contract import load_json, require
 from ..journal import durable_json
 from . import VERSION
+from .environment import environment_provenance
 from .layout import DEFAULT_EXECUTION_ROOT, run_paths
 from .layout import execution_root as checked_root
 from .policy import candidate, slurm_pairs, token
@@ -289,6 +290,7 @@ def discover(
         "python_executable": os.sys.executable,
         "python_prefix": os.sys.prefix,
         "package_versions": packages,
+        "environment_provenance": environment_provenance(),
         "license_file_path": str(Path(license_file).resolve()),
         "license_file_exists": Path(license_file).is_file(),
         "license_contents_read": False,

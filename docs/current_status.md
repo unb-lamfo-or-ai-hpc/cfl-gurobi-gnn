@@ -1,3 +1,7 @@
+# MVP3 production discovery reviewed - 28 November 2026
+
+The received source7cc1ecb discovery completed read-only: zero native environments, optimisation calls or submitted jobs, and all 66 catalogue names/stored sizes present. The named G14 interpreter reports gurobipy distribution metadata13.0.2; jsonschema and gurobi-logtools are absent. Native SDK provenance and a qualified Gurobi14 environment remain unresolved, so no allocation probes or scientific calls are released. The observed CPU profiles have distinct Intel256/512 partitions; the generator now binds each slot to its own reviewed partition. Production policy v3 preserves the prior v1/v2 configurations and dedicated execution directory. A zero-solver metadata-origin diagnostic is prepared for the author CLI; the original environment is not modified. See the [runbook](research/mvp3/s2-production-qualification.md).
+
 # MVP3 dedicated execution directory - 27 November 2026
 
 The author requires /home/vrrcelestino/cfl-gurobi-gnn-mvp30 for all new MVP3 transfers and runtime artifacts. Production preparation v2 confines transfers to incoming/<source> and execution/source/plan/return paths to runs/<source>, with explicit CLI, Slurm and child working directories. Root-home paths in the 26 November handoff are superseded; the old packet remains historical. Directory creation is prepared as an author CLI step before transfer and has not been executed by the agent. PR106 remains Draft, with no HPC/native call or merge. See the [updated runbook](research/mvp3/s2-production-qualification.md).

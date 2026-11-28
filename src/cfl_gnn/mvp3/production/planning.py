@@ -20,7 +20,7 @@ def make_plan(
     discovery_path,
     output,
     *,
-    partition,
+    partitions,
     account,
     qos,
     nodes,
@@ -59,26 +59,31 @@ def make_plan(
         Path(discovery["license_file_path"]) == license_file,
         "Probe license route differs from discovery",
     )
-    for value in (partition, account, qos):
+    require(
+        isinstance(partitions, dict) and set(partitions) == set(PROFILES),
+        "Exactly one explicit partition per profile required",
+    )
+    for value in (*partitions.values(), account, qos):
         token(value)
     partition_rows = discovery["inventory"]["partitions"]
-    require(
-        any(
-            row["PartitionName"] == partition and row.get("State") == "UP"
-            for row in partition_rows
-        ),
-        "Partition was not observed UP",
-    )
     associations = discovery["inventory"]["own_associations"]
-    require(
-        any(
-            row["account"] == account
-            and row["partition"] in ("", partition)
-            and qos in row["qos"].split(",")
-            for row in associations
-        ),
-        "Account/QOS pair not explicitly observed in own association; do not guess inherited access",
-    )
+    for partition in partitions.values():
+        require(
+            any(
+                row["PartitionName"] == partition and row.get("State") == "UP"
+                for row in partition_rows
+            ),
+            "Profile partition was not observed UP",
+        )
+        require(
+            any(
+                row["account"] == account
+                and row["partition"] in ("", partition)
+                and qos in row["qos"].split(",")
+                for row in associations
+            ),
+            "Account/QOS pair not explicitly observed for a profile partition; do not guess inherited access",
+        )
     require(set(nodes) == set(PROFILES), "Exactly two profile candidates are required")
     observed = {row["NodeName"]: row for row in discovery["inventory"]["nodes"]}
     for profile, node in nodes.items():
@@ -88,7 +93,7 @@ def make_plan(
             "Node is not an observed profile candidate",
         )
         require(
-            partition in observed[node].get("Partitions", "").split(","),
+            partitions[profile] in observed[node].get("Partitions", "").split(","),
             "Candidate node is outside the selected partition",
         )
     require(
@@ -106,7 +111,7 @@ def make_plan(
         "discovery_sha256": file_sha256(discovery_path),
         "discovery_utc": discovery["created_utc"],
         "policy": policy(),
-        "partition": partition,
+        "partition_by_profile": dict(partitions),
         "account": account,
         "qos": qos,
         "python": str(python),
@@ -116,6 +121,7 @@ def make_plan(
         "slots": {
             profile: {
                 "node": node,
+                "partition": partitions[profile],
                 "attempt": f"prod-{identifier}-{profile}",
                 "output": str(output / profile),
             }
@@ -162,7 +168,7 @@ def make_plan(
                 f"#SBATCH --mem={PROFILES[profile]['memory_GiB']}G",
                 "#SBATCH --time=00:05:00",
                 "#SBATCH --no-requeue",
-                f"#SBATCH --partition={partition}",
+                f"#SBATCH --partition={slot['partition']}",
                 f"#SBATCH --account={account}",
                 f"#SBATCH --qos={qos}",
                 f"#SBATCH --nodelist={slot['node']}",
@@ -225,6 +231,10 @@ def load_plan(
     require(
         set(plan["slots"]) == set(PROFILES), "Changed qualification slot population"
     )
+    require(
+        set(plan["partition_by_profile"]) == set(PROFILES),
+        "Changed profile partition population",
+    )
     if bundle is not None:
         require(
             Path(plan["bundle"]).resolve() == Path(bundle).resolve()
@@ -234,6 +244,11 @@ def load_plan(
     outputs = []
     for profile, slot in plan["slots"].items():
         token(slot["node"])
+        token(slot["partition"])
+        require(
+            slot["partition"] == plan["partition_by_profile"][profile],
+            "Profile partition binding changed",
+        )
         require(
             slot["attempt"] == f"prod-{plan['qualification_id']}-{profile}",
             "Changed slot identity",
@@ -244,6 +259,6 @@ def load_plan(
         and all(not p.is_relative_to(Path(plan["bundle"]).resolve()) for p in outputs),
         "Output collides with source/other slot",
     )
-    for value in (plan["partition"], plan["account"], plan["qos"]):
+    for value in (plan["account"], plan["qos"]):
         token(value)
     return plan

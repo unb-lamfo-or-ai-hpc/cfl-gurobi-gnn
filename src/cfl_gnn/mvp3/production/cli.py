@@ -43,7 +43,8 @@ def main(argv=None):
     for name in (
         "discovery",
         "output",
-        "partition",
+        "intel-256-partition",
+        "intel-512-partition",
         "account",
         "qos",
         "intel-256",
@@ -106,7 +107,10 @@ def main(argv=None):
                     args.manifest_sha256,
                     args.discovery,
                     args.output,
-                    partition=args.partition,
+                    partitions={
+                        "intel-256": args.intel_256_partition,
+                        "intel-512": args.intel_512_partition,
+                    },
                     account=args.account,
                     qos=args.qos,
                     nodes={"intel-256": args.intel_256, "intel-512": args.intel_512},

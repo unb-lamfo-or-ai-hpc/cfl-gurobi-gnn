@@ -30,6 +30,7 @@ from cfl_gnn.mvp3.production.allocation import (
 )
 from cfl_gnn.mvp3.production.cli import main as production_main
 from cfl_gnn.mvp3.production.collection import collect
+from cfl_gnn.mvp3.production.environment import environment_provenance
 from cfl_gnn.mvp3.production.handoff import write_handoff
 from cfl_gnn.mvp3.production.inventory import (
     bounded_read,
@@ -50,7 +51,7 @@ from cfl_gnn.mvp3.production.policy import (
     technical_parameters,
 )
 from cfl_gnn.mvp3.production.release import prepare, verify_bundle
-from cfl_gnn.mvp3.production.worker import probe
+from cfl_gnn.mvp3.production.worker import admission, probe
 
 
 def node(name="n256", memory="250000"):
@@ -72,9 +73,12 @@ def scheduler_outputs():
         "version": "slurm22.05.11",
         "nodes": "\n".join(
             " ".join(f"{key}={value}" for key, value in row.items())
-            for row in (node(), node("n512", "500000"))
+            for row in (
+                {**node(), "Partitions": "intel-256"},
+                {**node("n512", "500000"), "Partitions": "intel-512"},
+            )
         ),
-        "partitions": "PartitionName=compute State=UP Nodes=n[256,512] MaxTime=2-00:00:00 AllowAccounts=ALL",
+        "partitions": "PartitionName=intel-256 State=UP Nodes=n256 MaxTime=2-00:00:00 AllowAccounts=ALL\nPartitionName=intel-512 State=UP Nodes=n512 MaxTime=2-00:00:00 AllowAccounts=ALL",
         "config": "SelectType = select/cons_tres\nTaskPlugin = task/affinity,task/cgroup\nAuthInfo = private-test-do-not-copy\n",
         "own_jobs": "",
         "own_associations": "cluster|account||preempt,normal|preempt\n",
@@ -162,7 +166,7 @@ class ProductionTests(unittest.TestCase):
             checksum,
             path,
             self.run_dir / "proposal",
-            partition="compute",
+            partitions={"intel-256": "intel-256", "intel-512": "intel-512"},
             account="account",
             qos="preempt",
             nodes={"intel-256": "n256", "intel-512": "n512"},
@@ -184,7 +188,118 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(policy()["primary_calls_released"], 0)
         self.assertEqual(technical_parameters()["Threads"], 0)
         self.assertEqual(technical_parameters()["TimeLimit"], 10)
-        self.assertEqual(load_json(ROOT / "configs/mvp3/production/v2.json"), policy())
+        self.assertEqual(load_json(ROOT / "configs/mvp3/production/v3.json"), policy())
+
+    def test_environment_audit_retains_multiple_metadata_origins_without_sdk_import(
+        self,
+    ):
+        packages = [
+            SimpleNamespace(
+                metadata={"Name": "gurobipy"},
+                version=version,
+                locate_file=lambda _, location=location: location,
+            )
+            for version, location in (
+                ("13.0.2", "/invented/base"),
+                ("14.0.0", "/invented/venv"),
+            )
+        ]
+        result = environment_provenance(
+            distributions=lambda **_: packages,
+            spec_finder=lambda _: SimpleNamespace(
+                origin="/invented/base/gurobipy/__init__.py"
+            ),
+        )
+        self.assertEqual(
+            [row["version"] for row in result["gurobipy_distributions"]],
+            ["13.0.2", "14.0.0"],
+        )
+        self.assertFalse(result["solver_import_requested_by_audit"])
+        self.assertFalse(result["Env_or_optimize_called_by_audit"])
+        self.assertIsNone(result["native_version"])
+
+    def test_plan_rejects_gurobi13_metadata_without_creating_a_proposal(self):
+        plan, proposal, path = self.plan()
+        discovery_path = self.run_dir / "discovery.json"
+        discovery = load_json(discovery_path)
+        discovery["package_versions"]["gurobipy"] = "13.0.2"
+        discovery_path.write_text(json.dumps(discovery), encoding="utf-8")
+        rejected = self.run_dir / "rejected-proposal"
+        with self.assertRaises(ContractError):
+            make_plan(
+                plan["bundle"],
+                plan["manifest_sha256"],
+                discovery_path,
+                rejected,
+                partitions=plan["partition_by_profile"],
+                account=plan["account"],
+                qos=plan["qos"],
+                nodes={
+                    profile: slot["node"] for profile, slot in plan["slots"].items()
+                },
+                python=plan["python"],
+                license_file=plan["license_file"],
+                approval_reference="invented-no-release",
+                execution_root=self.execution_root,
+            )
+        self.assertFalse(rejected.exists())
+
+    def test_plan_rejects_a_common_partition_not_containing_both_candidates(self):
+        plan, proposal, path = self.plan()
+        rejected = self.run_dir / "rejected-partition"
+        with self.assertRaises(ContractError):
+            make_plan(
+                plan["bundle"],
+                plan["manifest_sha256"],
+                self.run_dir / "discovery.json",
+                rejected,
+                partitions={"intel-256": "intel-256", "intel-512": "intel-256"},
+                account=plan["account"],
+                qos=plan["qos"],
+                nodes={
+                    profile: slot["node"] for profile, slot in plan["slots"].items()
+                },
+                python=plan["python"],
+                license_file=plan["license_file"],
+                approval_reference="invented-no-release",
+                execution_root=self.execution_root,
+            )
+        self.assertFalse(rejected.exists())
+
+    def test_worker_admission_matches_its_own_profile_partition(self):
+        plan, _, _ = self.plan()
+        fields = {
+            "NodeList": "n512",
+            "Partition": "intel-512",
+            "Account": plan["account"],
+            "QOS": plan["qos"],
+            "TimeLimit": "00:05:00",
+            "Restarts": "0",
+        }
+        with (
+            patch(
+                "cfl_gnn.mvp3.production.worker.platform.system", return_value="Linux"
+            ),
+            patch("cfl_gnn.mvp3.production.worker.sys.executable", plan["python"]),
+            patch("cfl_gnn.mvp3.production.worker.sys.prefix", plan["python_prefix"]),
+            patch(
+                "cfl_gnn.mvp3.production.worker.live_allocation",
+                side_effect=lambda *_: {
+                    "checks": {"invented_offline": True},
+                    "scheduler_fields": dict(fields),
+                },
+            ),
+        ):
+            self.assertTrue(admission(plan, "intel-512")["allocation_qualified"])
+            fields["Partition"] = "intel-256"
+            self.assertFalse(admission(plan, "intel-512")["allocation_qualified"])
+
+    def test_plan_partition_tampering_is_rejected_even_with_new_file_hash(self):
+        plan, _, path = self.plan()
+        plan["slots"]["intel-512"]["partition"] = "intel-256"
+        path.write_text(json.dumps(plan), encoding="utf-8")
+        with self.assertRaises(ContractError):
+            load_plan(path, file_sha256(path), {"source_commit": "a" * 40})
 
     def test_runtime_paths_reject_home_incoming_siblings_and_traversal(self):
         for bad in (self.folder, Path.home()):
@@ -545,6 +660,13 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(proposal["jobs_submitted"], 0)
         self.assertFalse(plan["scientific_release"])
         self.assertEqual(len(plan["slots"]), 2)
+        self.assertEqual(
+            plan["partition_by_profile"],
+            {"intel-256": "intel-256", "intel-512": "intel-512"},
+        )
+        self.assertIn(
+            "#SBATCH --partition=intel-512", (path.parent / "intel-512.sbs").read_text()
+        )
         script = (path.parent / "intel-256.sbs").read_text()
         for fragment in (
             "--cpus-per-task=64",
@@ -553,6 +675,7 @@ class ProductionTests(unittest.TestCase):
             "--mem=192G",
             "--time=00:05:00",
             "--no-requeue",
+            "--partition=intel-256",
             "--execution-root",
             "#SBATCH --chdir=",
         ):
