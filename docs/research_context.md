@@ -1,3 +1,7 @@
+# Isolated environment selection confirmed - 30 November 2026
+
+The received source66f6137 NPAD inventory confirms that explicit -I selects gurobipy metadata14.0.0 from the original prefix and disables the shadowing user site, without importing the solver. jsonschema/gurobi-logtools remain absent. The next prepared author CLI creates an independent dependency supplement inside the dedicated run, inherits Gurobi/NumPy/psutil and installs only a fully pinned, wheel-hashed 38-package closure into the new venv. It verifies scoped imports with solver imports blocked and writes fresh source66 discovery for the changed interpreter. No existing environment or historical evidence is modified. Native qualification, submissions, scientific calls and merge retain their separate author decisions. See docs/research/mvp3/s2-environment-supplement.md.
+
 # MVP3 received discovery and environment admission - 28 November 2026
 
 The returned metadata-origin audit resolves the discrepancy: user-site13.0.2 shadows the prefix's installed14.0.0. Preserve both and isolate each production Python invocation with -I -B. Fresh isolation flags/user-site state are mandatory at discovery-to-plan and native-return admission; -I affects Python search/environment handling, while the explicit GRB_LICENSE_FILE path remains applicable. No SDK is imported or package installed by the proposed isolated metadata verification. Original prefix/user site and all S1 evidence remain historical and unchanged.

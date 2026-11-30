@@ -1,3 +1,7 @@
+# MVP3 isolated discovery reviewed - 30 November 2026
+
+The author returned source66f6137 discovery under -I: selected gurobipy metadata14.0.0, prefix module origin, disabled user site and zero native/job/scientific activity are confirmed. All 66 stored names/sizes remain present. The two remaining dependency gaps are jsonschema and gurobi-logtools. A standalone, tested author recipe now prepares an exclusive supplementary venv and a hash-locked 38-package dependency closure, while inheriting the original Gurobi14/NumPy/psutil unchanged. It performs no solve or submission; package installation and fresh discovery are prepared for the author CLI only. Original environments, source66 runtime, received records and historical packets remain intact. Native DLL/license, production allocation and scientific S2 remain unqualified. See the [supplement runbook](research/mvp3/s2-environment-supplement.md).
+
 # MVP3 production discovery reviewed - 28 November 2026
 
 Follow-up provenance identifies13.0.2 in the user site as the selected module, ahead of14.0.0 already installed in the interpreter prefix. The preparation now requires python -I -B for author launchers, jobs and child probes, with sealed runtime-isolation evidence and rejection of nonisolated input/returns. Neither package installation is removed or changed. A zero-SDK isolated metadata check is the next author CLI step; dependency gaps and native/production qualification remain separate and unresolved.

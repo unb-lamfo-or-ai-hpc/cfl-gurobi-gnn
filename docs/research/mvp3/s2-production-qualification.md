@@ -4,6 +4,10 @@ Status, 26 November 2026: prepared for author review and staged CLI execution. N
 
 The isolated package `cfl_gnn.mvp3.production`, entry `scripts/mvp3/qualify_production.py`, preparation wrapper `scripts/mvp3/prepare_production.ps1` and current policy `configs/mvp3/production/v3.json` prepare separate, explicit stages. The v1/v2 policies and previous packets remain historical. Importing components does not load gurobipy, create a native environment or contact Slurm. No implementation calls SSH, SCP, sbatch or scancel. Submission commands are rendered as proposals for the author.
 
+## Isolated discovery received - 30 November 2026
+
+The returned source66f6137 discovery confirms isolated metadata14.0.0 and prefix module origin with user site disabled, successful read commands, all 66 names/stored sizes and zero Env/optimise/job/scientific activity. jsonschema/gurobi-logtools are still missing. The [supplement runbook](s2-environment-supplement.md) prepares a new, hash-locked dependency venv inside the existing dedicated run, without replacing original installations. Its standalone author recipe reuses the unchanged source66 runtime after manifest verification and returns fresh discovery for the new interpreter. No install, native call, remote access or merge is executed by the agent. Earlier dated descriptions below remain history.
+
 ## Received discovery and strict environment gate - 28 November 2026
 
 The returned source7cc1ecb inventory completed without read-command errors and reports no Env/start/optimise/job activity. All 66 expected stored names/sizes are present; neither byte identity nor scientific input readiness is inferred. The named G14 Python3.13.15 interpreter reports gurobipy distribution metadata13.0.2, and jsonschema/gurobi-logtools are absent. License-path existence is recorded, without license use. The installed historical checkout remains the recorded61ba422c source.
