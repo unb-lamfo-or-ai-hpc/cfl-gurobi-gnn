@@ -190,7 +190,9 @@ def prepare(args, *, runner=run_logged, verifier=verified_bundle, reader=snapsho
         "Use the originally reviewed CPython3.13 interpreter",
     )
     before = reader()
-    require(importlib.util.find_spec("pip") is not None, "Existing base pip is required")
+    require(
+        importlib.util.find_spec("pip") is not None, "Existing base pip is required"
+    )
     require(
         all(before[name]["version"] == version for name, version in INHERITED.items())
         and before["gurobipy"]["origin"] == provenance["gurobipy_module_origin"],
