@@ -136,7 +136,8 @@ print(json.dumps({'prefix':sys.prefix, 'pins':pins, 'all_scoped_requirements_sat
 
 
 def prepare(args, *, runner=run_logged, verifier=verified_bundle, reader=snapshot):
-    root = Path(args.execution_root).resolve()
+    requested_root = Path(args.execution_root).absolute()
+    root = requested_root.resolve()
     require(root.name == "cfl-gurobi-gnn-mvp30", "Dedicated project root required")
     paths = [
         Path(getattr(args, name)).absolute()
@@ -145,7 +146,7 @@ def prepare(args, *, runner=run_logged, verifier=verified_bundle, reader=snapsho
     for path in paths:
         require(
             path.resolve().is_relative_to(root / "runs")
-            and path.absolute().is_relative_to(root / "runs"),
+            and path.absolute().is_relative_to(requested_root / "runs"),
             "Run paths must remain inside the dedicated runs tree",
         )
     bundle, discovery_path, output = paths
