@@ -10,7 +10,7 @@ The supplied author wrapper binds its script/lock hashes, the existing source66 
 
 The single future author invocation:
 
-1. Creates a new supplementary venv, logs its creation and verifies the inherited solver origin without importing it.
+1. Creates a new supplementary venv with `--system-site-packages --without-pip`, logs its creation and verifies the inherited solver origin without importing it. Pip is inherited and invoked only through the new interpreter with `-I -B`; no ensurepip child is started, avoiding bootstrap subprocesses that could generate bytecode in the original standard library. An unavailable base pip blocks preparation rather than installing or upgrading it.
 2. Downloads only compatible wheels from the official PyPI index, with exact versions, required hashes, no dependency resolution, no source builds, no cache and zero network retries. Every file is checked again before installation. The observed wheel set is limited to 38 files and 256MiB; this is a post-download admission guard, not an OS disk quota.
 3. Installs from those local wheels into the new venv only, with no index, no dependency resolution, no bytecode compilation and no uninstall of inherited packages. Pip configuration/environment overrides are disabled and pip requires a virtual environment. It preserves the installation report and stage logs.
 4. Checks the scoped dependency closure, validates a synthetic integer with jsonschema, and imports the log parser and its NumPy/pandas dependencies. A meta-path blocker prevents `gurobipy` imports during these checks. This is an import/validation check, not native qualification or a scientific log result.

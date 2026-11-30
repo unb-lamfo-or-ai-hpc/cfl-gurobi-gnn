@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 INHERITED = {"gurobipy": "14.0.0", "numpy": "2.5.2", "psutil": "7.2.2"}
-PROTECTED = {*INHERITED, "torch", "torch-geometric", "pyarrow"}
+PROTECTED = {*INHERITED, "torch", "torch-geometric", "pyarrow", "pip"}
 
 
 def require(condition, message):
@@ -190,6 +190,7 @@ def prepare(args, *, runner=run_logged, verifier=verified_bundle, reader=snapsho
         "Use the originally reviewed CPython3.13 interpreter",
     )
     before = reader()
+    require(importlib.util.find_spec("pip") is not None, "Existing base pip is required")
     require(
         all(before[name]["version"] == version for name, version in INHERITED.items())
         and before["gurobipy"]["origin"] == provenance["gurobipy_module_origin"],
@@ -237,6 +238,7 @@ def prepare(args, *, runner=run_logged, verifier=verified_bundle, reader=snapsho
                 "-m",
                 "venv",
                 "--system-site-packages",
+                "--without-pip",
                 str(venv),
             ],
             output,

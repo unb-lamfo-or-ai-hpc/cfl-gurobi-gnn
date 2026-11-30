@@ -145,6 +145,7 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(
             labels, ["create-venv", "verify-inheritance", "download-wheels"]
         )
+        self.assertIn("--without-pip", self.calls[0][0])
         self.assertTrue((self.output / "preparation-intent.json").exists())
         failure = json.loads((self.output / "environment-failure.json").read_text())
         self.assertEqual(failure["failed_stage"], "download-wheels")
