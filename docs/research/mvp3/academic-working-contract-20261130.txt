@@ -1,0 +1,47 @@
+CONTRATO DE TRABALHO REVISADO — CFL-GNN MVP3 ACADÊMICO
+30/11/2026 — revisão expressamente solicitada pelo pesquisador
+
+1. FINALIDADE E PRIORIDADE
+O produto é um MVP acadêmico para produzir, analisar e comunicar resultados científicos robustos e reproduzíveis. Não haverá implantação operacional nem entrega de sistema de produção. O desenvolvimento de código serve somente ao experimento e à reprodução do artigo. A prioridade é concluir as etapas científicas do MVP3; preparação de infraestrutura não constitui um fim próprio.
+
+Esta revisão substitui as exigências de engenharia operacional do planejamento anterior. Os documentos e componentes históricos permanecem preservados, mas não criam obrigações adicionais contra a orientação atual do autor. Não altera silenciosamente hipóteses, metodologia, dados ou resultados existentes.
+
+2. CRITÉRIO PARA EXIGIR UMA VERIFICAÇÃO
+Antes de acrescentar uma verificação, identificar: qual erro científico concreto ela detecta; como esse erro mudaria a aceitação ou interpretação de um resultado; e se a evidência já disponível é suficiente. Se não houver uma relação direta e proporcional, dispensar a verificação. Preferir o procedimento mais simples que detecte o erro relevante. Repetir verificações somente por mudança material, falha observada ou dúvida concreta sobre um resultado.
+
+3. ROBUSTEZ CIENTÍFICA QUE PERMANECE OBRIGATÓRIA
+Preservar o modelo matemático e a identidade das instâncias usadas; conferir sentido do objetivo, variáveis, restrições e associação entre modelo, features, labels, Starts e resultados. Manter os controles do protocolo aprovado que afetam a comparação: população de 66 pais, split 42/9/9 e seis hard de transferência; independência entre treino, validação e teste; 45 avaliações B/R/G pareadas nos 15 pais; controles de trabalho equivalente no treinamento e políticas de guidance congeladas antes da avaliação. Não introduzir novas sementes, braços ou exclusões em função do desempenho observado.
+
+Usar parâmetros, sementes, limites e condições de execução comparáveis por par, com registro suficiente para reproduzi-los. Auditar as soluções e os vetores efetivamente usados nas conclusões: viabilidade, integralidade, objetivo e correspondência ao modelo, com tolerâncias explícitas. Um resultado intermediário exige a evidência pertinente à métrica que dele depende; uma auditoria final não valida automaticamente outro vetor.
+
+Registrar os tempos e seus pontos de início de maneira comparável; preservar separação entre preparação, otimização e análise de reúso. Manter T_B/T_G e T_R/T_G para alvos comuns atingidos com tempos positivos. Distinguir sucesso, timeout válido, censura, falta de memória, falha de infraestrutura, erro numérico e ausência de resultado. Não transformar falhas em observações favoráveis nem excluir casos silenciosamente. Apresentar denominadores, cobertura, limitações e generalização compatível com a amostra. Ausência de benefício da GNN é um resultado científico válido.
+
+Para S2, a conclusão depende de features e labels válidos, cobertura conhecida e associação correta às instâncias. A robustez será medida pela qualidade dos resultados e sua análise, e não pelo número de testes de infraestrutura ou de campos de auditoria preenchidos.
+
+4. EVIDÊNCIA MÍNIMA E REPRODUTIBILIDADE
+Por execução ou lote homogêneo, registrar instância e método, configuração científica, semente, fonte/commit, versões relevantes do Python/Gurobi e dependências, recursos solicitados/usados que afetem a comparação, IDs dos jobs quando houver, estado final, métricas e logs necessários à interpretação. Reter vetores, labels, Starts e checkpoints de modelo necessários para reproduzir as conclusões. Reutilizar inventários válidos, catálogos, hashes e provas já produzidos quando não houver indício de mudança.
+
+Não exigir novos manifests criptográficos completos, selos encadeados ou recibos por etapa quando um registro simples de fonte, configuração, execução e resultado basta. Não reabrir hashes/descompressão de dados ou qualificação do ambiente sem motivo científico concreto. Preservar originais e tentativas falhas em diretórios distintos; não inventar rastreabilidade nem sobrescrever resultados.
+
+5. EXIGÊNCIAS OPERACIONAIS RETIRADAS COMO PRÉ-REQUISITO GERAL
+Não exigir arquitetura de produção, implantação, disponibilidade contínua, tolerância empresarial a falhas, observabilidade operacional, inventários exaustivos, um framework genérico de retomada ou verificação defensiva de todos os cenários possíveis. Não exigir comprovação exaustiva de cgroups, hierarquia de memória, todos os núcleos físicos e limite efetivo de RAM para aceitar um resultado que não dependa dessas alegações. Se o artigo fizer uma alegação sobre memória efetiva, uso de CPU, escalabilidade ou desempenho, coletar a evidência específica necessária a essa alegação; caso contrário, limitar a conclusão ao que foi medido.
+
+Dois jobs sintéticos em duas classes de nó deixam de ser uma etapa obrigatória por princípio. Na retomada, decidir se já há evidência suficiente de funcionamento ou se cabe um teste técnico mínimo e diretamente útil. Também é possível aproveitar uma primeira execução científica devidamente autorizada e prevista no protocolo para observar o ambiente, sem acrescentar chamadas nem alterar seu método. Um teste de 20 binárias não será tratado como prova de capacidade para modelos reais. Nenhuma execução nova é autorizada por esta revisão.
+
+Fila própria completamente vazia não é um requisito científico universal. Na retomada, ajustar o procedimento ao limite real de jobs, às sessões Gurobi e à comparabilidade do experimento, sem cancelar trabalho de outro projeto ou permitir sobrecarga inadvertida. O código existente ainda impõe fila vazia; não executá-lo fingindo que já foi alterado. Os limites aprovados de até dois jobs e duas sessões Gurobi do experimento permanecem, sem ampliar quotas de usuário, licença ou orçamento e sem concorrência entre B/R/G do mesmo pai.
+
+6. TESTES E CI PROPORCIONAIS
+Priorizar testes dos cálculos, identificação das instâncias, captura de features/labels, geração de Starts, auditoria de soluções, pareamento, relógios, métricas e classificação de falhas. Manter regressões para erros científicos já observados. Testar o caminho essencial de execução e coleta, sem construir uma plataforma operacional. Alteração documental não exige nova chamada Gurobi nem nova qualificação completa. Uma correção localizada pede os testes relacionados; repetir toda a matriz somente se o alcance da mudança justificar ou se forem checks obrigatórios do repositório para integração. Não desativar checks existentes nesta pausa; rever seu escopo depois, com critério.
+
+7. AUTONOMIA E AUTORIZAÇÕES
+Após o autor encerrar a pausa, conduzir autonomamente preparação local, implementação necessária ao experimento, testes pertinentes, análise e documentação. Pedir autorização somente para execução na CLI ou merge, conforme a orientação vigente. Apresentar um bloco completo e concreto de CLI, reunindo as leituras essenciais, preparação, eventual teste técnico, submissão, acompanhamento e coleta que caibam no escopo autorizado; evitar permissões fragmentadas por comando, log, caminho ou atualização documental.
+
+Uma autorização vale para o escopo explicitamente concedido. Não pedir novamente para atos já cobertos, mas também não ampliar quantidade de chamadas, recursos, método ou efeitos sobre outros projetos sem autorização correspondente. Uma falha deve ser diagnosticada e preservada; não adicionar automaticamente uma execução científica, não substituir um caso e não repetir um comando de efeito incerto. Autorizações anteriores de execução única já encerradas não são reabertas por este contrato.
+
+Todas as execuções HPC continuam na CLI do pesquisador. Preservar o diretório dedicado /home/vrrcelestino/cfl-gurobi-gnn-mvp30 e não transferir arquivos para a raiz /home/vrrcelestino. Usar a licença existente pela variável GRB_LICENSE_FILE, sem ler, copiar ou publicar seu conteúdo. Não alterar ou cancelar jobs de outro projeto por conveniência do CFL. O job2303214 foi definitivamente confirmado pelo autor como pertencente ao model-agrologistic.
+
+8. PROTOCOLO E ESCOPO CIENTÍFICO
+Esta revisão simplifica a engenharia e o processo de trabalho; mantém o desenho científico aprovado, suas métricas, amostra, orçamento e limitações. Os 177 slots primários continuam planejamento, não resultados nem autorização de execução. Alteração científica necessária será registrada de forma explícita antes de aplicá-la; não promover ajuste operacional a mudança metodológica disfarçada. Os recursos científicos já definidos permanecem referência para comparabilidade, sem exigir toda a certificação operacional anterior para usá-los. Não haverá implantação ou entrega de produto operacional ao final.
+
+9. RETOMADA EM 01/12/2026
+O autor encerrou a pausa e pediu continuidade da PR106 sob este contrato acadêmico, com máxima autonomia e prioridade à coleta de resultados robustos. Implementação local, testes pertinentes e atualização da Draft PR estão liberados; HPC continua na CLI do pesquisador, com autorização concreta, e merge permanece decisão específica. O histórico da pausa e o checkpoint original continuam preservados.

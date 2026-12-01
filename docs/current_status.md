@@ -1,3 +1,7 @@
+# Academic S2 implementation resumed — 1 December 2026
+
+PR106 now adds a direct real-input S2 root/label collection path under the researcher's academic contract, reusing the existing S1 session and independent numerical audits. See research/mvp3/s2-academic-collection.txt and academic-working-contract-20261130.txt. The first proposed release is E0/E1 root extraction, two original primary slots. The controller uses available own-job slots instead of requiring the entire queue empty and never changes other-project jobs. Scientific execution and merge still need author approval. No scientific result or new native call is claimed; earlier qualification packets, the zero-submission stop and all historical evidence remain preserved.
+
 # NPAD pre-submission documentation review completed - 30 November 2026
 
 The user-required index/20-article [NPAD tutorial review](research/mvp3/npad-tutorial-review-20261130.md) is complete, with private snapshots and a public URL/hash manifest. Applicable guidance confirms one task with CPUs per task for this qualification; 64 logical CPUs target the observed 32 physical cores with SMT2. NumNodes=1-1 is pending diagnostic output, while the submitted directive is already --nodes=1. Multi-node MPI and explicit GPU requests are separate workflows; current profiles retain zero GPU. No resource request, worker, policy or approved plan changed. Only public website pages were read; no NPAD account access/submission or Gurobi call occurred. Exact-source operator qualification and explicit native CLI release remain separate gates.
