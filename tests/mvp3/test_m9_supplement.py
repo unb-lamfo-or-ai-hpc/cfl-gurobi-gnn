@@ -307,7 +307,11 @@ class M9SupplementTests(unittest.TestCase):
             calls.append(argv)
             if argv[0] == "squeue":
                 queries += 1
-                if queries == 1:
+                if scenario == "waiting" and queries <= 2:
+                    return "\n".join(
+                        f"{job}|PENDING|s2-M{job}-incumbent" for job in range(101, 106)
+                    )
+                if queries == (3 if scenario == "waiting" else 1):
                     return "101|RUNNING|s2-M13-incumbent\n102|PENDING|s2-M14-incumbent\n900|RUNNING|mvp3-P0"
                 extra = "\n103|PENDING|s2-M15-incumbent" if scenario == "drift" else ""
                 return (
@@ -341,7 +345,7 @@ class M9SupplementTests(unittest.TestCase):
             stack.enter_context(
                 patch.object(cli.os, "getuid", return_value=1, create=True)
             )
-            if scenario == "success":
+            if scenario in ("success", "waiting"):
                 cli.run(output, wait=lambda _: None)
             else:
                 with self.assertRaises(ContractError):
@@ -367,6 +371,17 @@ class M9SupplementTests(unittest.TestCase):
         self.assertEqual(sum(c[0] == "sbatch" for c in calls), 1)
         self.assertFalse(any(c[0] == "scontrol" for c in calls))
         self.assertTrue((output / "M9/submission-intent.json").is_file())
+
+    def test_waits_repeatedly_with_immutable_receipts_then_queues_once(self):
+        output, calls = self.controller("waiting")
+        self.assertEqual(len(list(output.glob("queue-wait-*.json"))), 2)
+        self.assertEqual(sum(c[0] == "sbatch" for c in calls), 1)
+        self.assertEqual(
+            json.loads((output / "driver-status.json").read_bytes())[
+                "driver_exit_code"
+            ],
+            0,
+        )
 
     def test_drift_preserves_held_job_and_does_not_release(self):
         output, calls = self.controller("drift")

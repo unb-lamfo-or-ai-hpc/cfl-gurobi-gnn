@@ -402,7 +402,7 @@ def run(output, *, wait=time.sleep):
             if deps is not None:
                 break
             durable_json(
-                output / "queue-wait.json",
+                output / f"queue-wait-{serial}.json",
                 {
                     "status": "waiting_for_one_queue_slot_and_complete_group",
                     "own_jobs": len(rows),
