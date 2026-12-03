@@ -1,0 +1,134 @@
+{
+  "schema_version": "npad-pre-submission-tutorial-review-v1",
+  "review_date": "2026-11-30",
+  "captured_utc": "2026-11-30T20:23:36.892933+00:00",
+  "operator_source_commit": "27fe986d9a72907b947f05a34cb8e2ad2c0e99e9",
+  "runtime_source_commit": "66f6137379c64fa2c62b8e29c466a6be04a37613",
+  "plan_sha256": "d7aef48a88580363651a02ff9b6a74f3f78330948da933bbc2c4b40be200f1fe",
+  "reviewed_text_pages_including_index": 21,
+  "textual_articles_reviewed": true,
+  "examples_executed": false,
+  "NPAD_account_access": false,
+  "scheduler_commands_executed": false,
+  "native_Gurobi_calls": 0,
+  "submission_granted": false,
+  "implementation_changes_required_by_review": false,
+  "reviewed_plan_and_scripts_unchanged": true,
+  "SBATCH_nodes": 1,
+  "SBATCH_total_tasks": 1,
+  "CPUs_per_task": 64,
+  "physical_cores_target": 32,
+  "threads_per_core": 2,
+  "NumNodes_range_is_pending_diagnostic_not_submission_directive": true,
+  "multi_node_example_total_processes": 4,
+  "current_GPU_request": 0,
+  "future_GPU_qualification_requires_separate_plan_and_release": true,
+  "dedicated_directory_policy_retained": true,
+  "pages": [
+    {
+      "url": "https://npad.ufrn.br/tutorials/",
+      "sha256": "68bfa8259a6b3531cc6ab2c539185a6781dab36c121c49d33a7d440e3ae5afc1",
+      "capture_kind": "UTF8_text_snapshot_from_verified_public_HTTP200"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/advanced/job_array/",
+      "sha256": "349e37ddaa12d0274f0aa637d70b43eb6fb62e4a1da641a2c2507404a45b1c0a",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/advanced/jupyter/",
+      "sha256": "5f700b7c689b74d60b9ff02061cf45ce49412cf19706a44260f9e069092e688f",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/advanced/mpi/",
+      "sha256": "0bd37567ab93e5d805058da08721e42c88eb12a345c60d79b1ef10fe17d07ad3",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/advanced/openmp/",
+      "sha256": "fd0bf4f57f86327cba9a8066d27fffde0611408d5c005078a0e36281a7035d6a",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/advanced/singularity/",
+      "sha256": "368871d4f8d81e2deb419d2ebb49a5cd4e78b2036e676a467077adb97a72a339",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/advanced/tch-rs/",
+      "sha256": "5f61d831068f64620492d0c4c0b20230d280b558ef8ed3b062daf4ef01cdc987",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/beginner/gnome_files/",
+      "sha256": "3878b4134ffcb4f2dd641de0476cb9d427dc40d0f7cef1170e3bf3a82f604e37",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/beginner/introduction_part_1/",
+      "sha256": "d479d4a8bcfbb3eb8d0e80d98c53342ab08badb069ddc4ac71bfb160b53127e2",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/beginner/introduction_part_2/",
+      "sha256": "78626c7f0248b767ff4e46f916ad005f39cbffa51c367b6307089692715399d0",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/beginner/mobaxterm/",
+      "sha256": "982875ef8fb8a86bacc033938486acce56cc0021c9bae6c06dc63145b6048041",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/beginner/pedindo-ajuda/",
+      "sha256": "26ca18b8353b82c929d3d2c53bc5a1cfb91fbf5c5ac7e020e91cc84ca0150dca",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/beginner/putty/",
+      "sha256": "dfc9b93a96eaa1dd450eea712e96dc66dc4062483ee789c87035d29ab83cb79f",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/beginner/rsync/",
+      "sha256": "65cb1fc8583c521f2918c0571bfa2abf056f976f606e7a5d706d44a4b6ca6857",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/beginner/scp/",
+      "sha256": "45adb5907a86052f35edbb0d3727a978eb032ec537f01f7a8998164b780441e1",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/beginner/winscp/",
+      "sha256": "f35d67fbf6e475f083ffc4db1654ba6a62f856341ad4c76bf8802d73e8728ebd",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/intermediate/conda/",
+      "sha256": "df2c4bdb804fb80fc85f087b7d62b3b08b7bc9df68fa08612627ba7982fda26f",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/intermediate/gpu/",
+      "sha256": "ee9b61c7e2b636014a0fe93dbee6a8c5a972d977c3821104f061f94a9ecf2878",
+      "capture_kind": "UTF8_text_snapshot_from_verified_public_HTTP200"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/intermediate/install_apps/",
+      "sha256": "46685619ca96273ff7c4a9513659b7bbfa4629a85a71dd2b0315f1859a85c60f",
+      "capture_kind": "HTTP_response_body_bytes"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/intermediate/introduction_part_3/",
+      "sha256": "c71d2176baf925b9625fd47272b6ab5d2b642b9c0374ce242bd8e0d451de9d35",
+      "capture_kind": "UTF8_text_snapshot_from_verified_public_HTTP200"
+    },
+    {
+      "url": "https://npad.ufrn.br/tutorials/intermediate/slurm_commands/",
+      "sha256": "b5048cf2223b74d50fc08a14e6cd361bc6ccd49aab93a0a4e83eae3dcd8235f6",
+      "capture_kind": "HTTP_response_body_bytes"
+    }
+  ]
+}
