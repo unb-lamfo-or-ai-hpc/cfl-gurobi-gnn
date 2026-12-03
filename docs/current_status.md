@@ -1,3 +1,7 @@
+# TR-01 integration prepared — 3 December 2026
+
+The author explicitly authorised merging PR101 into develop. Preserve the current MVP3 state below and the historical TR-01 record; add only scoped TinyTeX lookup authentication. Scientific sources, results, frozen contracts and main-only publication conditions remain unchanged. In this project, concluding a PR means preparing its merge, never discarding valid results or using git stash.
+
 # Academic S2 implementation resumed — 1 December 2026
 
 PR106 now adds a direct real-input S2 root/label collection path under the researcher's academic contract, reusing the existing S1 session and independent numerical audits. See research/mvp3/s2-academic-collection.txt and academic-working-contract-20261130.txt. The first proposed release is E0/E1 root extraction, two original primary slots. The controller uses available own-job slots instead of requiring the entire queue empty and never changes other-project jobs. Scientific execution and merge still need author approval. No scientific result or new native call is claimed; earlier qualification packets, the zero-submission stop and all historical evidence remain preserved.
@@ -136,4 +140,13 @@ Earlier entries below are dated history, not current merge/dispatch authority.
 The H25 technical recovery3906 is complete (6/6 gates and independent incumbent audits passed; all six censored at the native time limit). Full source CI44371582565 passed. Preserve all 3891/3905/3906 sources, claims and outputs. The H0 original LP has been independently hashed from the original ZIP whose directory matches the official distribution; see [reference receipt](evidence/pr98/h0-reference-20261118/reference.json).
 
 The next prepared author CLI installs the tested source, qualifies all six hard input bytes, and can submit one explicitly decided preparation job for H0/H5/H10/H15/H20, reusing H25. No new training or evaluation occurs in that stage. Full 990-cell execution follows only after reviewing that return and the concrete 330-block plan/resources. The [runbook](research/pr98-hard-pilot.md) records the new three-hour preparation envelope and unchanged four-hour evaluation-block envelope. No new job is inferred from tool preparation. PR97 remains draft and unchanged; improved labels remain future work.
+
+
+# Historical TR-01 branch status, retained from 23 November 2026
+
+# TR-01 publication readiness — 23 November 2026
+
+PR #101 remains Draft, targeting develop, with a scoped TinyTeX authentication fix. The [English release handoff](research/transition-release-readiness-20261123.md) defines its review and later publication sequence. The #97/#98-only branch synchronization was already completed at 61ba422c147c3a3d9ae04b49f1607ed5fca4d0e1; no new merge, main update or Pages deployment is performed here.
+
+PR #102 separately tracks the operational transition; #99 remains the methodological Draft. Use named transition Sprints TR-01–TR-05 without renaming scientific Sprints S1–S6. Repository/coauthor-facing documents are English; discussion with the researcher may remain PT-BR. The following dated sections preserve historical status.
 
