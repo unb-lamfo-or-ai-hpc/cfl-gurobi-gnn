@@ -1,0 +1,10 @@
+instance,native_runtime_s,native_status,final_gap_fraction,final_audit,original_disposition,original_collector_accepted
+M0,8754.105566978455,2,0.0,qualified,accepted_label,True
+M1,9662.111294984818,2,0.0,qualified,accepted_label,True
+M2,16447.117424964905,11,0.01131800467070541,unqualified,capture_failure,False
+M3,28801.255423069,9,0.01474795846102128,qualified,capture_failure,False
+M4,7804.897747993469,2,0.0,unqualified,incumbent_unavailable_or_invalid,False
+M5,24602.07539010048,2,0.0,qualified,capture_failure,False
+M6,17171.20911383629,2,0.0,unqualified,incumbent_unavailable_or_invalid,False
+M7,24946.912560224533,2,0.0,qualified,capture_failure,False
+M8,12635.731065034866,2,0.0,qualified,accepted_label,True

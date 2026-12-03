@@ -1,0 +1,151 @@
+---
+title: "Graph neural partial starts for capacitated facility location"
+subtitle: "MVP3 methods and preliminary preparation results"
+author: "CFL-GNN research team"
+date: "2026-12-03"
+lang: en-GB
+format:
+  html:
+    toc: true
+    embed-resources: true
+    theme: default
+    number-sections: true
+execute:
+  enabled: false
+---
+
+## Research question and present evidence
+
+This study asks when a graph neural network can supply partial initial values that help a mixed-integer solver reach a specified solution quality sooner, after accounting for the cost of producing that guidance. The application is capacitated facility location. The solver retains the original feasible region and completes, repairs or rejects the proposed partial Start.
+
+MVP3 is an academic experiment. Its outputs are a reproducible comparison and an account of its limitations. It does not aim to deploy an operational system. The two substantive contributions concern conditional optimisation effects (C2) and computational economics (C3). Reproducible measurement supports both contributions.
+
+The current evidence covers preparation. Sixty root-relaxation vectors have passed their numerical audits. All 30 easy labels are accepted. Nine medium label calls have terminal collections, of which the original collector accepts three. There are no received hard results, matched MVP3 training results or S4 B/R/G comparisons in this snapshot. Consequently, these data support statements about feature extraction and label availability, not claims of GNN speedup or GPU scaling. Historical MVP2 results remain separate.
+
+Root vectors and callback trajectories use the informe 66 extraction dated 2 December 2026 at 20:59:24 UTC. Medium terminal outcomes use the progress snapshot dated 3 December 2026 at 10:35:04 UTC. The latter advances terminal outcomes without adding event trajectories for M6–M8. Tables retain that distinction.
+
+## Experimental population and mathematical identity
+
+The population comprises 66 original CFL benchmark parents:30 easy,30 medium and six hard. Easy/medium parents are split into 42 training, nine validation and nine test parents. Hard instances serve transfer evaluation and do not select model parameters or policies. Graph augmentations or presentations of a parent remain within that parent's partition.
+
+The effective problem is minimisation of the original linear objective, including its constant, subject to the original rows, bounds and variable domains. Source LP files retain their original identity and their declared MAXIMIZE sense. Each worker records the change to effective MINIMIZE. B, R and G receive the same original formulation. A partial Start proposes values without fixing variables or adding restrictions.
+
+Each numerical audit recomputes row and bound violations, integrality and objective consistency in the original variable order. The primary tolerances are 1 e-6 for rows and bounds,1e-5 for integrality and 1 e-6 for objective residual. A solver status or reported gap alone does not qualify a point. A rounded canonical vector and its stored raw source are distinct evidence, so failure of the canonical audit does not establish exact infeasibility of every representation of that solution.
+
+## Why the experiment moved to NPAD
+
+The original DGX work provided historical models, observations and software. MVP3 requires CPU memory for larger CFL models as well as comparable GPU resources for the planned serial/distributed learning study. The transition to NPAD separates those requirements: CPU-only solver jobs use the admitted Intel resource profile, while the training plan compares one and four V 100 GPUs under its own admission and budget.
+
+Current solver jobs request one exclusive node, one task,64 logical CPUs corresponding to the recorded 32 physical cores with SMT 2,192 GiB and no GPU. Gurobi Threads=0 remains an automatic solver setting. Requested CPUs are not a claim that every native worker uses that many physical cores. A Slurm task, a hardware thread and a Gurobi session are different quantities.
+
+The dedicated project directory preserves incoming source bundles, immutable attempts and returned results. NPAD's CPU, multi-node and GPU tutorials inform resource requests. An MPI example does not turn a single-process Gurobi solve into distributed optimisation. Likewise, a multi-GPU allocation alone does not implement distributed training. These distinctions matter when interpreting performance and resource cost, without making operational certification a research outcome.
+
+## Two preparation calls per parent
+
+The feature call and label call use independent fresh models. Both use Gurobi 14.0.0, Seed 42, Method=-1, Threads=0, ConcurrentMIP=1, MIPFocus=0 and a native ceiling of 28,800 s. The feature profile sets Presolve=0 and Heuristics=0. The label profile uses Presolve=-1, Heuristics=0.05 and MIPGap=0.0001, equivalent to 0.01%.
+
+The feature observer captures all original variable values at a qualified root MIPNODE event and retains its cut-pass provenance. It then requests termination. Thus an INTERRUPTED native status can accompany a successful feature record. Presolve=0 does not itself disable cutting planes. The event's provenance determines whether the vector is the first pre-cut observation or a later root observation.
+
+The label call searches for an integer incumbent. Admission requires the applicable final audit and a gap at most 0.0001. A qualified feasible incumbent above that gap remains useful descriptive evidence but does not meet the label target. Missing points, numerical failures and capture failures retain distinct dispositions. S2 dataset admission also requires a coverage decision before training.
+
+## Learning and guidance planned for S3
+
+The GNN uses a variable–constraint bipartite graph, with variable, constraint and edge input dimensions 7,5 and 1, two alternating message-passing layers and hidden width 32. Training-only data fit normalisation and class weights. The supervised objective is the mean of four per-graph weighted binary cross-entropies.
+
+The serial and four-GPU DDP arms start from the same parameters and prenormalisation state. Both consume identical ordered global batches over 100 epochs. Four deterministic presentations of each of 42 training parents per epoch give 168 graph presentations and 42 optimiser updates per epoch, or 16,800 presentations and 4,200 updates per arm. Adam uses learning rate 0.001, gradient clipping norm 1.0 and FP32. Equal global work, predictive quality and resource consumption are reported together.
+
+Validation selects the checkpoint with the minimum mean parent loss, using the earliest epoch for a tie. The selected predictor is the arm with lower selected validation loss, with the serial arm resolving an exact tie. The test set does not select the checkpoint or guidance policies.
+
+R ranks binary assignments using root-relaxation values and confidence. G ranks them using the frozen network probabilities. Their support rules are independent. The common policy template admits high-confidence values at or below 0.1 or at or above 0.9, up to 10% of original binary variables, with deterministic original-order tie breaking. Starts leave unselected coordinates unspecified. Their provenance and available completability evidence remain separate from the later solver outcome.
+
+## Fresh B/R/G evaluation retained
+
+S4 retains 15 fresh B calls,15 R calls and 15 G calls. The evaluation parents are E14,E17,E27,E29; M10,M18,M21,M22,M26; and H0,H5,H10,H15,H20,H25. All three methods use fresh models, the common primary 8 h profile and one frozen corrected observer/native implementation. B receives no external Start. R/G receive their frozen partial Starts.
+
+The researcher considered reusing S2 incumbent timings and retained the fresh reference on 3 December 2026. Historical B timing from the more costly collector will not substitute for a new S4 B record. The decision avoids comparing old logging cost with new guidance instrumentation as though only the Start differed. It also retains rotating B/R/G,R/G/B,G/B/R order and prohibits simultaneous methods on the same parent. Matching hardware class and recording allocations reduce imbalance without asserting identical node load.
+
+The primary ledger therefore remains 66 feature calls,66 label calls and 45 evaluation calls, totalling 177. The ceilings are 1,416 native solver-hours and 2,124 reserved solver-job hours. They are planning bounds, not measured consumption or calendar predictions. Separately released supplementary attempts add their actual calls and costs.
+
+## Preliminary preparation results
+
+### Root-feature coverage and size
+
+All 30 easy and 30 medium vectors have accepted root records. No hard root vector has been received. Per easy instance, the matrix has 800 rows,160,400 columns and 320,400 nonzeros. Per medium instance, it has 2,400 rows,1,281,600 columns and 2,561,600 nonzeros.
+
+| Class | Accepted vectors | Rows per instance | Columns per instance | Nonzeros per instance | Median capture(s) | Median native call(s) |
+|---|---:|---:|---:|---:|---:|---:|
+| Easy |30/30|800|160400|320400|1.16|2.18|
+| Medium |30/30|2400|1281600|2561600|10.25|18.66|
+| Hard |0/6 received|N/A|N/A|N/A|N/A|N/A|
+
+Capture time measures the root event carrying the vector. The complete native call includes the return after requested termination. Neither value measures completion of the integer optimisation problem or time in the scheduler queue.
+
+Across all original columns, the exact-zero share is 99.67363% for easy and 99.91371% for medium. The share strictly above 0.50 is 0.24938% and 0.06242%, respectively. No value exactly equals 0.50 in the 60 summarized vectors. The requested positive bin 0<x≤0.50 cannot yet be reconstructed exactly from the delivered aggregate counters because they combine zero, negative residuals and positive values below the threshold. It remains unavailable pending a read-only recount of retained vectors. Numerical residuals will not be rounded into another category to complete the table.
+
+### Labels and numerical qualification
+
+The 30 easy labels meet the terminal target under the stated audits. Their reported final gap is zero for 23 instances, and positive but below 0.0001 for seven. This is numerical qualification under tolerances, not an exact rational optimality certificate.
+
+| Medium parent | Native runtime(s) | Final gap(%) | Final canonical audit | Original collector disposition |
+|---|---:|---:|---|---|
+| M0 | 8754.11 | 0.000000 | qualified | accepted_label |
+| M1 | 9662.11 | 0.000000 | qualified | accepted_label |
+| M2 | 16447.12 | 1.131800 | unqualified | capture_failure |
+| M3 | 28801.26 | 1.474796 | qualified | capture_failure |
+| M4 | 7804.90 | 0.000000 | unqualified | incumbent_unavailable_or_invalid |
+| M5 | 24602.08 | 0.000000 | qualified | capture_failure |
+| M6 | 17171.21 | 0.000000 | unqualified | incumbent_unavailable_or_invalid |
+| M7 | 24946.91 | 0.000000 | qualified | capture_failure |
+| M8 | 12635.73 | 0.000000 | qualified | accepted_label |
+
+The original collector accepts M0,M1 and M8. M5 and M7 have qualified final points and gap zero but retain capture_failure. They are candidates for terminal-label eligibility under a uniform rule that separates point quality from trajectory completeness. This draft does not change their original acceptance. M4 and M6 retain unqualified canonical audits despite native OPTIMAL and gap zero. M6 reports a row violation of 8.76535e-4 and objective residual of 1.15310e-6, exceeding the respective 1 e-6 limits. A repeated solve or relaxed tolerance is not used to select a more favourable point.
+
+### CaptureLimit and the isolated repair
+
+The diagnostic receipts for M2/M3 identify the application's one-million-frame journal cap. CaptureLimit is an application exception, not a native Gurobi limit. The original observer treated a MIPSOL vector descriptor as mandatory even after its optional vector quota was exhausted. Saturation could therefore request termination of the solve. The journal already streamed to disk, so replacing an imagined in-memory buffer would not address this gate.
+
+M2 returned INTERRUPTED after 16,447.12 native seconds with gap 1.1318% and an unqualified canonical point. M3 returned TIME_LIMIT after 28,801.26 s with gap 1.4748% and a qualified final point. Both reported capture failure. These statuses alone do not establish the chronological order of capture failure and time-limit handling in M3. For M5/M7, the received summaries establish capture_failure and qualified finals, without supplying the same detailed observer diagnosis.
+
+The additive correction samples routine progress at one native second per callback type and separately retains first-observed gap crossings. Optional capture saturation no longer requests termination. Mandatory root evidence and final-vector audits remain necessary. Original modules and source bundles stay preserved. DisplayInterval controls native log frequency and does not replace custom capture or point auditing.
+
+The author has launched a separate controller for at most one additional M2 call and one M3 call, with 12 h native and 14 h Slurm limits. It waits for the original medium-label cohort through batch 6. No supplementary result has been received in this snapshot. These attempts cannot replace equal-budget primary timings. Their outcomes, including failures, will be reported with their extra cost.
+
+## Timing, analysis and computational cost
+
+The four gap targets are 10%,5%,1% and 0.01%. For each method, the target-time metric is the first qualified recorded attainment on the observation schedule. Native optimisation time, worker elapsed time and complete preparation/deployment time have separate origins. A missing callback crossing cannot be filled with final Runtime as an exact first-attainment time. The terminal point may instead demonstrate an explicitly labelled upper bound.
+
+The easy records contain 111 observed callback crossings and nine missing crossing events with terminal upper bounds. Intermediate points have not all been independently reaudited by the informe 66 extraction. Final audits do not automatically qualify those earlier vectors. A valid timeout contributes actual follow-up where target-specific censoring is justified. Capture, numerical and infrastructure failures remain separate categories.
+
+For a common qualified target and positive comparable times, the ratios are T_B/T_G and T_R/T_G. Values above one favour G. Each contrast retains its denominator, attainment coverage and exclusions. Primal objective, dual bound, gap, native Work and node counts help explain conditional behaviour without converting logger overhead into a measured guidance benefit.
+
+End-to-end analysis includes the preparation required by the stated use scenario: model loading, feature and graph construction, transfer, inference, Start assembly, optimisation, audit and export as applicable. Training and reusable artifacts have explicit amortisation assumptions. Costs from failed and supplementary calls remain visible. Reusing a label or graph does not erase the cost of producing it, and overlapping clocks are not added twice.
+
+## Sprint dependencies and remaining work
+
+| Sprint | Work package and PR boundary | Exit evidence |
+|---|---|---|
+|S1|S1-A scientific contracts(PR104); S1-B instrumentation(PR105), both merged|Frozen split, profiles, clocks and numerical audits|
+|S2|PR106 collection path, merged; PR107 medium operators/capture correction, Draft; next dataset/graph PR|66 feature/label dispositions, coverage decision, qualified learning artifacts|
+|S3|Separate training and predictor/policy-freeze PRs|Matched serial/DDP returns and validation-selected frozen predictor|
+|S4|Start/paired-dispatch PR, followed by collection/qualification PR|45 fresh B/R/G outcomes with metric-specific eligibility|
+|S5|Comparative-analysis PR|C2/C3 tables, factors, attainment and complete cost analysis|
+|S6|Editorial working draft now; later synthesis and final-audit PRs|Complete article, appendices and reproducibility materials|
+
+Software and editorial preparation may overlap the remaining collection. Training depends on a reviewed S2 dataset, and S4 depends on frozen policies and the selected predictor. The historical calendar retains the 19 December–10 January pause and 18 March 2027 submission target. Those are planning dates and do not certify readiness. Existing PR101 and PR102 cover editorial/runtime transition history and require reconciliation before any integration. They do not substitute for scientific sprint outcomes.
+
+## Limitations and completion criteria
+
+The current sample has complete easy/medium root coverage but incomplete medium-label and hard evidence. The dominant zero class can make aggregate predictive accuracy uninformative. Coverage, per-parent metrics and the class support of the final dataset remain necessary. Numerical canonicalisation and capture failures affect different records and cannot be collapsed into a single solver-success count.
+
+No MVP3 evidence yet establishes a benefit of G over R or B, an equivalent-work training speedup, or an end-to-end break-even point. Final synthesis will report negative and unavailable results as well as favourable outcomes. Hard-instance diagnostics, including a possible Benders branch, require an explicit equivalence and numerical-audit contract and are not completed experiments.
+
+The article and appendices will retain the full migration rationale, original failures, corrected instrumentation, supplementary outcomes and costs. The 66-instance report will be regenerated after the outstanding returns, with per-target provenance and the revised root-value categories. This working draft advances the scientific explanation while preserving the scope of the evidence already collected.
+
+## Evidence and methodological sources
+
+- [Approved MVP3 methodological protocol](https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/blob/develop/docs/research/mvp3/coauthor-methodological-protocol.md), particularly model identity, training, evaluation, censoring and computational economics.
+- [MVP3 preparation and sprint register](https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/blob/develop/docs/research/mvp3/preparation/README.md).
+- [Capture correction under review in PR107](https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/pull/107).
+- [Gurobi callback reference](https://docs.gurobi.com/projects/optimizer/en/current/reference/python/callback.html) and [parameter reference](https://docs.gurobi.com/projects/optimizer/en/current/reference/parameters.html).
+- [NPAD tutorial index](https://npad.ufrn.br/tutorials/).
+- Sanitized snapshot and per-medium table distributed with this working draft. Original event/vector artifacts remain in the preserved research runs.

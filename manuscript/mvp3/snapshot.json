@@ -1,0 +1,164 @@
+{
+  "schema_version": "mvp3-editorial-snapshot-v1",
+  "built_utc": "2026-12-03T15:05:44.525855+00:00",
+  "source_commit": "faa99d433e70b03b00c961345a6f07ca81f60686",
+  "root_and_trajectory_snapshot_utc": "2026-12-02T20:59:24.005062+00:00",
+  "medium_terminal_snapshot_utc": "2026-12-03T10:35:04.364105+00:00",
+  "medium_progress_sha256": "ff30ecfd4fae5a954bf2508f818779cad7728d9861c3660c58afa59aad731dff",
+  "informe66_sha256": "8fbcc0c6179142a0e33bc1ad0a830de96b56e0cd87411cd6168fbf20f870c90b",
+  "accepted_roots": 60,
+  "accepted_easy_labels": 30,
+  "accepted_medium_labels_original_collector": 3,
+  "medium_terminal_collections": 9,
+  "medium_results": [
+    {
+      "instance": "M0",
+      "native_runtime_s": 8754.105566978455,
+      "native_status": 2,
+      "final_gap_fraction": 0.0,
+      "final_audit": "qualified",
+      "original_disposition": "accepted_label",
+      "original_collector_accepted": true
+    },
+    {
+      "instance": "M1",
+      "native_runtime_s": 9662.111294984818,
+      "native_status": 2,
+      "final_gap_fraction": 0.0,
+      "final_audit": "qualified",
+      "original_disposition": "accepted_label",
+      "original_collector_accepted": true
+    },
+    {
+      "instance": "M2",
+      "native_runtime_s": 16447.117424964905,
+      "native_status": 11,
+      "final_gap_fraction": 0.01131800467070541,
+      "final_audit": "unqualified",
+      "original_disposition": "capture_failure",
+      "original_collector_accepted": false
+    },
+    {
+      "instance": "M3",
+      "native_runtime_s": 28801.255423069,
+      "native_status": 9,
+      "final_gap_fraction": 0.01474795846102128,
+      "final_audit": "qualified",
+      "original_disposition": "capture_failure",
+      "original_collector_accepted": false
+    },
+    {
+      "instance": "M4",
+      "native_runtime_s": 7804.897747993469,
+      "native_status": 2,
+      "final_gap_fraction": 0.0,
+      "final_audit": "unqualified",
+      "original_disposition": "incumbent_unavailable_or_invalid",
+      "original_collector_accepted": false
+    },
+    {
+      "instance": "M5",
+      "native_runtime_s": 24602.07539010048,
+      "native_status": 2,
+      "final_gap_fraction": 0.0,
+      "final_audit": "qualified",
+      "original_disposition": "capture_failure",
+      "original_collector_accepted": false
+    },
+    {
+      "instance": "M6",
+      "native_runtime_s": 17171.20911383629,
+      "native_status": 2,
+      "final_gap_fraction": 0.0,
+      "final_audit": "unqualified",
+      "original_disposition": "incumbent_unavailable_or_invalid",
+      "original_collector_accepted": false
+    },
+    {
+      "instance": "M7",
+      "native_runtime_s": 24946.912560224533,
+      "native_status": 2,
+      "final_gap_fraction": 0.0,
+      "final_audit": "qualified",
+      "original_disposition": "capture_failure",
+      "original_collector_accepted": false
+    },
+    {
+      "instance": "M8",
+      "native_runtime_s": 12635.731065034866,
+      "native_status": 2,
+      "final_gap_fraction": 0.0,
+      "final_audit": "qualified",
+      "original_disposition": "accepted_label",
+      "original_collector_accepted": true
+    }
+  ],
+  "class_statistics": [
+    {
+      "family": "easy",
+      "planned_parents": 30,
+      "root_vectors_summarized": 30,
+      "label_collections": 30,
+      "counts": {
+        "total": 4812000,
+        "zero": 4796295,
+        "le_half": 4800000,
+        "ge_half": 12000,
+        "eq_half": 0,
+        "near_zero_1e6": 4796297
+      },
+      "percent_pooled": {
+        "zero": 99.67362842892769,
+        "le_half": 99.75062344139651,
+        "ge_half": 0.24937655860349128,
+        "eq_half": 0.0,
+        "near_zero_1e6": 99.67366999168745
+      }
+    },
+    {
+      "family": "medium",
+      "planned_parents": 30,
+      "root_vectors_summarized": 30,
+      "label_collections": 6,
+      "counts": {
+        "total": 38448000,
+        "zero": 38414823,
+        "le_half": 38424000,
+        "ge_half": 24000,
+        "eq_half": 0,
+        "near_zero_1e6": 38414837
+      },
+      "percent_pooled": {
+        "zero": 99.91370942571785,
+        "le_half": 99.93757802746566,
+        "ge_half": 0.062421972534332085,
+        "eq_half": 0.0,
+        "near_zero_1e6": 99.91374583853516
+      }
+    },
+    {
+      "family": "hard",
+      "planned_parents": 6,
+      "root_vectors_summarized": 0,
+      "label_collections": 0,
+      "counts": {
+        "total": 0,
+        "zero": 0,
+        "le_half": 0,
+        "ge_half": 0,
+        "eq_half": 0,
+        "near_zero_1e6": 0
+      },
+      "percent_pooled": {
+        "zero": null,
+        "le_half": null,
+        "ge_half": null,
+        "eq_half": null,
+        "near_zero_1e6": null
+      }
+    }
+  ],
+  "S4_results_received": false,
+  "dataset_acceptance_changed": false,
+  "native_calls_by_editorial_build": 0
+}

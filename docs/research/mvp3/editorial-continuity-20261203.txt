@@ -1,0 +1,51 @@
+MVP3 SPRINT AND PR CONTINUITY — 3 December2026
+
+S1 completed: PR104 scientific contract and PR105 native instrumentation are merged.
+Their frozen contracts, split, profiles and qualified historical components remain unchanged.
+
+S2 active: PR106 collection path is merged. Draft PR107 adds medium operators and the
+isolated CaptureLimit repair. Its executed repair head9a0143b and all original attempts
+remain fixed. Complete the remaining medium collections and the six hard dispositions,
+then prepare a separate S2 dataset/graph PR with explicit point eligibility and coverage.
+The latest received medium snapshot has9 terminal cells and3 original accepted labels.
+S2 preparation must not substitute for any of the15 new S4 B calls.
+
+S3 next: separate PR packages for matched serial/DDP learning and validation-based
+predictor/policy freeze. Prerequisite: reviewed learning dataset and split. Deliver two
+matched-work returns and the frozen predictor/independent R/G policies. Do not adapt them
+from held-out solver outcomes. Software preparation can overlap collection.
+
+S4 next: a Start/paired-dispatch PR, then a collection/qualification PR. Deliver45 fresh
+calls on15 parents,15each B/R/G, with the same corrected instrumentation,8h profile,
+resource class, audits and rotating order. Preserve original failures and per-target
+denominators. No historical or supplementary run fills a fresh evaluation slot.
+
+S5 next: comparative C2/C3 analysis PR with qualified target-time factors, attainment,
+primal/dual effort, training quality, preparation/deployment costs and conditional reuse.
+Prerequisites are the frozen training and paired evaluation returns, not favourable results.
+
+S6 parallel: an independent English MVP3 editorial Draft PR now, preserving the MVP2
+article and its results. Methods, partial preparation outcomes and limitations can be
+reviewed during S2. Later PRs integrate complete results, article/appendix synthesis and
+the final reproducibility audit. Submission, publication and merges remain separate decisions.
+
+Open legacy transition PRs from the current GitHub read:
+PR101: TR-01 editorial CI/release handoff, Draft to develop. GitHub reports mergeable=false.
+PR102: TR-02–TR-04 runtime/data reconciliation, Draft to develop. GitHub reports mergeable=false.
+Their descriptions contain older pending statements. Reconcile them with current develop
+and retain historical evidence before integration; do not silently close or merge them.
+PR107: active S2 medium/capture package, Draft to develop; remote head9a0143b.
+The editorial package is independent and targets develop. Future numeric IDs are assigned
+only when the corresponding PR is actually created.
+
+Calendar: the approved baseline includes the19December2026–10January2027 pause,
+S3 in25–29January, S4 in1–19February, S5 in22February–5March and S6 in8–18March.
+The submission target remains18March2027. Current progress is ahead of parts of that
+baseline; follow scientific dependencies and actual coverage rather than treating dates
+as proof of completion or a reason to postpone useful offline work.
+
+Current reporting: preserve NPAD migration rationale, all69 earlier Spanish slides,
+66-instance rows and traceable unavailable values. Update the positive root bin only
+from exact recounts of retained vectors. Label tables distinguish original acceptance,
+final-point audit and trajectory availability. Final Informe66 consolidation awaits all
+returns; interim snapshots remain separately dated. No solver/HPC execution is performed.
