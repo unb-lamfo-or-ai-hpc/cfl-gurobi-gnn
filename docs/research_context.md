@@ -1,3 +1,11 @@
+# Fresh B retained — 3 December 2026
+
+Keep15 fresh B,15 R and15 G evaluation calls with one common corrected observer/native implementation and the original8h profiles. Do not reuse S2 incumbent timing as S4 B. The primary ledger remains177 distinct calls; supplementary attempts remain separate. See docs/research/mvp3/s4-fresh-baseline-decision-20261203.md.
+
+# Capture correction and reporting obligation — 2 December 2026
+
+Confirmed M2/M3 CaptureLimit failures arise from the Python journal cap. Prepare isolated v2 capture and two additional M2/M3 label attempts with 12h native/14h Slurm after the existing medium cohort, retaining source faa99d4 and the 8h primary design. A longer limit does not guarantee a label; M2 also has an unqualified rounded point. The author requests later documentation in the article and appendices: versions, cause, failed attempts, numerical audit, supplementary outcomes, total costs, clocks and measurement limitations. Do not replace primary times or select favorable repeats. See research/mvp3/s2-capture-limit-repair-20261202.md. No agent HPC execution or merge.
+
 # Scientific evidence takes priority — 1 December 2026
 
 The author resumed PR106 with a revised academic working contract: no production deployment or general recovery framework; checks must protect scientific validity or reproducibility. The new S2 path uses actual frozen-catalogue inputs and the unchanged S1 primary native session/auditor to collect complete root features and admissible final labels. The proposed first batch contains E0/E1 roots, within the approved66/66/45 primary design. Other-project jobs count toward available slots but are never cancelled/released. Historical plans/attempts and S1 bytes remain preserved. See research/mvp3/s2-academic-collection.txt. Preparation is autonomous; native/HPC execution remains the author's specifically approved CLI and merge remains separate.
