@@ -1,8 +1,62 @@
-# TR-01 publication readiness — 23 November 2026
+# TR-01 integration prepared — 3 December 2026
 
-PR #101 remains Draft, targeting develop, with a scoped TinyTeX authentication fix. The [English release handoff](research/transition-release-readiness-20261123.md) defines its review and later publication sequence. The #97/#98-only branch synchronization was already completed at 61ba422c147c3a3d9ae04b49f1607ed5fca4d0e1; no new merge, main update or Pages deployment is performed here.
+The author explicitly authorised merging PR101 into develop. Preserve the current MVP3 state below and the historical TR-01 record; add only scoped TinyTeX lookup authentication. Scientific sources, results, frozen contracts and main-only publication conditions remain unchanged. In this project, concluding a PR means preparing its merge, never discarding valid results or using git stash.
 
-PR #102 separately tracks the operational transition; #99 remains the methodological Draft. Use named transition Sprints TR-01–TR-05 without renaming scientific Sprints S1–S6. Repository/coauthor-facing documents are English; discussion with the researcher may remain PT-BR. The following dated sections preserve historical status.
+# Academic S2 implementation resumed — 1 December 2026
+
+PR106 now adds a direct real-input S2 root/label collection path under the researcher's academic contract, reusing the existing S1 session and independent numerical audits. See research/mvp3/s2-academic-collection.txt and academic-working-contract-20261130.txt. The first proposed release is E0/E1 root extraction, two original primary slots. The controller uses available own-job slots instead of requiring the entire queue empty and never changes other-project jobs. Scientific execution and merge still need author approval. No scientific result or new native call is claimed; earlier qualification packets, the zero-submission stop and all historical evidence remain preserved.
+
+# NPAD pre-submission documentation review completed - 30 November 2026
+
+The user-required index/20-article [NPAD tutorial review](research/mvp3/npad-tutorial-review-20261130.md) is complete, with private snapshots and a public URL/hash manifest. Applicable guidance confirms one task with CPUs per task for this qualification; 64 logical CPUs target the observed 32 physical cores with SMT2. NumNodes=1-1 is pending diagnostic output, while the submitted directive is already --nodes=1. Multi-node MPI and explicit GPU requests are separate workflows; current profiles retain zero GPU. No resource request, worker, policy or approved plan changed. Only public website pages were read; no NPAD account access/submission or Gurobi call occurred. Exact-source operator qualification and explicit native CLI release remain separate gates.
+
+# MVP3 exact technical plan reviewed - 30 November 2026
+
+The received plan0c9737db has independently replayed SHA256 d7aef48a and matching script hashes, full resource directives and worker argv. The [plan receipt](research/mvp3/s2-plan-review-20261130.json) keeps raw private node/account data out of Git. A separately reviewed author operator prepares two test-only checks followed by at most two submissions after explicit author release and a no-other-project-Gurobi attestation. It preserves the plan, records release/job intents, blocks duplicate submission and retains ambiguous failures without retry. Source66 workers and all prior environments/evidence remain unchanged. No scheduler/native action or merge has been performed; scientific S2 and actual production qualification remain pending.
+
+# MVP3 supplement return reviewed - 30 November 2026
+
+The author's supplementary environment passed all38 pinned metadata/dependency checks, JSON validation and logtools import without importing Gurobi. The three inherited package metadata records are unchanged. Fresh source66f6137 discovery reports no own jobs, no read-command errors and zero native/job/scientific activity. The [sanitized return review](research/mvp3/s2-environment-result-20261130.json) records identities and limits; raw inventories remain private. Native DLL/license and production allocation are still unqualified. The next author CLI only renders the two proposals with the unchanged source66 runtime and returns exact plan/script hashes; it does not invoke the scheduler or solver. No code, test, policy, historical source or existing environment is changed by this documentary receipt.
+
+# MVP3 isolated discovery reviewed - 30 November 2026
+
+The author returned source66f6137 discovery under -I: selected gurobipy metadata14.0.0, prefix module origin, disabled user site and zero native/job/scientific activity are confirmed. All 66 stored names/sizes remain present. The two remaining dependency gaps are jsonschema and gurobi-logtools. A standalone, tested author recipe now prepares an exclusive supplementary venv and a hash-locked 38-package dependency closure, while inheriting the original Gurobi14/NumPy/psutil unchanged. It performs no solve or submission; package installation and fresh discovery are prepared for the author CLI only. Original environments, source66 runtime, received records and historical packets remain intact. Native DLL/license, production allocation and scientific S2 remain unqualified. See the [supplement runbook](research/mvp3/s2-environment-supplement.md).
+
+# MVP3 production discovery reviewed - 28 November 2026
+
+Follow-up provenance identifies13.0.2 in the user site as the selected module, ahead of14.0.0 already installed in the interpreter prefix. The preparation now requires python -I -B for author launchers, jobs and child probes, with sealed runtime-isolation evidence and rejection of nonisolated input/returns. Neither package installation is removed or changed. A zero-SDK isolated metadata check is the next author CLI step; dependency gaps and native/production qualification remain separate and unresolved.
+
+The received source7cc1ecb discovery completed read-only: zero native environments, optimisation calls or submitted jobs, and all 66 catalogue names/stored sizes present. The named G14 interpreter reports gurobipy distribution metadata13.0.2; jsonschema and gurobi-logtools are absent. Native SDK provenance and a qualified Gurobi14 environment remain unresolved, so no allocation probes or scientific calls are released. The observed CPU profiles have distinct Intel256/512 partitions; the generator now binds each slot to its own reviewed partition. Production policy v3 preserves the prior v1/v2 configurations and dedicated execution directory. A zero-solver metadata-origin diagnostic is prepared for the author CLI; the original environment is not modified. See the [runbook](research/mvp3/s2-production-qualification.md).
+
+# MVP3 dedicated execution directory - 27 November 2026
+
+The author requires /home/vrrcelestino/cfl-gurobi-gnn-mvp30 for all new MVP3 transfers and runtime artifacts. Production preparation v2 confines transfers to incoming/<source> and execution/source/plan/return paths to runs/<source>, with explicit CLI, Slurm and child working directories. Root-home paths in the 26 November handoff are superseded; the old packet remains historical. Directory creation is prepared as an author CLI step before transfer and has not been executed by the agent. PR106 remains Draft, with no HPC/native call or merge. See the [updated runbook](research/mvp3/s2-production-qualification.md).
+
+# MVP3 S1 integrated; S2 production qualification prepared - 26 November 2026
+
+PR105 was explicitly approved and merged into develop at d50a71b1254afa66f2d60869adc0d8472a95816a, preserving the approved d7e472ebfd47b47000ccb8fabaddf4671fad381a tree. The researcher now authorises autonomous preparation of S2 production environment/resource qualification, offline tests and concrete author CLI commands, with Windows child GRB_LICENSE_FILE pointing to C:\gurobi1400\gurobi.lic. The [staged runbook](research/mvp3/s2-production-qualification.md) separates zero-native read-only NPAD discovery, immutable two-profile proposals, separately released bounded tiny probes and closed-job reconciliation. Existing qualified S1-B file bytes and all historical attempts remain unchanged. No native call, HPC access, job submission, installation, scientific observation or further merge is performed by this preparation. Neither inventory nor a tiny technical return establishes real-CFL memory/performance adequacy or releases the 177 primary calls. Earlier pending-merge paragraphs below are dated snapshots.
+
+# MVP3 S1-A integrated; S1-B implementation - 26 November 2026
+
+S1-B local technical closeout: source dab3b99ef8172d320223d05f74155eeeac063768 passed all nine CI jobs and five specifically authorised tiny native Gurobi14.0.0 calls. Independent original-row replay and identity/parameter/Start/log/seal checks passed all five. Root objective10.5 and bound11 were retained separately; incumbent/B/R/G ended OPTIMAL at11, with synthetic B/R/G Start sizes0/2/2. The [qualification register](research/mvp3/s1b-qualification-attempts-20261126.json) records hashes, code-tree IDs and scope. All86 return files have a hash-matched private workspace preservation copy; all three earlier zero-optimise admission failures remain intact. Final closeout changes documentation only. PR105 remains Draft, awaiting its own merge decision; every further CLI invocation needs a new release. Next: production resource/environment qualification before S2 collection. There are zero scientific observations and no HPC or main changes. Older pending text below records earlier snapshots.
+
+Latest S1-B update: three specifically authorised local invocations are preserved with zero optimise intents/calls. The ASCII-path d258258 invocation read the model and reached parameter inventory; the current correction covers native parameter infinities, ASCII Windows reader paths, safe parameter-name diagnostics and unique invocation IDs, with110 passing offline tests. See the [three-attempt register](research/mvp3/s1b-qualification-attempts-20261126.json). Current-source CI and a new exact-source CLI decision remain pending; no native optimisation or scientific result is inferred from the admission steps. All historical components and the sealed S1-A bundle remain unchanged.
+
+S1-B qualification update: all nine CI jobs passed source f6cf5fa8ef640ee55fa2828d0b362971986b0cc1. The specifically authorised local CLI ran once and stopped at its first worker with GurobiError before any optimize intent (zero optimisation calls). Preserve the [sanitized receipt](research/mvp3/s1b-qualification-attempt-20261126.json) and private original files. Earlier Dell qualification had explicitly routed the existing Gurobi14 license in the child; the corrected worker now requires that path and records safe phase/error-code diagnostics. The corrected source has106 passing offline tests; new exact-source CI and a new specific CLI decision remain required. No automatic retry, HPC or further merge has occurred. The earlier prospective wording below describes the prior snapshot.
+
+The researcher explicitly approved PR104; its reviewed head a2f475682e7b51055d24f487eb2a125426c3373c was merged into develop at edad5cc57f287d178706c2b91de8ba27e7878baa after nine successful CI jobs. The merge tree equals the approved head. See the [integration receipt](research/mvp3/s1a-integration-20261126.json). Main and installed HPC sources remain unchanged.
+
+Autonomous S1-B implementation and offline tests continue in a separate Draft PR. The [instrumentation design and local CLI qualification envelope](research/mvp3/s1b-instrumentation.md) distinguish captured native evidence, independent numerical audits, process/job/native memory and partial terminal collection. The sealed S1-A bundle is unchanged. Actual Gurobi14 API/log qualification and production resource qualification are pending. The prospective five-call tiny local qualification needs a separate concrete author CLI approval; no real native call, research observation, training, inference or HPC action is implied. Further merges retain their own author decision.
+
+# MVP3 S1-A implementation - 26 November 2026
+
+The researcher authorised autonomous S1-A implementation and a Draft PR into develop, with offline tests, historical preservation, no HPC calls and no merge. The [S1-A contract](research/mvp3/s1a-contract.md) introduces a versioned offline package, frozen seed-42 stratified 42/9/9 parent IDs, a sanitized 66-input catalogue, the 177-call PLANNED ledger and strict evidence schemas/relational checks. The held-out parents are E14/E17/E27/E29 and M10/M18/M21/M22/M26; H0/H5/H10/H15/H20/H25 remain transfer-only. No feature, label, training, inference or evaluation observation is generated by this implementation. S1-B instrumentation and subsequent execution releases remain next milestones.
+
+# MVP3 approved protocol and final preparation - 23 November 2026
+
+Protocol v3 was approved by the researcher and merged in PR99 at 22d5089f59f7306d97f7d5410f248d6b45ebdc0b. The [final preparation dossier](research/mvp3/preparation/README.md) consolidates the English plan and Appendices A-D, hypotheses, design, workbook, resource budget and acceptance milestones. Implementation starts with S1 in the next Codex chat after the preparation review/integration.
+
+No MVP3 scientific call, training, inference, Slurm release, Benders implementation or remote checkout/environment update is inferred from this documentary work. PR101 and PR102 remain Draft. Author CLI and specific merge/publication decisions retain their scope. Earlier dated status sections describe historical snapshots.
 
 # MVP2 closeout and MVP3 transition — 19 November 2026
 
@@ -86,3 +140,13 @@ Earlier entries below are dated history, not current merge/dispatch authority.
 The H25 technical recovery3906 is complete (6/6 gates and independent incumbent audits passed; all six censored at the native time limit). Full source CI44371582565 passed. Preserve all 3891/3905/3906 sources, claims and outputs. The H0 original LP has been independently hashed from the original ZIP whose directory matches the official distribution; see [reference receipt](evidence/pr98/h0-reference-20261118/reference.json).
 
 The next prepared author CLI installs the tested source, qualifies all six hard input bytes, and can submit one explicitly decided preparation job for H0/H5/H10/H15/H20, reusing H25. No new training or evaluation occurs in that stage. Full 990-cell execution follows only after reviewing that return and the concrete 330-block plan/resources. The [runbook](research/pr98-hard-pilot.md) records the new three-hour preparation envelope and unchanged four-hour evaluation-block envelope. No new job is inferred from tool preparation. PR97 remains draft and unchanged; improved labels remain future work.
+
+
+# Historical TR-01 branch status, retained from 23 November 2026
+
+# TR-01 publication readiness — 23 November 2026
+
+PR #101 remains Draft, targeting develop, with a scoped TinyTeX authentication fix. The [English release handoff](research/transition-release-readiness-20261123.md) defines its review and later publication sequence. The #97/#98-only branch synchronization was already completed at 61ba422c147c3a3d9ae04b49f1607ed5fca4d0e1; no new merge, main update or Pages deployment is performed here.
+
+PR #102 separately tracks the operational transition; #99 remains the methodological Draft. Use named transition Sprints TR-01–TR-05 without renaming scientific Sprints S1–S6. Repository/coauthor-facing documents are English; discussion with the researcher may remain PT-BR. The following dated sections preserve historical status.
+
