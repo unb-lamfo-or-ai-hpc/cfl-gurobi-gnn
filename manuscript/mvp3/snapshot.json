@@ -1,15 +1,15 @@
 {
-  "schema_version": "mvp3-editorial-snapshot-v1",
-  "built_utc": "2026-12-03T15:05:44.525855+00:00",
+  "schema_version": "mvp3-editorial-snapshot-v2",
   "source_commit": "faa99d433e70b03b00c961345a6f07ca81f60686",
   "root_and_trajectory_snapshot_utc": "2026-12-02T20:59:24.005062+00:00",
-  "medium_terminal_snapshot_utc": "2026-12-03T10:35:04.364105+00:00",
-  "medium_progress_sha256": "ff30ecfd4fae5a954bf2508f818779cad7728d9861c3660c58afa59aad731dff",
+  "medium_terminal_snapshot_utc": "2026-12-03T18:38:51.240637+00:00",
+  "medium_progress_sha256": "3c5b2e6423701cda80083097842b5cdd1dd8a6d075a40f4e6387149d829452a0",
   "informe66_sha256": "8fbcc0c6179142a0e33bc1ad0a830de96b56e0cd87411cd6168fbf20f870c90b",
   "accepted_roots": 60,
   "accepted_easy_labels": 30,
   "accepted_medium_labels_original_collector": 3,
-  "medium_terminal_collections": 9,
+  "medium_terminal_collections": 10,
+  "primary_native_returns_received": 100,
   "medium_results": [
     {
       "instance": "M0",
@@ -91,6 +91,15 @@
       "final_audit": "qualified",
       "original_disposition": "accepted_label",
       "original_collector_accepted": true
+    },
+    {
+      "instance": "M9",
+      "native_runtime_s": 28801.224802017212,
+      "native_status": 9,
+      "final_gap_fraction": 0.10641970166353285,
+      "final_audit": "unqualified",
+      "original_disposition": "incumbent_unavailable_or_invalid",
+      "original_collector_accepted": false
     }
   ],
   "class_statistics": [
@@ -119,7 +128,7 @@
       "family": "medium",
       "planned_parents": 30,
       "root_vectors_summarized": 30,
-      "label_collections": 6,
+      "label_collections": 10,
       "counts": {
         "total": 38448000,
         "zero": 38414823,

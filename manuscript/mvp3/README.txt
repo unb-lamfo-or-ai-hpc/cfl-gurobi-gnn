@@ -1,7 +1,1 @@
-MVP3 English working manuscript,3 December2026.
-
-This independent Quarto project preserves the historical MVP2 article at ../index.qmd.
-It reports partial preparation results, not final GNN effects.
-Render offline: quarto render index.qmd --to html
-snapshot.json binds the two source snapshots; medium-results.csv preserves original collector statuses.
-Do not merge or deploy from an editorial render.
+Current MVP3 article and appendices, English EN. Render with Quarto from this directory. The article retains the PR97 title, abstract, Introduction and Related Work verbatim. Current results are provisional and source-dated. No S4 result is available.

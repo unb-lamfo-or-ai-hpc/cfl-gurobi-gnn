@@ -1,51 +1,14 @@
-MVP3 SPRINT AND PR CONTINUITY — 3 December2026
+MVP3 CONTINUITY — 3 December 2026
 
-S1 completed: PR104 scientific contract and PR105 native instrumentation are merged.
-Their frozen contracts, split, profiles and qualified historical components remain unchanged.
+S1: scientific contracts, profiles, split and native instrumentation implemented. Preserve their identities and numerical contracts.
+S2: complete 66-parent feature/label dispositions, numerical qualification and coverage review, then construct and freeze the learning graphs. Current evidence: 60 accepted roots, 30 easy labels and 3 accepted medium labels among 10 medium terminal collections. The latest terminal snapshot is 3 December 2026 18:38:51 UTC. M9 timed out with gap 10.641970% and an unqualified canonical row audit. S2 is not fully accepted. Original point and capture dispositions remain unchanged.
+S3: matched serial/four-GPU learning, then validation-based predictor and independent R/G policy freeze. No test-driven selection.
+S4: 15 fresh B, 15 fresh R and 15 fresh G calls; common corrected observer, resources and audits. Preparation timings do not substitute for B.
+S5: C2/C3 analysis with target-specific eligibility, coverage, time ratios T_B/T_G and T_R/T_G, fixed-budget quality and complete computational costs.
+S6: English article/appendices and Spanish presentation advance with received data; final synthesis follows qualified outcomes. The article title, abstract, Introduction including question/objectives, and Related Work are protected from PR97. Only subsequent scientific sections may be updated.
 
-S2 active: PR106 collection path is merged. Draft PR107 adds medium operators and the
-isolated CaptureLimit repair. Its executed repair head9a0143b and all original attempts
-remain fixed. Complete the remaining medium collections and the six hard dispositions,
-then prepare a separate S2 dataset/graph PR with explicit point eligibility and coverage.
-The latest received medium snapshot has9 terminal cells and3 original accepted labels.
-S2 preparation must not substitute for any of the15 new S4 B calls.
+Superseded editorial and operational history is retained in GitHub PR records, outside current reader documentation. Valid historical scientific results retain their source population and limitations.
 
-S3 next: separate PR packages for matched serial/DDP learning and validation-based
-predictor/policy freeze. Prerequisite: reviewed learning dataset and split. Deliver two
-matched-work returns and the frozen predictor/independent R/G policies. Do not adapt them
-from held-out solver outcomes. Software preparation can overlap collection.
+The 66-parent report keeps missing event times distinct from qualified final-runtime upper bounds. Root-value percentages use all original columns. Exact counts for 0<x<=0.50 require a read-only recount that separates negative residuals. Pending outcomes are not observations.
 
-S4 next: a Start/paired-dispatch PR, then a collection/qualification PR. Deliver45 fresh
-calls on15 parents,15each B/R/G, with the same corrected instrumentation,8h profile,
-resource class, audits and rotating order. Preserve original failures and per-target
-denominators. No historical or supplementary run fills a fresh evaluation slot.
-
-S5 next: comparative C2/C3 analysis PR with qualified target-time factors, attainment,
-primal/dual effort, training quality, preparation/deployment costs and conditional reuse.
-Prerequisites are the frozen training and paired evaluation returns, not favourable results.
-
-S6 parallel: an independent English MVP3 editorial Draft PR now, preserving the MVP2
-article and its results. Methods, partial preparation outcomes and limitations can be
-reviewed during S2. Later PRs integrate complete results, article/appendix synthesis and
-the final reproducibility audit. Submission, publication and merges remain separate decisions.
-
-Transition PR integration completed,3 December2026:
-PR101: merged into develop at3b275b225559e42052c11adea278889e652eb8cd after its CI passed. Scoped TinyTeX authentication and the original release handoff are preserved.
-PR102: merged into develop at75e5147e78212fc67087ecf589847368af98e43f after all checks passed. All26 original transition files retain their Git blob identities; retained templates were not executed.
-The author clarified that concluding a PR means preparing and completing merge into develop.
-No git stash, result disposal, branch deletion or new runtime qualification occurred.
-PR107: active S2 medium/capture package, Draft to develop; remote head9a0143b.
-PR108 is the independent editorial package targeting develop. Future numeric IDs are assigned
-only when the corresponding PR is actually created.
-
-Calendar: the approved baseline includes the19December2026–10January2027 pause,
-S3 in25–29January, S4 in1–19February, S5 in22February–5March and S6 in8–18March.
-The submission target remains18March2027. Current progress is ahead of parts of that
-baseline; follow scientific dependencies and actual coverage rather than treating dates
-as proof of completion or a reason to postpone useful offline work.
-
-Current reporting: preserve NPAD migration rationale, all69 earlier Spanish slides,
-66-instance rows and traceable unavailable values. Update the positive root bin only
-from exact recounts of retained vectors. Label tables distinguish original acceptance,
-final-point audit and trajectory availability. Final Informe66 consolidation awaits all
-returns; interim snapshots remain separately dated. No solver/HPC execution is performed.
+Academic scope: reproducible research and robust results; no production deployment. Preserve all executions. Agent work makes no HPC/native calls. Author CLI remains manual; merges require explicit approval.

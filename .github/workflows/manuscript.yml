@@ -45,6 +45,7 @@ jobs:
       - name: Validate static sources and evidence boundaries
         run: |
           python scripts/manuscript/check_manuscript.py
+          python scripts/manuscript/check_mvp3_editorial.py
           python -m unittest discover -s tests/manuscript -v
           python -m unittest discover -s tests/archive -v
       - name: Render reviewed diagnostic figures without solver or training execution
