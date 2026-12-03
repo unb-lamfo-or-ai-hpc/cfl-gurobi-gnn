@@ -23,15 +23,15 @@ Variable nodes have seven inputs: objective coefficient, lower bound, upper boun
 
 | Class | Root vectors | Rows/model | Columns/model | Nonzeros/model | Exact zero (%) | 0<x<=0.50 (%) | x>0.50 (%) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-|easy|30|800|160400|320400|99.67363|N/A|0.24938|
-|medium|30|2400|1281600|2561600|99.91371|N/A|0.06242|
+|easy|30|800|160400|320400|99.67363|0.07700|0.24938|
+|medium|30|2400|1281600|2561600|99.91371|0.02387|0.06242|
 |hard|0 received|N/A|N/A|N/A|N/A|N/A|N/A|
 
-Percentages pool all original columns. There are no stored values exactly equal to 0.50. Nonzero values at most 0.50 number 3,705 for easy and 9,177 for medium; negative residuals have not been separated from positive values in the delivered aggregate. These counts therefore do not equal the requested positive-bin count. Optimal integer labels do not imply integral root vectors. The missing bin will be filled from a read-only recount of retained vectors, without rounding residuals into zero.
+Percentages pool all original columns. The read-only recount of 3 December 2026 20:42:05 UTC finds 3,705 easy and 9,177 medium coordinates strictly above zero and at most 0.50; no negative values or values exactly equal to 0.50 occur. Small positive residuals remain positive rather than being rounded into the exact-zero class. Optimal integer labels do not imply integral continuous root vectors.
 
 # Per-instance timing and final gap
 
-This table covers all 66 planned parents. Root and threshold trajectories use the 2 December 2026 20:59:24 UTC report. Medium final outcomes through M9 use the 3 December 2026 18:38:51 UTC progress snapshot. N/A means no corresponding evidence was delivered. Times are seconds; final gaps are percentages. An asterisk marks a final-runtime upper bound where no crossing event was recorded, not an exact first-attainment time. The CSV retains each timing origin. Intermediate incumbents were not all independently reaudited by this extraction; these are descriptive observed times, not a qualified S4 comparison. A final result does not fabricate missing earlier threshold events.
+This table covers all 66 planned parents from the 3 December 2026 20:42:05 UTC report. N/A means no corresponding evidence was delivered. Times are seconds; final gaps are percentages. An asterisk marks a qualified final-runtime upper bound where no crossing was recorded, not an exact first-attainment time. The CSV retains each timing origin. Intermediate incumbents were not all independently reaudited by this extraction; these are descriptive observed times, not a qualified S4 comparison.
 
 | ID | Root event (s) | Root native (s) | Label native (s) | 10% (s) | 5% (s) | 1% (s) | 0.01% (s) | Final gap (%) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -71,11 +71,11 @@ This table covers all 66 planned parents. Root and threshold trajectories use th
 |M3|10.05|18.45|28801.26|25303.79|26887.57|N/A|N/A|1.474796|
 |M4|10.06|18.35|7804.90|5713.85|7263.58|7753.06|7803.56|0.000000|
 |M5|10.94|19.29|24602.08|10222.91|13259.44|24602.08*|24602.08*|0.000000|
-|M6|10.19|18.48|17171.21|N/A|N/A|N/A|N/A|0.000000|
-|M7|10.30|18.79|24946.91|24946.91*|24946.91*|24946.91*|24946.91*|0.000000|
-|M8|10.96|19.58|12635.73|12635.73*|12635.73*|12635.73*|12635.73*|0.000000|
+|M6|10.19|18.48|17171.21|13400.82|14775.71|16794.85|17169.96|0.000000|
+|M7|10.30|18.79|24946.91|15534.02|18342.12|24946.91*|24946.91*|0.000000|
+|M8|10.96|19.58|12635.73|7419.08|12295.96|12602.80|12634.20|0.000000|
 |M9|9.79|17.96|28801.22|N/A|N/A|N/A|N/A|10.641970|
-|M10|10.63|18.88|N/A|N/A|N/A|N/A|N/A|N/A|
+|M10|10.63|18.88|6525.02|4627.57|6057.98|6516.88|6524.73|0.000000|
 |M11|10.33|18.86|N/A|N/A|N/A|N/A|N/A|N/A|
 |M12|9.79|17.97|N/A|N/A|N/A|N/A|N/A|N/A|
 |M13|10.44|18.77|N/A|N/A|N/A|N/A|N/A|N/A|
@@ -109,3 +109,7 @@ CaptureLimit is the application's journal cap, not a Gurobi parameter. Optional 
 # Planned analysis
 
 Fifteen fresh evaluation parents each receive B, R and G, totalling 45 calls with one common corrected observer, resource profile and audit policy. T_B/T_G and T_R/T_G above one favour G at a common qualified target. Target coverage, fixed-budget gaps, training quality and preparation/application cost retain separate denominators. No preparation runtime substitutes for a fresh B evaluation. Current S2 observations do not establish an optimisation or GPU-training benefit.
+
+# M9 numerical diagnosis
+
+The retained variable-order hash verifies the mapping of coordinate 1280209 to x1280209. Its stored raw value 1.296620221352962e-7 was rounded to zero. In original row R1009, the coefficient is -800; the row sense is <=0. Removing that contribution increases activity by 1.0372961770823695e-4 and explains the canonical violation 1.0372963041471728e-4 to about 1.27e-11. This is a row-specific demonstration of tolerance-enabled capacity leakage. It is not an independent replay of every raw row or an exact optimality certificate. Native termination was TIME_LIMIT at gap 10.641970%; observer failure was absent. These are distinct from CaptureLimit failures. A longer budget alone does not control feasibility after integer rounding.

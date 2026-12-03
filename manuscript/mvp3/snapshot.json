@@ -1,15 +1,15 @@
 {
   "schema_version": "mvp3-editorial-snapshot-v2",
   "source_commit": "faa99d433e70b03b00c961345a6f07ca81f60686",
-  "root_and_trajectory_snapshot_utc": "2026-12-02T20:59:24.005062+00:00",
-  "medium_terminal_snapshot_utc": "2026-12-03T18:38:51.240637+00:00",
+  "root_and_trajectory_snapshot_utc": "2026-12-03T20:42:05.889436+00:00",
+  "medium_terminal_snapshot_utc": "2026-12-03T20:42:05.889436+00:00",
   "medium_progress_sha256": "3c5b2e6423701cda80083097842b5cdd1dd8a6d075a40f4e6387149d829452a0",
-  "informe66_sha256": "8fbcc0c6179142a0e33bc1ad0a830de96b56e0cd87411cd6168fbf20f870c90b",
+  "informe66_sha256": "bf05a9382daeaceaa7fdc1e387ffc118f706c3b383020f5ade0df4da048cdbbc",
   "accepted_roots": 60,
   "accepted_easy_labels": 30,
-  "accepted_medium_labels_original_collector": 3,
-  "medium_terminal_collections": 10,
-  "primary_native_returns_received": 100,
+  "accepted_medium_labels_original_collector": 4,
+  "medium_terminal_collections": 11,
+  "primary_native_returns_received": 101,
   "medium_results": [
     {
       "instance": "M0",
@@ -100,6 +100,15 @@
       "final_audit": "unqualified",
       "original_disposition": "incumbent_unavailable_or_invalid",
       "original_collector_accepted": false
+    },
+    {
+      "instance": "M10",
+      "native_runtime_s": 6525.016319990158,
+      "native_status": 2,
+      "final_gap_fraction": 0.0,
+      "final_audit": "qualified",
+      "original_disposition": "accepted_label",
+      "original_collector_accepted": true
     }
   ],
   "class_statistics": [
@@ -114,35 +123,47 @@
         "le_half": 4800000,
         "ge_half": 12000,
         "eq_half": 0,
-        "near_zero_1e6": 4796297
+        "near_zero_1e6": 4796297,
+        "positive_le_half": 3705,
+        "gt_half": 12000,
+        "negative": 0
       },
       "percent_pooled": {
         "zero": 99.67362842892769,
         "le_half": 99.75062344139651,
         "ge_half": 0.24937655860349128,
         "eq_half": 0.0,
-        "near_zero_1e6": 99.67366999168745
+        "near_zero_1e6": 99.67366999168745,
+        "positive_le_half": 0.07699501246882794,
+        "gt_half": 0.24937655860349128,
+        "negative": 0.0
       }
     },
     {
       "family": "medium",
       "planned_parents": 30,
       "root_vectors_summarized": 30,
-      "label_collections": 10,
+      "label_collections": 11,
       "counts": {
         "total": 38448000,
         "zero": 38414823,
         "le_half": 38424000,
         "ge_half": 24000,
         "eq_half": 0,
-        "near_zero_1e6": 38414837
+        "near_zero_1e6": 38414837,
+        "positive_le_half": 9177,
+        "gt_half": 24000,
+        "negative": 0
       },
       "percent_pooled": {
         "zero": 99.91370942571785,
         "le_half": 99.93757802746566,
         "ge_half": 0.062421972534332085,
         "eq_half": 0.0,
-        "near_zero_1e6": 99.91374583853516
+        "near_zero_1e6": 99.91374583853516,
+        "positive_le_half": 0.02386860174781523,
+        "gt_half": 0.062421972534332085,
+        "negative": 0.0
       }
     },
     {
@@ -156,18 +177,27 @@
         "le_half": 0,
         "ge_half": 0,
         "eq_half": 0,
-        "near_zero_1e6": 0
+        "near_zero_1e6": 0,
+        "positive_le_half": 0,
+        "gt_half": 0,
+        "negative": 0
       },
       "percent_pooled": {
         "zero": null,
         "le_half": null,
         "ge_half": null,
         "eq_half": null,
-        "near_zero_1e6": null
+        "near_zero_1e6": null,
+        "positive_le_half": null,
+        "gt_half": null,
+        "negative": null
       }
     }
   ],
   "S4_results_received": false,
   "dataset_acceptance_changed": false,
-  "native_calls_by_editorial_build": 0
+  "native_calls_by_editorial_build": 0,
+  "terminal_source": "informe66-v2 original label_evidence",
+  "strict_root_bins_received": true,
+  "earlier_medium_progress_snapshot_utc": "2026-12-03T18:38:51.240637+00:00"
 }
