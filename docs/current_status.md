@@ -1,6 +1,18 @@
+# Current MVP3 continuity — 3 December 2026
+
+S2 has60 accepted roots and33 original accepted labels in the latest received metadata; nine medium calls have terminal records. Keep15 fresh B calls. The native code and executed repair packet are unchanged. Current transition evidence and historical status below are preserved without git stash. PR101/102 integration has explicit author authority; no further merge or native execution is implied.
+
 # CaptureLimit diagnosed; isolated correction prepared — 2 December 2026
 
 The received snapshot contains 60 root vectors and 32 accepted labels. M2/M3 exhausted the application's one-million-frame journal; M2 returned INTERRUPTED and M3 TIME_LIMIT, both with CaptureLimit in the observer. M2 also failed the canonical row audit. The additive v2 sampler and two-attempt repair keep historical workers/configs/controllers unchanged. Twelve-hour M2/M3 attempts are supplementary, manual and deferred until the existing medium-label cohort closes; no repair call has executed. All 232 offline tests passed locally with four Windows/POSIX skips using extended temporary paths; the 12 new tests exercise the observed cap and repair admission/scheduling. The author requires later article/appendix integration of diagnosis, correction, outcomes, costs and limitations. See [the detailed record](research/mvp3/s2-capture-limit-repair-20261202.md). Draft PR107 remains unmerged.
+
+# TR-02–TR-04 evidence integration prepared — 3 December 2026
+
+The author explicitly authorised merging PR102 into develop. All26 original transition files are retained at their original Git blob identities, including runtime, license qualification, migration, input inventory and checkout-binding receipts. Keep current MVP3 state and historical results. This integration does not execute the retained templates, repeat qualification, read a license or submit HPC work. Concluding PRs means preparing their merge; no git stash or disposal of valid results is permitted.
+
+# TR-01 integration prepared — 3 December 2026
+
+The author explicitly authorised merging PR101 into develop. Preserve the current MVP3 state below and the historical TR-01 record; add only scoped TinyTeX lookup authentication. Scientific sources, results, frozen contracts and main-only publication conditions remain unchanged. In this project, concluding a PR means preparing its merge, never discarding valid results or using git stash.
 
 # Academic S2 implementation resumed — 1 December 2026
 
@@ -140,4 +152,56 @@ Earlier entries below are dated history, not current merge/dispatch authority.
 The H25 technical recovery3906 is complete (6/6 gates and independent incumbent audits passed; all six censored at the native time limit). Full source CI44371582565 passed. Preserve all 3891/3905/3906 sources, claims and outputs. The H0 original LP has been independently hashed from the original ZIP whose directory matches the official distribution; see [reference receipt](evidence/pr98/h0-reference-20261118/reference.json).
 
 The next prepared author CLI installs the tested source, qualifies all six hard input bytes, and can submit one explicitly decided preparation job for H0/H5/H10/H15/H20, reusing H25. No new training or evaluation occurs in that stage. Full 990-cell execution follows only after reviewing that return and the concrete 330-block plan/resources. The [runbook](research/pr98-hard-pilot.md) records the new three-hour preparation envelope and unchanged four-hour evaluation-block envelope. No new job is inferred from tool preparation. PR97 remains draft and unchanged; improved labels remain future work.
+
+
+# Historical TR-01 branch status, retained from 23 November 2026
+
+# TR-01 publication readiness — 23 November 2026
+
+PR #101 remains Draft, targeting develop, with a scoped TinyTeX authentication fix. The [English release handoff](research/transition-release-readiness-20261123.md) defines its review and later publication sequence. The #97/#98-only branch synchronization was already completed at 61ba422c147c3a3d9ae04b49f1607ed5fca4d0e1; no new merge, main update or Pages deployment is performed here.
+
+PR #102 separately tracks the operational transition; #99 remains the methodological Draft. Use named transition Sprints TR-01–TR-05 without renaming scientific Sprints S1–S6. Repository/coauthor-facing documents are English; discussion with the researcher may remain PT-BR. The following dated sections preserve historical status.
+
+
+# Historical TR-02–TR-04 branch status, retained from 23 November 2026
+
+# Current operational admission — 23 November 2026
+
+The [stable CFL home-checkout binding](research/npad-runtime-transition-20261120/home-checkout-binding-20261123.md) is received and reconciled. Source `61ba422c` remains unchanged. The exact reconstructed receipt reproduces `fee7f455ca186a09153a279723bfb2f658064a9e74e627d14ab828ff07ea1c36`; both import location and editable metadata now point to the approved home clone. All 107 target distribution records retain their versions and the original environment inventory is unchanged. The prior scratch checkout is preserved.
+
+The CFL project's own license file is present, readable and ignored by Git. Its contents were not read/copied by the worker and no new license initialization occurred. Future authorized scripts must explicitly select this project-local license rather than the temporary Agrologistic test path.
+
+TR-04 operational setup is admitted for source/data paths, package discovery and license-path metadata. All 66 original inputs remain inventoried; no additional original transfer is needed. Full real-data driver, DDP, memory and performance qualification remains separate. #99, #101 and #102 stay Draft; the English protocol and budget require approval before scientific MVP3 implementation. No new experiment, merge, publication or cleanup accompanies this update.
+
+The older dated sections below are chronological snapshots. Their pending checkout, transfer and license-placement statements are superseded by the received home-binding record.
+
+# Current66 inventory received — 23 November 2026
+
+The [current NPAD input receipt](research/npad-runtime-transition-20261120/current-input-inventory-20261123.md) verifies all 66 stored .lp.gz identities: 30 easy, 30 medium and six hard; 1,810,985,584 bytes, no errors, receipt SHA256 048b823a865af4988088b9f80388e759a7d227ef1f45e8e796a653077170d83c. SHA256SUMS reconstruction also matches. No missing-original transfer remains. Recompression is recorded; decoded equivalence, gzip integrity and real CFL runtime are not claimed. Earlier missing-six/TAR-wrapper sections below are historical.
+
+Next TR-04: prepare an isolated approved-develop checkout and read-only pyproject/environment/data bindings. No package installation, license copy, source-data change, Gurobi/Torch import, solve, training or publication. The [TR-01–TR-05 register](research/npad-runtime-transition-20261120/transition-sprints-20261123.md) remains stable; #99 stays Draft.
+
+# Current transition — 23 November 2026
+
+Follow the [named transition Sprints TR-01–TR-05](research/npad-runtime-transition-20261120/transition-sprints-20261123.md) and [updated English resumption plan](research/npad-runtime-transition-20261120/pause-and-resume-plan-20261120.md).
+
+The runtime/library and synthetic Gasse/native-license qualifications are received. DGX job 3930 completed; its 27,149-byte metadata ZIP, receipt, index and all 299 selected records reconcile, including 66 original models. The full archive remains on DGX. NPAD storage quota queries and the write/read probe passed within their stated scope.
+
+Both shared-data catalogue receipts are received and their reconstructed SHA256 values match. The complete list contains 24 easy, 30 medium and six hard inputs by parent name, including 53 .lp.tar.gz wrappers missed by the first canonical matcher. Only E24–E29 are absent by name: six DGX gzip files totaling 20,794,882 bytes. Prepare only that original-input delta, preserving the 60 existing compressed files. Stored SHA256 values differ between representations; mathematical content and direct readability of wrappers are not inferred. No decompression is required or performed. See the [sanitized reconciliation record](research/npad-runtime-transition-20261120/migration-reconciliation-20261123.json).
+
+#99, #101 and #102 remain Draft, targeting develop. No merge, main move, publication, cleanup, full clone or scientific campaign has occurred in this update. All new repository/coauthor-facing prose is English. The sections below are dated historical snapshots.
+
+# Current — NPAD qualification received; pause after migration analysis — 20 November 2026
+
+Job 2278658 is COMPLETED/0:0 in 37s: Gurobi14/license and three-update synthetic project-model training PASS, result SHA256 ff27d0c0fd4a511e1f7f1d4d249efc1d45819af4af5a174cd9111e93a92d7c7e reproduced offline. The original venv313 inventory remains 94e16343…bc750. Executed source 53dc41f passed all five CI jobs 44816872315 and remains frozen. This does not qualify real-data training, the full CFL driver, historical-checkpoint loading, DDP or performance.
+
+The DGX metadata ZIP SHA256 514962a5…fef412 is received and CRC/hash verified. Remaining coverage is 11 Git queries beyond the 32-query cap and the registered pr57-54 worktree, initially selected with an underscore. Preserve local changes, unique data, frozen source/evidence paths and private material; no files are approved for deletion from metadata alone. Follow the [four-part pause/resumption plan](research/npad-runtime-transition-20261120/pause-and-resume-plan-20261120.md). The author requested a pause after analysis; no new CLI, cleanup, clone, campaign or implementation is scheduled. PR102 stays Draft, PR99/101 unchanged; experimental MVP3 development follows coauthor protocol approval.
+
+# Historical qualification preparation — 20 November 2026
+
+The author requests one synthetic project-model training/native-license qualification on NPAD, using the temporary existing Agrologistic license file, plus a metadata-only inventory of the eight DGX roots and ignored inputs. The [sequence and boundaries](research/npad-runtime-transition-20261120/qualification-and-migration.md) preserve the original venv313 and require environment qualification and DGX organization before the CFL clone/data migration. No clone, file move/deletion, data transfer or new scientific campaign has been executed by this preparation. Exact-source CI and author CLI remain submission gates; claims and failures are preserved without retry.
+
+# Runtime transition — 20 November 2026
+
+The author completed the installed-metadata reconciliation and guarded GNN dependency additions in the existing NPAD Gurobi14 environment, preserving the original prefix and all preexisting non-project versions. The terminal return of V100 job 2278626 now qualifies the library runtime: COMPLETED/0:0 in 72 s; Python 3.13.15, Torch 2.7.1+cu118 and PyG 2.7.0 passed imports, the NumPy/Torch bridge, fixed CUDA scatter and own synthetic HeteroData serialization/transfer. The reconstructed result reproduces SHA256 55972ae2b80b43381a8b985d97621e80cce3f65a92ddfab3b1a9d309b44697c9. This is scoped runtime GO, with no neural forward, training, solver, license initialization, real instance or historical checkpoint loaded. Native Gurobi/license execution on NPAD and real GNN training/DDP remain unqualified. Forecasting/all are legacy inactive extras and require no automatic Torch update. See the [operational record](research/npad-runtime-transition-20261120/README.md) and [sanitized terminal receipt](research/npad-runtime-transition-20261120/runtime-return-2278626.json). The exact submitted code passed all five jobs of CI 44806786702 before execution. No new scientific campaign, merge or change to PR99/101 is authorized by this return.
 

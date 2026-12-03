@@ -93,3 +93,5 @@ docs/research/mvp3/s1b-qualification-attempt-20261126.json text eol=lf
 docs/research/mvp3/s1b-qualification-attempts-20261126.json text eol=lf
 configs/mvp3/production/** text eol=lf
 docs/research/mvp3/s2-production-qualification.md text eol=lf
+# Runtime templates and their checker must use identical bytes on all platforms.
+docs/research/npad-runtime-transition-20261120/** text eol=lf

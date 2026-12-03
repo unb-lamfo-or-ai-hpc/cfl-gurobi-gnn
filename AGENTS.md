@@ -1,3 +1,11 @@
+# PR conclusion and preservation of valid results — 3 December 2026
+
+The author clarified that concluding/closing a PR means preparing and completing its merge into develop, never closing it unmerged as a substitute. Do not git stash, discard or hide valid results used in development. PR101/102 have explicit merge authority; PR107/108 retain separate merge decisions. Preserve the installed faa99d4/9a0143b packages and all current jobs/controllers. This integration changes no scientific parameter, source-qualified native implementation or result.
+
+# Fresh B retained — 3 December 2026
+
+Keep15 fresh B,15 R and15 G evaluation calls with one common corrected observer/native implementation and the original8h profiles. Do not reuse S2 incumbent timing as S4 B. The primary ledger remains177 distinct calls; supplementary attempts remain separate. See docs/research/mvp3/s4-fresh-baseline-decision-20261203.md.
+
 # CaptureLimit repair and later manuscript integration — 2 December 2026
 
 The returned M2/M3 receipts confirm the application journal reached its one-million-event cap. This is not a native Gurobi limit. Preserve the executed faa99d4 source, original observer/native/academic modules, frozen configs, controllers and attempts. Prepare the additive observer_v2/native_capture_v2 and author-only repair operator: at most one new call each for M2/M3, 12h native/14h Slurm, after the existing medium-label cohort closes, one CFL session and no automatic retry. Keep the 8h primary budget unchanged and count these attempts separately. M2's canonical point also failed its row audit; do not relax tolerances or promote it. See docs/research/mvp3/s2-capture-limit-repair-20261202.md. The author explicitly requires the diagnosis, software correction, actual repair outcomes and costs in the article and appendices later, retaining original failures. Do not edit the manuscript/presentation prematurely or claim future supplementary results. No agent HPC/native execution or merge.

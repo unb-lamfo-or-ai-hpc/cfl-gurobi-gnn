@@ -1,3 +1,7 @@
+# Fresh B retained — 3 December 2026
+
+Keep15 fresh B,15 R and15 G evaluation calls with one common corrected observer/native implementation and the original8h profiles. Do not reuse S2 incumbent timing as S4 B. The primary ledger remains177 distinct calls; supplementary attempts remain separate. See docs/research/mvp3/s4-fresh-baseline-decision-20261203.md.
+
 # Capture correction and reporting obligation — 2 December 2026
 
 Confirmed M2/M3 CaptureLimit failures arise from the Python journal cap. Prepare isolated v2 capture and two additional M2/M3 label attempts with 12h native/14h Slurm after the existing medium cohort, retaining source faa99d4 and the 8h primary design. A longer limit does not guarantee a label; M2 also has an unqualified rounded point. The author requests later documentation in the article and appendices: versions, cause, failed attempts, numerical audit, supplementary outcomes, total costs, clocks and measurement limitations. Do not replace primary times or select favorable repeats. See research/mvp3/s2-capture-limit-repair-20261202.md. No agent HPC execution or merge.
