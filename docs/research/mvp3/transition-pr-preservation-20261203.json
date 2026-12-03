@@ -1,20 +1,26 @@
 {
-  "schema_version": "mvp3-transition-pr-preservation-v1",
+  "schema_version": "mvp3-transition-pr-integration-v2",
   "date": "2026-12-03",
   "author_requested_closure": true,
-  "closure_does_not_mean_merged": true,
   "branches_or_commits_deleted": false,
   "pr101": {
     "url": "https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/pull/101",
     "head": "cf18c5e81bc7b38f4aa90b0ed8ac01e7d4c1ef54",
-    "needed_change_carried_to_PR108": "Scoped GH_TOKEN for quarto setup; existing contents:read and main-only deployment conditions retained",
+    "needed_change_carried_to_PR108": "Scoped GH_TOKEN fix integrated through PR101; PR108 retains identical setup and adds its own working-manuscript preview.",
     "historical_handoff_url": "https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/blob/cf18c5e81bc7b38f4aa90b0ed8ac01e7d4c1ef54/docs/research/transition-release-readiness-20261123.md",
-    "historical_text_not_current_instructions": "# TR-01 — Editorial and Release Readiness\n\n**Updated:** 23 November 2026. **PR:** #101, Draft, targeting develop.\n\n## Problem and resulting behavior\n\nQuarto's TinyTeX release lookup previously returned HTTP 403 during editorial setup. This PR passes the workflow's existing GitHub token to that setup step as GH_TOKEN. Existing read-only contents permissions are retained. The change does not expose the token, alter mathematical/scientific sources or modify an HPC environment.\n\nThe previous exact-head Manuscript run [44735083952](https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/actions/runs/44735083952) passed. That is a historical result for the earlier revision; new documentary commits require their own applicable CI status. The Manuscript workflow performs publication rendering in CI. It does not start a solver, model training or an HPC campaign.\n\n## Transition record\n\nTR-01 is the publication-readiness Sprint. The [transition Sprint register in PR #102](https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/pull/102) separately tracks TR-02 runtime qualification, TR-03 data preservation/reconciliation, TR-04 NPAD data admission/checkout and TR-05 methodological approval. These names do not rename the scientific Sprints S1–S6.\n\nThe requested #97/#98-only synchronization and Pages deployment were completed on 20 November at commit 61ba422c147c3a3d9ae04b49f1607ed5fca4d0e1. Both branch refs were still at that commit when checked on 23 November. The #101 token fix, #99 methodological draft and #102 operational transition are not represented as already integrated.\n\n## Review and release sequence\n\n1. Review #101 against develop and check the applicable exact-revision/combined-tree CI.\n2. Obtain specific author approval before merging into develop; keep the PR Draft meanwhile.\n3. Reconcile other separately approved develop work before a later main synchronization.\n4. Obtain the release decision through the agreed branch-synchronization flow. Do not merge an ordinary research PR directly into main.\n5. After an authorized publication, verify the deploy and the article/supplement PDF, HTML and TeX links, editable LaTeX project, mathematical Appendix A.8 and GitHub/Zenodo planning reference.\n\nThe existing Pages deploy condition is restricted to main outside pull-request events. This update neither moves main/develop nor dispatches a publication. No Zenodo upload, DOI claim, new PDF delivery or scientific execution is authorized here.\n\n## Language and scope\n\nRepository documentation, PR descriptions and material shared with coauthors are English. Discussion with the researcher may remain PT-BR. Historical author decisions are retained as history; the current release instructions above supersede earlier comments proposing a direct merge into main. PR #99 remains Draft for the researcher's methodological review.\n"
+    "historical_text_not_current_instructions": "# TR-01 — Editorial and Release Readiness\n\n**Updated:** 23 November 2026. **PR:** #101, Draft, targeting develop.\n\n## Problem and resulting behavior\n\nQuarto's TinyTeX release lookup previously returned HTTP 403 during editorial setup. This PR passes the workflow's existing GitHub token to that setup step as GH_TOKEN. Existing read-only contents permissions are retained. The change does not expose the token, alter mathematical/scientific sources or modify an HPC environment.\n\nThe previous exact-head Manuscript run [44735083952](https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/actions/runs/44735083952) passed. That is a historical result for the earlier revision; new documentary commits require their own applicable CI status. The Manuscript workflow performs publication rendering in CI. It does not start a solver, model training or an HPC campaign.\n\n## Transition record\n\nTR-01 is the publication-readiness Sprint. The [transition Sprint register in PR #102](https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/pull/102) separately tracks TR-02 runtime qualification, TR-03 data preservation/reconciliation, TR-04 NPAD data admission/checkout and TR-05 methodological approval. These names do not rename the scientific Sprints S1–S6.\n\nThe requested #97/#98-only synchronization and Pages deployment were completed on 20 November at commit 61ba422c147c3a3d9ae04b49f1607ed5fca4d0e1. Both branch refs were still at that commit when checked on 23 November. The #101 token fix, #99 methodological draft and #102 operational transition are not represented as already integrated.\n\n## Review and release sequence\n\n1. Review #101 against develop and check the applicable exact-revision/combined-tree CI.\n2. Obtain specific author approval before merging into develop; keep the PR Draft meanwhile.\n3. Reconcile other separately approved develop work before a later main synchronization.\n4. Obtain the release decision through the agreed branch-synchronization flow. Do not merge an ordinary research PR directly into main.\n5. After an authorized publication, verify the deploy and the article/supplement PDF, HTML and TeX links, editable LaTeX project, mathematical Appendix A.8 and GitHub/Zenodo planning reference.\n\nThe existing Pages deploy condition is restricted to main outside pull-request events. This update neither moves main/develop nor dispatches a publication. No Zenodo upload, DOI claim, new PDF delivery or scientific execution is authorized here.\n\n## Language and scope\n\nRepository documentation, PR descriptions and material shared with coauthors are English. Discussion with the researcher may remain PT-BR. Historical author decisions are retained as history; the current release instructions above supersede earlier comments proposing a direct merge into main. PR #99 remains Draft for the researcher's methodological review.\n",
+    "integration": {
+      "merged": true,
+      "merge_sha": "3b275b225559e42052c11adea278889e652eb8cd",
+      "validated_head": "d55eecf90515cb4508169d8b8a30e50af0531dfb",
+      "CI": "success",
+      "merged_tree_equals_validated_tree": true
+    }
   },
   "pr102": {
     "url": "https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/pull/102",
     "head": "949cca0ebf7c57f37b198def1c5c2dec549584f6",
-    "retention": "Original files remain at the pinned commit/closed PR; this manifest indexes them, not a claim that the entire branch was merged.",
+    "retention": "All26 original transition files are integrated into develop at their original Git blob identities. Pinned sources and branches are retained; no runtime template was executed.",
     "historical_file_index": [
       {
         "path": ".gitattributes",
@@ -134,8 +140,122 @@
       }
     ],
     "not_reintroduced": [
-      "old qualification workflow hooks",
-      "old submission/license-transfer scripts as active procedures"
+      "HPC or license qualification execution",
+      "new scientific calls"
+    ],
+    "integration": {
+      "merged": true,
+      "merge_sha": "75e5147e78212fc67087ecf589847368af98e43f",
+      "validated_head": "f267179414c414239781c47662111fc4dcb373d9",
+      "CI": "all workflows success",
+      "merged_tree_equals_validated_tree": true,
+      "original_files_retained": 26
+    },
+    "original_blob_identities": [
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/README.md",
+        "sha": "dc39ef25aa32914ff04014dd525c24887ba579bb"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/check_runbook.py",
+        "sha": "328c6d95e423ae8515a254cd17862853b2feebc8"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/checkout-package-admission-20261123.json",
+        "sha": "abde0daf09714ecd13cbabd23d5a73ca3e6b290c"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/checkout-package-admission-20261123.md",
+        "sha": "2c3578d2f1540feae9d9d21a50ce4eb8b73ceba5"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/collect-training-license.template.sh",
+        "sha": "64ee1daf2fc1c2b35c76cafba62333f8dcf4301f"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/current-cohort66-receipt-20261123.json",
+        "sha": "926e65b4c9f1d0198f3ee05e96c852b7cdb5fbf9"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/current-input-hashes-20261123.json",
+        "sha": "cad0dcdd2df8588c7b03d910637891030ac6abc9"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/current-input-inventory-20261123.md",
+        "sha": "cd6072d5ae32773b85db490c2a33fe7bf6bf6f06"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/dgx-inventory-review-20261120.json",
+        "sha": "aaaec98c37b6d1422b6533fee547cc9839faac5f"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/dgx_migration_inventory.py",
+        "sha": "2aa93a55cb6e6b70cf645d4402bf2ce0dad63e61"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/gpu-runtime-collect.template.sh",
+        "sha": "2dc024f4b8d24d6667b276f1f9c07c2136987d84"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/gpu-runtime-submit.template.sh",
+        "sha": "28cb63f3e5326ec78970f10c6b792766f95319e9"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/home-checkout-binding-20261123.json",
+        "sha": "1275469065200877981b75f1f9a827a6f65f76d9"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/home-checkout-binding-20261123.md",
+        "sha": "50a3acdd487d584888c8a28905cbe57a01c26edc"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/installation-receipt.json",
+        "sha": "58fba3fdd9c8e45e73abad7cecb8084567c7fbaa"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/migration-reconciliation-20261123.json",
+        "sha": "9f7db9656025a5cb07e0bcf837803b98d5fbfb66"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/pause-and-resume-plan-20261120.md",
+        "sha": "8bd88dd278b432021d67e6ae92cefd7c21aa701c"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/qualification-and-migration.md",
+        "sha": "7b1c34c0644fc6836fc94ca26c91c5ed229a9fae"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/qualify_training_license.py",
+        "sha": "664909b1ef1cb3f60e2ac90134c5d7be6459824d"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/reconcile-npad.template.sh",
+        "sha": "906d0deab2000d47096dc00afb91dbd77dede6b0"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/runtime-return-2278626.json",
+        "sha": "d1bf7f3b7839b6980291e14d01d197322020a9e1"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/submit-training-license.template.sh",
+        "sha": "0ed4673db7f4f7e4520b47cd9537ce168d64aef3"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/test_qualification_contracts.py",
+        "sha": "bb0c125df5262cf276a3f584344b1587be7aa64e"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/test_synthetic_training.py",
+        "sha": "a02d6b424a1b2c81ad3c6ba9a00893160a1f035f"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/training-license-return-2278658.json",
+        "sha": "bae936a564e529f7617bb9d29f25c00e28efc0e3"
+      },
+      {
+        "path": "docs/research/npad-runtime-transition-20261120/transition-sprints-20261123.md",
+        "sha": "c15e708cec384ac58090ec322064d70ca2318077"
+      }
     ]
   },
   "active_PRs": [
@@ -149,5 +269,8 @@
     "primary_calls": 177
   },
   "HPC_calls": 0,
-  "merge_performed": false
+  "merge_performed": true,
+  "author_definition_of_concluding_PR": "Prepare and complete merge into develop; never close unmerged as a substitute.",
+  "valid_results_no_stash": true,
+  "git_stash_used": false
 }

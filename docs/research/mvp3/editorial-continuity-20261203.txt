@@ -29,11 +29,11 @@ article and its results. Methods, partial preparation outcomes and limitations c
 reviewed during S2. Later PRs integrate complete results, article/appendix synthesis and
 the final reproducibility audit. Submission, publication and merges remain separate decisions.
 
-Transition PR supersession decision,3 December2026:
-PR101: close as superseded. Carry its needed scoped TinyTeX GH_TOKEN fix into PR108; retain its historical release handoff by pinned reference.
-PR102: close as completed historical transition. Preserve its pinned source, receipts and file index without reactivating qualification scripts or old workflow hooks.
-The author explicitly requested closing obsolete PRs. This closure does not merge their
-branches or delete historical commits. No new runtime inventory/qualification is needed.
+Transition PR integration completed,3 December2026:
+PR101: merged into develop at3b275b225559e42052c11adea278889e652eb8cd after its CI passed. Scoped TinyTeX authentication and the original release handoff are preserved.
+PR102: merged into develop at75e5147e78212fc67087ecf589847368af98e43f after all checks passed. All26 original transition files retain their Git blob identities; retained templates were not executed.
+The author clarified that concluding a PR means preparing and completing merge into develop.
+No git stash, result disposal, branch deletion or new runtime qualification occurred.
 PR107: active S2 medium/capture package, Draft to develop; remote head9a0143b.
 PR108 is the independent editorial package targeting develop. Future numeric IDs are assigned
 only when the corresponding PR is actually created.

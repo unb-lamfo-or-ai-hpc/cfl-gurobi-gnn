@@ -131,7 +131,7 @@ End-to-end analysis includes the preparation required by the stated use scenario
 |S5|Comparative-analysis PR|C2/C3 tables, factors, attainment and complete cost analysis|
 |S6|Editorial working draft now; later synthesis and final-audit PRs|Complete article, appendices and reproducibility materials|
 
-Software and editorial preparation may overlap the remaining collection. Training depends on a reviewed S2 dataset, and S4 depends on frozen policies and the selected predictor. The historical calendar retains the 19 December–10 January pause and 18 March 2027 submission target. Those are planning dates and do not certify readiness. The closed transition PR101/PR102 retain the earlier editorial/runtime evidence. The active editorial PR108 carries the needed TinyTeX authentication fix and the current continuation record. Historical qualifications do not substitute for scientific sprint outcomes.
+Software and editorial preparation may overlap the remaining collection. Training depends on a reviewed S2 dataset, and S4 depends on frozen policies and the selected predictor. The historical calendar retains the 19 December–10 January pause and 18 March 2027 submission target. Those are planning dates and do not certify readiness. PR101 and PR102 are integrated into develop with their original transition records retained. The scoped TinyTeX authentication fix entered through PR101. The independent editorial PR108 supplies the current manuscript and continuation record. Historical qualifications do not substitute for scientific sprint outcomes.
 
 ## Limitations and completion criteria
 
