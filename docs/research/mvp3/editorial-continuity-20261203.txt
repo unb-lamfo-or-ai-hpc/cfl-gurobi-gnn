@@ -1,7 +1,7 @@
 MVP3 CONTINUITY — 3 December 2026
 
 S1: scientific contracts, profiles, split and native instrumentation implemented. Preserve their identities and numerical contracts.
-S2: complete 66-parent feature/label dispositions, numerical qualification and coverage review, then construct and freeze the learning graphs. Current evidence: 60 accepted roots, 30 easy labels and 3 accepted medium labels among 10 medium terminal collections. The latest terminal snapshot is 3 December 2026 18:38:51 UTC. M9 timed out with gap 10.641970% and an unqualified canonical row audit. S2 is not fully accepted. Original point and capture dispositions remain unchanged.
+S2: complete 66-parent feature/label dispositions, numerical qualification and coverage review, then construct and freeze the learning graphs. Current evidence: 60 accepted roots, 30 easy labels and 4 accepted medium labels among 11 medium terminal collections. The latest terminal snapshot is 3 December 2026 20:42:05 UTC. M9 timed out with gap 10.641970% and an unqualified canonical row audit. S2 is not fully accepted. Original point and capture dispositions remain unchanged.
 S3: matched serial/four-GPU learning, then validation-based predictor and independent R/G policy freeze. No test-driven selection.
 S4: 15 fresh B, 15 fresh R and 15 fresh G calls; common corrected observer, resources and audits. Preparation timings do not substitute for B.
 S5: C2/C3 analysis with target-specific eligibility, coverage, time ratios T_B/T_G and T_R/T_G, fixed-budget quality and complete computational costs.
@@ -9,6 +9,6 @@ S6: English article/appendices and Spanish presentation advance with received da
 
 Superseded editorial and operational history is retained in GitHub PR records, outside current reader documentation. Valid historical scientific results retain their source population and limitations.
 
-The 66-parent report keeps missing event times distinct from qualified final-runtime upper bounds. Root-value percentages use all original columns. Exact counts for 0<x<=0.50 require a read-only recount that separates negative residuals. Pending outcomes are not observations.
+The 66-parent report keeps missing event times distinct from qualified final-runtime upper bounds. Root-value percentages use all original columns. The received recount gives3705 easy and9177 medium values in0<x<=0.50, with no negative values among60 vectors. M10 is newly accepted. M9 rowR1009 rounding amplification is verified against the stored variable-order hash and original coefficient-800. Pending outcomes are not observations.
 
 Academic scope: reproducible research and robust results; no production deployment. Preserve all executions. Agent work makes no HPC/native calls. Author CLI remains manual; merges require explicit approval.
