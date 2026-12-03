@@ -36,6 +36,9 @@ jobs:
         with:
           python-version: '3.12'
       - uses: quarto-dev/quarto-actions/setup@v2
+        env:
+          # Authenticate TinyTeX release lookup without increasing workflow permissions.
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           version: '1.10.18'
           tinytex: true
@@ -53,6 +56,14 @@ jobs:
         run: |
           quarto render manuscript --no-execute -M latex-auto-install:true
           quarto render manuscript/supplement --no-execute -M latex-auto-install:true
+      - name: Render the independent MVP3 working manuscript
+        run: quarto render manuscript/mvp3 --to html --no-execute
+      - name: Preserve the MVP3 working preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: mvp3-working-draft-preview
+          path: manuscript/mvp3/_preview
+          if-no-files-found: error
       - name: Validate publication outputs
         run: |
           sudo apt-get update

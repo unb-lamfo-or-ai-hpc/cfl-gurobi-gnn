@@ -29,13 +29,13 @@ article and its results. Methods, partial preparation outcomes and limitations c
 reviewed during S2. Later PRs integrate complete results, article/appendix synthesis and
 the final reproducibility audit. Submission, publication and merges remain separate decisions.
 
-Open legacy transition PRs from the current GitHub read:
-PR101: TR-01 editorial CI/release handoff, Draft to develop. GitHub reports mergeable=false.
-PR102: TR-02–TR-04 runtime/data reconciliation, Draft to develop. GitHub reports mergeable=false.
-Their descriptions contain older pending statements. Reconcile them with current develop
-and retain historical evidence before integration; do not silently close or merge them.
+Transition PR supersession decision,3 December2026:
+PR101: close as superseded. Carry its needed scoped TinyTeX GH_TOKEN fix into PR108; retain its historical release handoff by pinned reference.
+PR102: close as completed historical transition. Preserve its pinned source, receipts and file index without reactivating qualification scripts or old workflow hooks.
+The author explicitly requested closing obsolete PRs. This closure does not merge their
+branches or delete historical commits. No new runtime inventory/qualification is needed.
 PR107: active S2 medium/capture package, Draft to develop; remote head9a0143b.
-The editorial package is independent and targets develop. Future numeric IDs are assigned
+PR108 is the independent editorial package targeting develop. Future numeric IDs are assigned
 only when the corresponding PR is actually created.
 
 Calendar: the approved baseline includes the19December2026–10January2027 pause,
