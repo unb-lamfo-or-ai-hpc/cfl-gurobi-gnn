@@ -1,0 +1,9 @@
+## A.9. Current training and guidance protocol
+
+The current experiment retains the seven/five/one feature channels and the two-cycle, width-32 network described in Sections A.1 and A.8. Its fixed 42/9/9 split belongs to the 60 easy/medium parents. Hard parents supply transfer evaluation only. Root values enter inference; integer incumbents supply reference labels. The label criterion is a qualified canonical point with finite reported gap no greater than 0.0001.
+
+Serial and four-GPU DDP training start from common parameters and prenormalisation state. Four ordered graph losses form one global update. Each of 100 epochs presents every training parent four times: 168 graph presentations and 42 updates per epoch. Adam uses learning rate 0.001, FP32 and gradient clipping at norm one. Validation chooses the earliest minimum-loss checkpoint and the lower selected validation-loss arm, with serial resolving an exact tie. Normalisation and class weights use training parents only.
+
+R uses relaxation scores and G uses the frozen predictor. Each independently selects high-confidence binary values under the common policy template and its validation-frozen rule. They do not obtain assignment counts from one another. Unselected Start coordinates remain unspecified and the original MILP domains remain available. The current evaluation therefore answers a different control question from the historical matched-count comparison in Section A.4.
+
+The current split, selected checkpoint, normalisation state, guidance policy and original-variable ordering accompany each inference artifact. Test labels do not select those decisions. Start submission, solver processing, acceptance and improvement are recorded separately. A solver log can explain whether an infeasible Start was rejected or whether another reason prevented it from producing a new incumbent.

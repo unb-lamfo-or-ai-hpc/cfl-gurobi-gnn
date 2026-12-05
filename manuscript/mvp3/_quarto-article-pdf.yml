@@ -1,0 +1,10 @@
+format:
+  pdf:
+    output-file: Artigo-MVP3-EN-20261205.pdf
+    template: pdf-template.tex
+    cite-method: natbib
+    biblio-style: elsarticle-harv
+    pdf-engine: pdflatex
+    keep-tex: true
+    number-sections: true
+    fig-pos: htbp

@@ -1,115 +1,30 @@
 ---
-title: "MVP3 methodological and data appendices"
-lang: en-GB
+title: "Evaluating Graph Neural Network-Based Partial Warm Starts for Capacitated Facility Location Problems"
+subtitle: "Appendices A-C: Methods, Descriptive Analyses and Reproducibility"
+author:
+  - Victor Rafael Rezende Celestino
+  - Víctor Alejandro Vargas-Pérez
+  - Óscar Cordón García
+  - Pedro González García
 ---
 
-# Measurement and numerical qualification
+These appendices accompany the article as an independent document. Appendix A develops the model, network and partial-start mechanisms. Appendix B retains the complete development analyses and adds the current 66-instance preparation report. Appendix C identifies settings, phase-specific resource measurements and reproducibility boundaries. Historical scientific results retain their original populations and controls; current methods and observations have their own sections.
 
-The effective objective is minimisation on the original rows, bounds and variable order. Feature and label calls have separate fresh models and separate clocks. Feature calls set Presolve=0 and Heuristics=0; label calls use the admitted incumbent-search profile. The root capture clock is the native event time. Complete native Runtime includes termination and return. Neither clock includes scheduler waiting time.
+{{< include appendix-A.md >}}
 
-Point audits recompute original-row violations and objective consistency. Canonicalisation is recorded separately from raw vectors. Row, bound and objective tolerances are 1e-6; integrality tolerance is 1e-5. Numerical qualification does not imply exact rational optimality. Terminal native status, point-audit status, trajectory completeness and dataset eligibility are reported independently.
+{{< include appendix-A8.md >}}
 
-# Appendix A. Solver interfaces and computational accounting
+{{< include appendix-A9.md >}}
 
-The current protocol uses native gurobipy for original-model loading, parameter control, callbacks and the Start attribute. A modelling interface and a native solver engine are different layers: callback availability, model conversion and wrapper overhead depend on the interface, while feasibility and optimality are assessed by the configured solver. B, R and G use the same native interface and model identity. An unspecified Start coordinate remains undefined; supplied coordinates are candidates, not new bounds or constraints.
+{{< include appendix-B.md >}}
 
-The solver can complete, reject or ignore a Start. Log evidence distinguishes processing from contribution; failure to produce a new incumbent alone is not a certificate of infeasibility. A completability diagnostic, when used, belongs to a separate copy of the model and has its own budget. It does not restrict the feasible region of the primary comparison.
+{{< include appendix-B14.md >}}
 
-Preparation cost includes the scenario-specific work needed for graphs, inference and Start construction. Native Runtime, supervised elapsed time and job allocation have different boundaries. Training and reusable data have explicit amortisation assumptions. Same-target time ratios use T_B/T_G and T_R/T_G; values above one favour G. Historical results with other ratio orientations retain their stated definitions rather than changing original observations.
+{{< include appendix-C.md >}}
 
-# Features and class statistics
+{{< include appendix-C12.md >}}
 
-Variable nodes have seven inputs: objective coefficient, lower bound, upper bound, continuous indicator, binary indicator, integer indicator and captured root value. Constraint nodes have five: RHS, <= indicator, equality indicator, >= indicator and one. Edges carry original coefficients.
+# References {.unnumbered}
 
-| Class | Root vectors | Rows/model | Columns/model | Nonzeros/model | Exact zero (%) | 0<x<=0.50 (%) | x>0.50 (%) |
-|---|---:|---:|---:|---:|---:|---:|---:|
-|easy|30|800|160400|320400|99.67363|0.07700|0.24938|
-|medium|30|2400|1281600|2561600|99.91371|0.02387|0.06242|
-|hard|0 received|N/A|N/A|N/A|N/A|N/A|N/A|
-
-Percentages pool all original columns. The read-only recount of 3 December 2026 20:42:05 UTC finds 3,705 easy and 9,177 medium coordinates strictly above zero and at most 0.50; no negative values or values exactly equal to 0.50 occur. Small positive residuals remain positive rather than being rounded into the exact-zero class. Optimal integer labels do not imply integral continuous root vectors.
-
-# Per-instance timing and final gap
-
-This table covers all 66 planned parents from the 3 December 2026 20:42:05 UTC report. N/A means no corresponding evidence was delivered. Times are seconds; final gaps are percentages. An asterisk marks a qualified final-runtime upper bound where no crossing was recorded, not an exact first-attainment time. The CSV retains each timing origin. Intermediate incumbents were not all independently reaudited by this extraction; these are descriptive observed times, not a qualified S4 comparison.
-
-| ID | Root event (s) | Root native (s) | Label native (s) | 10% (s) | 5% (s) | 1% (s) | 0.01% (s) | Final gap (%) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|E0|1.14|2.10|118.74|114.99|116.08|117.50|118.50|0.000000|
-|E1|1.17|2.18|111.11|110.85|110.85|110.93|110.93|0.000000|
-|E2|1.13|2.23|107.79|104.53|105.40|107.39|107.55|0.000000|
-|E3|1.19|2.19|95.67|95.50|95.50|95.55|95.55|0.000000|
-|E4|1.14|2.19|75.75|74.50|74.55|75.13|75.63|0.000000|
-|E5|1.12|2.11|76.39|76.02|76.02|76.26|76.31|0.000000|
-|E6|1.23|2.23|97.41|97.17|97.17|97.22|97.41*|0.000000|
-|E7|1.19|2.40|107.83|106.78|106.88|107.83*|107.83*|0.000000|
-|E8|1.20|2.15|90.22|89.17|89.17|89.28|90.22*|0.000000|
-|E9|1.16|2.14|269.99|163.43|163.82|268.67|269.90|0.000000|
-|E10|1.13|2.26|102.57|101.73|101.84|102.34|102.39|0.000000|
-|E11|1.16|2.19|99.35|99.13|99.13|99.18|99.18|0.002698|
-|E12|1.18|2.15|102.20|100.85|101.07|101.53|102.20*|0.000000|
-|E13|1.19|2.16|119.22|117.09|117.80|118.54|119.03|0.000000|
-|E14|1.16|2.21|115.31|114.51|114.51|115.15|115.18|0.009649|
-|E15|1.16|2.11|205.44|162.58|203.42|205.29|205.29|0.000000|
-|E16|1.17|2.19|159.53|119.71|141.95|146.59|159.32|0.009535|
-|E17|1.21|2.15|81.00|80.20|80.73|80.79|81.00*|0.000000|
-|E18|1.15|2.09|98.82|97.91|98.02|98.60|98.60|0.009272|
-|E19|1.19|2.23|92.49|92.10|92.10|92.16|92.49*|0.000000|
-|E20|1.15|2.18|293.72|175.56|195.11|287.07|293.62|0.000000|
-|E21|1.13|2.13|77.04|76.40|76.52|76.90|76.94|0.008246|
-|E22|1.18|2.21|100.46|98.69|99.22|99.90|100.25|0.000000|
-|E23|1.17|2.17|99.43|97.84|99.05|99.29|99.29|0.000000|
-|E24|1.08|2.03|88.80|87.93|87.99|88.64|88.64|0.000000|
-|E25|1.20|2.25|202.83|137.51|145.71|202.27|202.83*|0.000000|
-|E26|1.12|2.09|93.89|93.10|93.10|93.73|93.73|0.000175|
-|E27|1.10|2.10|219.98|164.63|181.98|219.70|219.82|0.000000|
-|E28|1.18|2.27|88.17|87.90|87.90|87.98|87.98|0.000760|
-|E29|1.10|2.13|218.62|181.67|200.55|217.59|218.62*|0.000000|
-|M0|10.50|19.19|8754.11|5341.73|7812.61|8663.75|8752.32|0.000000|
-|M1|10.15|18.54|9662.11|4536.84|9304.19|9654.87|9660.44|0.000000|
-|M2|10.16|18.62|16447.12|8128.36|10434.97|N/A|N/A|1.131800|
-|M3|10.05|18.45|28801.26|25303.79|26887.57|N/A|N/A|1.474796|
-|M4|10.06|18.35|7804.90|5713.85|7263.58|7753.06|7803.56|0.000000|
-|M5|10.94|19.29|24602.08|10222.91|13259.44|24602.08*|24602.08*|0.000000|
-|M6|10.19|18.48|17171.21|13400.82|14775.71|16794.85|17169.96|0.000000|
-|M7|10.30|18.79|24946.91|15534.02|18342.12|24946.91*|24946.91*|0.000000|
-|M8|10.96|19.58|12635.73|7419.08|12295.96|12602.80|12634.20|0.000000|
-|M9|9.79|17.96|28801.22|N/A|N/A|N/A|N/A|10.641970|
-|M10|10.63|18.88|6525.02|4627.57|6057.98|6516.88|6524.73|0.000000|
-|M11|10.33|18.86|N/A|N/A|N/A|N/A|N/A|N/A|
-|M12|9.79|17.97|N/A|N/A|N/A|N/A|N/A|N/A|
-|M13|10.44|18.77|N/A|N/A|N/A|N/A|N/A|N/A|
-|M14|10.39|18.70|N/A|N/A|N/A|N/A|N/A|N/A|
-|M15|10.14|18.36|N/A|N/A|N/A|N/A|N/A|N/A|
-|M16|10.89|19.06|N/A|N/A|N/A|N/A|N/A|N/A|
-|M17|10.12|18.39|N/A|N/A|N/A|N/A|N/A|N/A|
-|M18|10.16|18.54|N/A|N/A|N/A|N/A|N/A|N/A|
-|M19|10.33|18.73|N/A|N/A|N/A|N/A|N/A|N/A|
-|M20|10.61|18.96|N/A|N/A|N/A|N/A|N/A|N/A|
-|M21|9.77|18.03|N/A|N/A|N/A|N/A|N/A|N/A|
-|M22|10.23|18.60|N/A|N/A|N/A|N/A|N/A|N/A|
-|M23|10.29|18.57|N/A|N/A|N/A|N/A|N/A|N/A|
-|M24|10.54|18.84|N/A|N/A|N/A|N/A|N/A|N/A|
-|M25|9.96|17.98|N/A|N/A|N/A|N/A|N/A|N/A|
-|M26|10.63|18.80|N/A|N/A|N/A|N/A|N/A|N/A|
-|M27|10.23|18.69|N/A|N/A|N/A|N/A|N/A|N/A|
-|M28|10.27|18.44|N/A|N/A|N/A|N/A|N/A|N/A|
-|M29|10.21|18.93|N/A|N/A|N/A|N/A|N/A|N/A|
-|H0|N/A|N/A|N/A|N/A|N/A|N/A|N/A|N/A|
-|H5|N/A|N/A|N/A|N/A|N/A|N/A|N/A|N/A|
-|H10|N/A|N/A|N/A|N/A|N/A|N/A|N/A|N/A|
-|H15|N/A|N/A|N/A|N/A|N/A|N/A|N/A|N/A|
-|H20|N/A|N/A|N/A|N/A|N/A|N/A|N/A|N/A|
-|H25|N/A|N/A|N/A|N/A|N/A|N/A|N/A|N/A|
-
-# Capture completeness and supplementary outcomes
-
-CaptureLimit is the application's journal cap, not a Gurobi parameter. Optional trajectory saturation and final-point quality are separate evidence dimensions. Routine callback sampling and first-observed crossings are retained independently; optional saturation must not request native termination. Mandatory root evidence and final audits remain required. Supplementary M2/M3 longer-budget attempts are reported separately with their cost; their results are not yet received. Original primary dispositions remain unchanged.
-
-# Planned analysis
-
-Fifteen fresh evaluation parents each receive B, R and G, totalling 45 calls with one common corrected observer, resource profile and audit policy. T_B/T_G and T_R/T_G above one favour G at a common qualified target. Target coverage, fixed-budget gaps, training quality and preparation/application cost retain separate denominators. No preparation runtime substitutes for a fresh B evaluation. Current S2 observations do not establish an optimisation or GPU-training benefit.
-
-# M9 numerical diagnosis
-
-The retained variable-order hash verifies the mapping of coordinate 1280209 to x1280209. Its stored raw value 1.296620221352962e-7 was rounded to zero. In original row R1009, the coefficient is -800; the row sense is <=0. Removing that contribution increases activity by 1.0372961770823695e-4 and explains the canonical violation 1.0372963041471728e-4 to about 1.27e-11. This is a row-specific demonstration of tolerance-enabled capacity leakage. It is not an independent replay of every raw row or an exact optimality certificate. Native termination was TIME_LIMIT at gap 10.641970%; observer failure was absent. These are distinct from CaptureLimit failures. A longer budget alone does not control feasibility after integer rounding.
+::: {#refs}
+:::

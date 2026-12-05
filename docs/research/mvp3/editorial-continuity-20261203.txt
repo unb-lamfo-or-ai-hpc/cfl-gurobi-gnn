@@ -1,14 +1,14 @@
-MVP3 CONTINUITY — 3 December 2026
+MVP3 CONTINUITY — current data cut: 5 December 2026, 13:21:48 UTC
 
-S1: scientific contracts, profiles, split and native instrumentation implemented. Preserve their identities and numerical contracts.
-S2: complete 66-parent feature/label dispositions, numerical qualification and coverage review, then construct and freeze the learning graphs. Current evidence: 60 accepted roots, 30 easy labels and 4 accepted medium labels among 11 medium terminal collections. The latest terminal snapshot is 3 December 2026 20:42:05 UTC. M9 timed out with gap 10.641970% and an unqualified canonical row audit. S2 is not fully accepted. Original point and capture dispositions remain unchanged.
-S3: matched serial/four-GPU learning, then validation-based predictor and independent R/G policy freeze. No test-driven selection.
-S4: 15 fresh B, 15 fresh R and 15 fresh G calls; common corrected observer, resources and audits. Preparation timings do not substitute for B.
-S5: C2/C3 analysis with target-specific eligibility, coverage, time ratios T_B/T_G and T_R/T_G, fixed-budget quality and complete computational costs.
-S6: English article/appendices and Spanish presentation advance with received data; final synthesis follows qualified outcomes. The article title, abstract, Introduction including question/objectives, and Related Work are protected from PR97. Only subsequent scientific sections may be updated.
+S1: scientific contracts, split, native instrumentation and numerical acceptance thresholds remain fixed.
+S2: received evidence contains 60 accepted roots, 49 primary label returns and 43 usable labels: 30 easy and 13 medium. Original primary acceptance flags remain intact. Verified retained terminal points M5/M7/M13 and the accepted supplementary M9 result extend usable coverage. M9 supplementation used 12 h native, 14 h Slurm and IntegralityFocus=1 with the corrected observer. Its native runtime is 38540.734342 s and final gap zero. M2/M3 capture recovery and numerical recovery of M4/M6/M12/M18 remain distinct from accepted labels. Later medium and hard observations are unreceived in this data cut. Full S2 admission is incomplete.
+S3: matched serial/four-GPU learning, then validation-based predictor and independent R/G policy freeze; no test-driven selection.
+S4: 15 fresh B, 15 fresh R and 15 fresh G calls with common instrumentation, resources and audits. Preparation runtimes do not substitute for B.
+S5: target coverage, time ratios T_B/T_G and T_R/T_G, fixed-budget quality and measured computational costs. Values above one favour G.
+S6: English article and complete separate A/B/C appendices retain the protected title, abstract, full Introduction and Related Work. All original scientific exhibits are retained. The Spanish presentation contains 88 slides, including the complete sprint plan and NPAD rationale.
 
-Superseded editorial and operational history is retained in GitHub PR records, outside current reader documentation. Valid historical scientific results retain their source population and limitations.
+The resource report covers 109 primary calls and one supplementary M9 call. All 110 logs report 32 threads; final accounting reports 64 job/step CPUs. Medium-label Python-step MaxRSS ranges from 52.91 to 67.49 GiB; M9 supplement records 62.24 GiB. Short easy-root accounting samples do not reconstruct the true solver-memory peak. Native/job clocks and requested/measured memory remain distinct.
 
-The 66-parent report keeps missing event times distinct from qualified final-runtime upper bounds. Root-value percentages use all original columns. The received recount gives3705 easy and9177 medium values in0<x<=0.50, with no negative values among60 vectors. M10 is newly accepted. M9 rowR1009 rounding amplification is verified against the stored variable-order hash and original coefficient-800. Pending outcomes are not observations.
+The 66-parent table retains timing provenance, observed crossings, qualified final-runtime upper bounds and unreceived observations separately. Root-value bins are exact zero, 0<x<=0.50 and x>0.50, over all original columns. There are 3705 positive values <=0.50 in easy and 9177 in medium, with no negative or exactly-0.50 coordinates among the 60 received vectors.
 
-Academic scope: reproducible research and robust results; no production deployment. Preserve all executions. Agent work makes no HPC/native calls. Author CLI remains manual; merges require explicit approval.
+Academic scope: robust, reproducible results. Preserve all attempts and original evidence. HPC execution remains author-controlled; merges require explicit approval. Current reader artifacts contain valid methods and scientific evidence; superseded operational/editorial history remains in GitHub PR records.

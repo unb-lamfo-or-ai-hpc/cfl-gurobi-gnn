@@ -46,19 +46,25 @@ jobs:
         run: |
           python scripts/manuscript/check_manuscript.py
           python scripts/manuscript/check_mvp3_editorial.py
+          python scripts/manuscript/check_mvp3_restoration.py
           python -m unittest discover -s tests/manuscript -v
           python -m unittest discover -s tests/archive -v
       - name: Render reviewed diagnostic figures without solver or training execution
         run: |
-          python -m pip install matplotlib==3.10.9
+          python -m pip install matplotlib==3.10.9 seaborn==0.13.2
           python scripts/manuscript/build_results_assets.py
+          python scripts/manuscript/build_mvp3_assets.py
       - name: Render the Elsevier author-year manuscript
         # Quarto locates its private TinyTeX runtime; tlmgr is not on runner PATH.
         run: |
           quarto render manuscript --no-execute -M latex-auto-install:true
           quarto render manuscript/supplement --no-execute -M latex-auto-install:true
       - name: Render the independent MVP3 working manuscript
-        run: quarto render manuscript/mvp3 --to html --no-execute
+        run: |
+          quarto render manuscript/mvp3 --to html --no-execute
+          cp manuscript/elsarticle.cls manuscript/elsarticle-harv.bst manuscript/mvp3/
+          quarto render manuscript/mvp3/index.qmd --to pdf --profile article-pdf --no-execute
+          quarto render manuscript/mvp3/appendices.qmd --to pdf --profile appendices-pdf --no-execute
       - name: Preserve the MVP3 working preview
         uses: actions/upload-artifact@v4
         with:

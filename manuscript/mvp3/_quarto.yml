@@ -2,7 +2,7 @@ project:
   type: default
   render: [index.qmd, appendices.qmd]
   output-dir: _preview
-  resources: [medium-results.csv, instances66.csv, snapshot.json]
+  resources: [medium-results.csv, instances66.csv, snapshot.json, M9-supplement-gap.csv, resources-by-phase.csv]
 execute:
   enabled: false
 bibliography: ../references.bib
