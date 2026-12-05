@@ -1,4 +1,4 @@
-"""Resumen de evidencias existentes. Biblioteca estándar, sin Gurobi ni Slurm."""
+"""Resumen de evidencias; sacct opcional, sin Gurobi ni envío de jobs."""
 
 import csv
 import hashlib
