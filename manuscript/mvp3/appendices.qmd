@@ -1,0 +1,30 @@
+---
+title: "Evaluating Graph Neural Network-Based Partial Warm Starts for Capacitated Facility Location Problems"
+subtitle: "Appendices A-C: Methods, Descriptive Analyses and Reproducibility"
+author:
+  - Victor Rafael Rezende Celestino
+  - Víctor Alejandro Vargas-Pérez
+  - Óscar Cordón García
+  - Pedro González García
+---
+
+These appendices accompany the article as an independent document. Appendix A develops the model, network and partial-start mechanisms. Appendix B retains the complete development analyses and adds the current 66-instance preparation report. Appendix C identifies settings, phase-specific resource measurements and reproducibility boundaries. Historical scientific results retain their original populations and controls; current methods and observations have their own sections.
+
+{{< include appendix-A.md >}}
+
+{{< include appendix-A8.md >}}
+
+{{< include appendix-A9.md >}}
+
+{{< include appendix-B.md >}}
+
+{{< include appendix-B14.md >}}
+
+{{< include appendix-C.md >}}
+
+{{< include appendix-C12.md >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

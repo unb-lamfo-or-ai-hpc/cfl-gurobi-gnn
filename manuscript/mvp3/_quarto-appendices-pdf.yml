@@ -1,0 +1,25 @@
+format:
+  pdf:
+    output-file: Apendices-MVP3-EN-20261205.pdf
+    documentclass: article
+    papersize: a4
+    fontsize: 10pt
+    geometry: margin=21mm
+    toc: true
+    toc-depth: 1
+    cite-method: natbib
+    biblio-style: elsarticle-harv
+    pdf-engine: pdflatex
+    keep-tex: true
+    number-sections: false
+    fig-pos: htbp
+    include-in-header:
+      text: |
+        \usepackage{longtable,booktabs,array,amsmath,amssymb}
+        \newcommand{\AppendixDisplayNumbers}[1]{%
+          \setcounter{table}{0}\setcounter{figure}{0}%
+          \renewcommand{\thetable}{#1.\arabic{table}}%
+          \renewcommand{\thefigure}{#1.\arabic{figure}}%
+          \renewcommand{\theHtable}{#1.\arabic{table}}%
+          \renewcommand{\theHfigure}{#1.\arabic{figure}}%
+        }

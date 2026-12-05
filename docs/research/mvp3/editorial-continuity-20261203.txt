@@ -1,0 +1,14 @@
+MVP3 CONTINUITY — current data cut: 5 December 2026, 13:21:48 UTC
+
+S1: scientific contracts, split, native instrumentation and numerical acceptance thresholds remain fixed.
+S2: received evidence contains 60 accepted roots, 49 primary label returns and 43 usable labels: 30 easy and 13 medium. Original primary acceptance flags remain intact. Verified retained terminal points M5/M7/M13 and the accepted supplementary M9 result extend usable coverage. M9 supplementation used 12 h native, 14 h Slurm and IntegralityFocus=1 with the corrected observer. Its native runtime is 38540.734342 s and final gap zero. M2/M3 capture recovery and numerical recovery of M4/M6/M12/M18 remain distinct from accepted labels. Later medium and hard observations are unreceived in this data cut. Full S2 admission is incomplete.
+S3: matched serial/four-GPU learning, then validation-based predictor and independent R/G policy freeze; no test-driven selection.
+S4: 15 fresh B, 15 fresh R and 15 fresh G calls with common instrumentation, resources and audits. Preparation runtimes do not substitute for B.
+S5: target coverage, time ratios T_B/T_G and T_R/T_G, fixed-budget quality and measured computational costs. Values above one favour G.
+S6: English article and complete separate A/B/C appendices retain the protected title, abstract, full Introduction and Related Work. All original scientific exhibits are retained. The Spanish presentation contains 88 slides, including the complete sprint plan and NPAD rationale.
+
+The resource report covers 109 primary calls and one supplementary M9 call. All 110 logs report 32 threads; final accounting reports 64 job/step CPUs. Medium-label Python-step MaxRSS ranges from 52.91 to 67.49 GiB; M9 supplement records 62.24 GiB. Short easy-root accounting samples do not reconstruct the true solver-memory peak. Native/job clocks and requested/measured memory remain distinct.
+
+The 66-parent table retains timing provenance, observed crossings, qualified final-runtime upper bounds and unreceived observations separately. Root-value bins are exact zero, 0<x<=0.50 and x>0.50, over all original columns. There are 3705 positive values <=0.50 in easy and 9177 in medium, with no negative or exactly-0.50 coordinates among the 60 received vectors.
+
+Academic scope: robust, reproducible results. Preserve all attempts and original evidence. HPC execution remains author-controlled; merges require explicit approval. Current reader artifacts contain valid methods and scientific evidence; superseded operational/editorial history remains in GitHub PR records.
