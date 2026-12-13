@@ -1,0 +1,129 @@
+"""Offline cases for the paired CPU ledger, telemetry and large partial Starts."""
+
+import unittest
+from collections import Counter
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+
+from cfl_gnn.mvp3.collection import collect_attempt
+from cfl_gnn.mvp3.contract import ContractError, load_json
+from cfl_gnn.mvp3.evaluation import EvaluationStore, cpu_only, cpu_plan, native_start
+from cfl_gnn.mvp3.journal import AttemptStore, scan_journal
+from cfl_gnn.mvp3.records import _validate_start
+
+BUNDLE = Path(__file__).resolve().parents[2] / "configs/mvp3/v1"
+
+
+class CpuEvaluationTests(unittest.TestCase):
+    def test_frozen_plan_uses_cpu_and_retains_all_paired_orders(self):
+        plan = cpu_plan(BUNDLE)
+        self.assertEqual(set(plan["devices"].values()), {"cpu"})
+        self.assertEqual(
+            Counter(r["method"] for r in plan["cells"]), {"B": 15, "R": 15, "G": 15}
+        )
+        self.assertEqual(
+            Counter(r["resource_profile"] for r in plan["cells"]),
+            {"easy": 12, "medium": 15, "hard": 18},
+        )
+        self.assertEqual(plan["parameters"]["TimeLimit"], 28_800)
+        self.assertEqual(plan["maximum_active_cells"], 2)
+        self.assertEqual(plan["maximum_active_cells_per_parent"], 1)
+        for index in range(15):
+            block = [r for r in plan["cells"] if r["block"] == index]
+            self.assertEqual(len({r["alias"] for r in block}), 1)
+            self.assertEqual(
+                [r["method"] for r in block],
+                [list("BRG"), list("RGB"), list("GBR")][index % 3],
+            )
+
+    def test_gpu_allocations_are_rejected(self):
+        cpu_only({"CUDA_VISIBLE_DEVICES": "-1"})
+        for field in ("CUDA_VISIBLE_DEVICES", "SLURM_JOB_GPUS", "SLURM_STEP_GPUS"):
+            with self.subTest(field=field), self.assertRaises(ContractError):
+                cpu_only({field: "0"})
+
+    def test_cpu_start_uses_original_column_bounds_and_no_treatment_for_b(self):
+        matrix = SimpleNamespace(
+            variables=[
+                {"name": f"x{i}", "domain": "B", "lower": 0, "upper": 1}
+                for i in range(20)
+            ]
+        )
+        matrix.variables[11]["upper"] = 0
+        identity = {
+            "variables": 20,
+            "model_sha256": "a" * 64,
+            "variable_order_sha256": "b" * 64,
+        }
+        b = native_start({"key": {"method": "B"}}, identity, matrix, None)
+        _validate_start(b)
+        self.assertFalse(b["support"])
+        g = {"key": {"method": "G"}}
+        artifact = {
+            "device": "cpu",
+            "root_sha256": "c" * 64,
+            "assignments": [[10, 1], [11, 0]],
+        }
+        start = native_start(g, identity, matrix, artifact)
+        _validate_start(start)
+        self.assertEqual(
+            [row["variable_name"] for row in start["support"]], ["x10", "x11"]
+        )
+        with self.assertRaises(ContractError):
+            native_start(g, identity, matrix, {**artifact, "device": "cuda"})
+        with self.assertRaises(ContractError):
+            native_start(g, identity, matrix, {**artifact, "assignments": [[11, 1]]})
+
+    def test_large_start_is_sealed_outside_the_journal_frame(self):
+        with TemporaryDirectory() as directory:
+            folder = Path(directory) / "attempt"
+            binding = {"key": {"attempt": "S4-test", "method": "G"}}
+            store = AttemptStore(
+                folder,
+                binding,
+                event_limit=16,
+                artifact_bytes_limit=10**6,
+                candidate_limit=1,
+            )
+            start = {
+                "key": binding["key"],
+                "support": [{"name": "x" * 100, "position": i} for i in range(10_000)],
+            }
+            self.assertIsNotNone(store.append_start(start))
+            store.close("offline_test")
+            self.assertEqual(load_json(folder / "partial-start.json")["record"], start)
+            self.assertEqual(scan_journal(folder)["frames"][0]["support_count"], 10_000)
+            self.assertEqual(collect_attempt(folder)["observed_native_returns"], 0)
+            with (folder / "partial-start.json").open("ab") as stream:
+                stream.write(b"\n")
+            with self.assertRaises(ContractError):
+                collect_attempt(folder)
+
+    def test_gap_crossings_are_retained_within_the_same_sample_second(self):
+        with TemporaryDirectory() as directory:
+            folder = Path(directory) / "attempt"
+            store = EvaluationStore(
+                folder,
+                {"key": {"attempt": "S4-test"}},
+                [0.1, 0.05],
+                event_limit=16,
+                artifact_bytes_limit=10**6,
+                candidate_limit=1,
+            )
+            for ordinal, bound in enumerate((70, 71, 90, 95, 97), 1):
+                store.append(
+                    {
+                        "kind": "native_callback",
+                        "where": "MIP",
+                        "callback_ordinal": ordinal,
+                        "native_runtime": {"value": ordinal / 10},
+                        "OBJBST": {"value": 100},
+                        "OBJBND": {"value": bound},
+                    }
+                )
+            store.close("offline_test")
+            self.assertEqual(
+                [r["callback_ordinal"] for r in scan_journal(folder)["frames"]],
+                [1, 3, 4],
+            )

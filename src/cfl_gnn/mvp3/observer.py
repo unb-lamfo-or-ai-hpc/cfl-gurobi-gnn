@@ -122,7 +122,12 @@ class NativeObserver:
         if where == callback.MIPSOL:
             # MIPSOL_OBJ may differ from OBJBST and need not improve it.
             frame["candidate_objective"] = self._get(model, "MIPSOL_OBJ")
-            if self.stage != "root_relaxation":
+            if (
+                self.stage == "evaluation"
+                and self.store.candidates >= self.store.candidate_limit
+            ):
+                frame["candidate_capture_missing_reason"] = "candidate_capture_limit"
+            elif self.stage != "root_relaxation":
                 values = list(model.cbGetSolution(self.matrix.native_variables))
                 require(
                     len(values) == len(self.matrix.variables),
