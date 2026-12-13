@@ -518,7 +518,7 @@ def dispatch(run, external_sessions, acknowledgement):
             state = {}
             if ids:
                 for line in command(
-                    "sacct", "-n", "-X", "-P", "-j", ids, "-o", "JobIDRaw,State"
+                    "sacct", "-n", "-X", "-P", "-j", ids, "-o", "JobIDRaw,State%40"
                 ).splitlines():
                     job, value = line.split("|", 1)
                     if value.strip():
@@ -532,7 +532,7 @@ def dispatch(run, external_sessions, acknowledgement):
                     "-j",
                     ids,
                     "-o",
-                    "JobIDRaw,JobName,State,ElapsedRaw,ExitCode,ReqMem,AllocCPUS,MaxRSS",
+                    "JobIDRaw,JobName%32,State%40,ElapsedRaw,ExitCode,ReqMem,AllocCPUS,MaxRSS",
                 )
                 jobs = dict(receipts)
                 durable_json(
