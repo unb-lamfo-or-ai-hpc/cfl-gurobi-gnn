@@ -1,0 +1,119 @@
+{
+  "arms": {
+    "serial": {
+      "status": "complete",
+      "arm": "serial",
+      "job_id": "2331817",
+      "allocated_gpu_ids": "0,1,2,3,4,5,6,7",
+      "step_gpu_ids": "0",
+      "world_size": 1,
+      "epochs": 100,
+      "updates": 4200,
+      "presentations": 16800,
+      "best_epoch": 55,
+      "best_validation_loss": 0.07118569480048285,
+      "best_checkpoint_sha256": "1b021b14be4bddeb3d7777334876914d60944ff723b3732d585fe1d6676dd046",
+      "initial_state_sha256": "d4bb9994894877aa440b691cdf3c368364d61469aa74bd3aa2b06e93e9306b0d",
+      "pos_weight": 1164.3870518180665,
+      "manifest_sha256": "308140a9c16195a6262485731fb54bea7c0e8e9fc92a7c4e6e6f62b8d33355d5",
+      "schedule_sha256": "ef71a52642ba16983f6913969e199cb1603fe6be61e9eab6b09e5ee962149183",
+      "model_source_commit": "faa99d433e70b03b00c961345a6f07ca81f60686",
+      "runtime_torch": "2.7.1+cu118",
+      "preparation_seconds": 15.455767549574375,
+      "training_seconds": 1764.2952940315008,
+      "training_validation_seconds": 1819.2166315559298,
+      "worker_seconds": 1839.8146707657725,
+      "gpu_peaks": [
+        {
+          "rank": 0,
+          "gpu": "Tesla V100-SXM2-16GB",
+          "preparation_allocator_peak_bytes": 3634355200,
+          "allocator_peak_bytes": 6163893760,
+          "allocator_peak_reserved_bytes": 7528775680
+        }
+      ],
+      "slurm_elapsed_seconds": 1845,
+      "step_gpu_count_times_job_elapsed_hours": 0.5125,
+      "allocated_device_slots_times_job_elapsed_hours": 4.1,
+      "epoch_100_train_loss": 0.06290838189999617,
+      "epoch_100_validation_loss": 0.08031764895551735,
+      "maximum_allocated_gib": 5.740573406219482,
+      "maximum_reserved_gib": 7.01171875,
+      "source_sha256": {
+        "result.json": "05314970fb7d05585920cf0faff3d6df89b2ecfd48392e7d60d981a1a81db997",
+        "epochs.jsonl": "daa2febb52ad2577c96b6a09be31589977c05279c97375feb456f8dbead27d24"
+      }
+    },
+    "ddp": {
+      "status": "complete",
+      "arm": "ddp",
+      "job_id": "2331818",
+      "allocated_gpu_ids": "0,1,2,3,4,5,6,7",
+      "step_gpu_ids": "0,1,2,3",
+      "world_size": 4,
+      "epochs": 100,
+      "updates": 4200,
+      "presentations": 16800,
+      "best_epoch": 74,
+      "best_validation_loss": 0.070714613629712,
+      "best_checkpoint_sha256": "859ec196b0a4af8888918613bdf5a23205bc42e9c7666a5720e8288029ce9a85",
+      "initial_state_sha256": "d4bb9994894877aa440b691cdf3c368364d61469aa74bd3aa2b06e93e9306b0d",
+      "pos_weight": 1164.3870518180665,
+      "manifest_sha256": "308140a9c16195a6262485731fb54bea7c0e8e9fc92a7c4e6e6f62b8d33355d5",
+      "schedule_sha256": "ef71a52642ba16983f6913969e199cb1603fe6be61e9eab6b09e5ee962149183",
+      "model_source_commit": "faa99d433e70b03b00c961345a6f07ca81f60686",
+      "runtime_torch": "2.7.1+cu118",
+      "preparation_seconds": 11.122105613350868,
+      "training_seconds": 759.124245133251,
+      "training_validation_seconds": 813.235299827531,
+      "worker_seconds": 824.5227857921273,
+      "gpu_peaks": [
+        {
+          "rank": 0,
+          "gpu": "Tesla V100-SXM2-16GB",
+          "preparation_allocator_peak_bytes": 242688,
+          "allocator_peak_bytes": 6163885568,
+          "allocator_peak_reserved_bytes": 8040480768
+        },
+        {
+          "rank": 1,
+          "gpu": "Tesla V100-SXM2-16GB",
+          "preparation_allocator_peak_bytes": 242688,
+          "allocator_peak_bytes": 6164197376,
+          "allocator_peak_reserved_bytes": 7226785792
+        },
+        {
+          "rank": 2,
+          "gpu": "Tesla V100-SXM2-16GB",
+          "preparation_allocator_peak_bytes": 242688,
+          "allocator_peak_bytes": 6164197376,
+          "allocator_peak_reserved_bytes": 7226785792
+        },
+        {
+          "rank": 3,
+          "gpu": "Tesla V100-SXM2-16GB",
+          "preparation_allocator_peak_bytes": 242688,
+          "allocator_peak_bytes": 6163885568,
+          "allocator_peak_reserved_bytes": 8044675072
+        }
+      ],
+      "slurm_elapsed_seconds": 837,
+      "step_gpu_count_times_job_elapsed_hours": 0.93,
+      "allocated_device_slots_times_job_elapsed_hours": 1.86,
+      "epoch_100_train_loss": 0.09284531669912949,
+      "epoch_100_validation_loss": 0.07614597160783079,
+      "maximum_allocated_gib": 5.740856170654297,
+      "maximum_reserved_gib": 7.4921875,
+      "source_sha256": {
+        "result.json": "a839d423cacc5e62a68c0c97cf571177d40257965fab5c9af1c7528f92d024e0",
+        "epochs.jsonl": "cb488e1306703544e0d00c2638216a89feac35b66db7532de60d196cbc65ba98"
+      }
+    }
+  },
+  "selected_by_validation": "ddp",
+  "speedup_serial_over_ddp": {
+    "training_seconds": 2.324119280002458,
+    "training_validation_seconds": 2.2370113938017018,
+    "slurm_elapsed_seconds": 2.204301075268817
+  }
+}

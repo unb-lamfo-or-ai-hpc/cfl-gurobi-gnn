@@ -1,0 +1,11 @@
+{
+  "protected_source_commit": "4b64c396da2ea0fd7445435eec06f9ffdf60c038",
+  "protected_prefix_sha256": "1af9f9d3460908b6cf870b332323bb0955b2869d7584c0eabf644b3a8e74b85d",
+  "protected_fields": [
+    "title",
+    "abstract",
+    "Introduction including research question and objectives",
+    "Related Work"
+  ],
+  "current_result_source_commit": "faa99d433e70b03b00c961345a6f07ca81f60686"
+}

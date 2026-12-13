@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "arm": "serial",
+  "job_id": "2331817",
+  "allocated_gpu_ids": "0,1,2,3,4,5,6,7",
+  "step_gpu_ids": "0",
+  "world_size": 1,
+  "epochs": 100,
+  "updates": 4200,
+  "presentations": 16800,
+  "best_epoch": 55,
+  "best_validation_loss": 0.07118569480048285,
+  "best_checkpoint_sha256": "1b021b14be4bddeb3d7777334876914d60944ff723b3732d585fe1d6676dd046",
+  "initial_state_sha256": "d4bb9994894877aa440b691cdf3c368364d61469aa74bd3aa2b06e93e9306b0d",
+  "pos_weight": 1164.3870518180665,
+  "manifest_sha256": "308140a9c16195a6262485731fb54bea7c0e8e9fc92a7c4e6e6f62b8d33355d5",
+  "schedule_sha256": "ef71a52642ba16983f6913969e199cb1603fe6be61e9eab6b09e5ee962149183",
+  "model_source_commit": "faa99d433e70b03b00c961345a6f07ca81f60686",
+  "runtime_torch": "2.7.1+cu118",
+  "preparation_seconds": 15.455767549574375,
+  "training_seconds": 1764.2952940315008,
+  "training_validation_seconds": 1819.2166315559298,
+  "worker_seconds": 1839.8146707657725,
+  "gpu_peaks": [
+    {
+      "rank": 0,
+      "gpu": "Tesla V100-SXM2-16GB",
+      "preparation_allocator_peak_bytes": 3634355200,
+      "allocator_peak_bytes": 6163893760,
+      "allocator_peak_reserved_bytes": 7528775680
+    }
+  ]
+}

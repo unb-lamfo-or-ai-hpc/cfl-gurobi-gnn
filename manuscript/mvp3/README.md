@@ -1,0 +1,13 @@
+# Current research manuscript and separate appendices
+
+The English article is `index.qmd`; the complete appendices A-C form the independent `appendices.qmd` document. The article retains the approved title, abstract, Introduction and Related Work. The methodology and evidence distinguish completed development experiments from the current 66-instance programme.
+
+The preparation closeout covers 66 roots and 60 eligible labels on the frozen 42/9/9 split, with six hard parents reserved for transfer evaluation. The 5 December snapshot preserves the 109 primary returns and 43 eligible labels observed at that cut, including the recovered terminal points M5/M7/M13 and the supplementary M9 result. The fresh paired B/R/G evaluation remains pending.
+
+`instances66.csv` records the full planned population and timing provenance. `medium-results.csv` preserves original primary dispositions. `snapshot.json` supplies coverage and the supplementary M9 summary. `resources-by-phase.csv` records all 110 returned calls with native/job clocks, printed threads, raw and converted Python-step MaxRSS, allocation and accounting identifiers. `M9-supplement-gap.csv` contains a display sample of the retained M9 observations; first-crossing values come from the separately verified callback record in the snapshot.
+
+Rebuild the static displays with `scripts/manuscript/build_results_assets.py` and `scripts/manuscript/build_mvp3_assets.py`. The latter uses matplotlib and seaborn. Render this directory to HTML, or use profiles `article-pdf` and `appendices-pdf` to produce the two independent PDFs. The PDF workflow makes the unchanged `manuscript/elsarticle.cls` and `elsarticle-harv.bst` available in this directory before rendering. No training, inference or optimisation is part of the document build.
+
+The preparation resource report distinguishes native and job time, observed gap crossings, printed solver threads, requested resources and sampled step/task memory. All 110 logs in the 5 December cut report 32 threads. Primary medium label calls in that cut record Python-step MaxRSS between 52.91 and 67.49 GiB. M9's supplement records 62.24 GiB.
+
+The serial and DDP training jobs completed 100 epochs and 4,200 updates per arm. The epoch histories and terminal receipts are preserved in `evidence/s3-training/`. Rebuild the overlaid loss curves, resource figure, epoch CSV and reconciled summary with `python scripts/manuscript/build_mvp3_training_assets.py`. The sources link the exact candidate choice to the minimum validation loss. DDP epoch 74 is selected for the next freeze. Test prediction measures and B/R/G outcomes remain separate measurements.

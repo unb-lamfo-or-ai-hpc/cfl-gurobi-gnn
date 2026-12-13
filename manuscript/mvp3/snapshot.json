@@ -1,0 +1,150 @@
+{
+  "source_commit": "faa99d433e70b03b00c961345a6f07ca81f60686",
+  "report_snapshot_utc": "2026-12-05T13:21:48.052378+00:00",
+  "medium_snapshot_utc": "2026-12-05T12:14:28.825403+00:00",
+  "accepted_roots": 60,
+  "accepted_easy_labels": 30,
+  "medium_terminal_collections": 19,
+  "accepted_medium_labels_original_collector": 9,
+  "primary_native_returns_received": 109,
+  "reusable_terminal_labels": [
+    "M5",
+    "M7",
+    "M13"
+  ],
+  "supplementary_accepted_labels": [
+    "M9"
+  ],
+  "usable_medium_terminal_labels": 13,
+  "usable_total_terminal_labels": 43,
+  "full_S2_dataset_accepted": false,
+  "S4_results_received": false,
+  "missing_resources": "Future graph/training/inference/B-R-G phases not yet executed; short-root MaxRSS is a sampled record, not a reconstructed native peak",
+  "M9": {
+    "native_seconds": 38540.73434185982,
+    "job_seconds": 38629,
+    "gap_percent": 0,
+    "threads_header": 32,
+    "threads_terminal": 32,
+    "parameters": {
+      "IntegralityFocus": 1,
+      "TimeLimit": 43200.0,
+      "Presolve": -1,
+      "Threads": 0,
+      "Method": -1,
+      "Seed": 42,
+      "ConcurrentMIP": 1,
+      "MIPGap": 0.0001
+    },
+    "target_times": {
+      "times": {
+        "0.1": {
+          "seconds": 28633.70838189125,
+          "observed_gap": 0.09974335596838355,
+          "callback_ordinal": 639597,
+          "clock": "native_runtime",
+          "origin": "native_callback",
+          "intermediate_incumbent_audit": "no_recalculada_en_esta_extraccion"
+        },
+        "0.05": {
+          "seconds": 32298.29359984398,
+          "observed_gap": 0.04992725256594711,
+          "callback_ordinal": 1033919,
+          "clock": "native_runtime",
+          "origin": "native_callback",
+          "intermediate_incumbent_audit": "no_recalculada_en_esta_extraccion"
+        },
+        "0.01": {
+          "seconds": 37642.187178850174,
+          "observed_gap": 0.009601714175212992,
+          "callback_ordinal": 1530939,
+          "clock": "native_runtime",
+          "origin": "native_callback",
+          "intermediate_incumbent_audit": "no_recalculada_en_esta_extraccion"
+        },
+        "0.0001": {
+          "seconds": 38539.542212963104,
+          "observed_gap": 0.0,
+          "callback_ordinal": 1636983,
+          "clock": "native_runtime",
+          "origin": "native_callback",
+          "intermediate_incumbent_audit": "no_recalculada_en_esta_extraccion"
+        }
+      },
+      "complete_frames": 3858,
+      "truncated_tail": false,
+      "journal_sha256": "6c24710f086ca679134d825b1aafd9a5c912dffa4e6514c34b568fb5a630ce57",
+      "interpretation": "primer_cruce_observado_por_callback_no_tiempo_continuo_exacto"
+    },
+    "worker_MaxRSS_GiB": 62.24079513549805
+  },
+  "resource_report_sha256": "98767fecce006eba351d7990a9fae850dbe5a3e18a0211bd52532821b996582f",
+  "resource_records_received": 110,
+  "resource_summary": [
+    {
+      "phase": "Easy root",
+      "calls": 30,
+      "median_native_s": 2.175708532333374,
+      "median_job_s": 12.0,
+      "rss_min_GiB": 0.00118255615234375,
+      "rss_median_GiB": 0.0021514892578125,
+      "rss_max_GiB": 0.003238677978515625,
+      "threads": 32,
+      "worker_allocated_CPUs": [
+        "64"
+      ]
+    },
+    {
+      "phase": "Easy labels",
+      "calls": 30,
+      "median_native_s": 101.32813346385956,
+      "median_job_s": 114.5,
+      "rss_min_GiB": 3.1109657287597656,
+      "rss_median_GiB": 4.996015548706055,
+      "rss_max_GiB": 6.23577880859375,
+      "threads": 32,
+      "worker_allocated_CPUs": [
+        "64"
+      ]
+    },
+    {
+      "phase": "Medium root",
+      "calls": 30,
+      "median_native_s": 18.65800702571869,
+      "median_job_s": 93.0,
+      "rss_min_GiB": 1.974151611328125,
+      "rss_median_GiB": 2.159849166870117,
+      "rss_max_GiB": 2.5041580200195312,
+      "threads": 32,
+      "worker_allocated_CPUs": [
+        "64"
+      ]
+    },
+    {
+      "phase": "Medium labels",
+      "calls": 19,
+      "median_native_s": 12635.731065034866,
+      "median_job_s": 12766,
+      "rss_min_GiB": 52.90681838989258,
+      "rss_median_GiB": 60.85176086425781,
+      "rss_max_GiB": 67.48980331420898,
+      "threads": 32,
+      "worker_allocated_CPUs": [
+        "64"
+      ]
+    },
+    {
+      "phase": "M9 supplement",
+      "calls": 1,
+      "median_native_s": 38540.73434185982,
+      "median_job_s": 38629,
+      "rss_min_GiB": 62.24079513549805,
+      "rss_median_GiB": 62.24079513549805,
+      "rss_max_GiB": 62.24079513549805,
+      "threads": 32,
+      "worker_allocated_CPUs": [
+        "64"
+      ]
+    }
+  ]
+}
