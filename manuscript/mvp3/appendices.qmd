@@ -20,9 +20,13 @@ These appendices accompany the article as an independent document. Appendix A de
 
 {{< include appendix-B14.md >}}
 
+{{< include appendix-B15.md >}}
+
 {{< include appendix-C.md >}}
 
 {{< include appendix-C12.md >}}
+
+{{< include appendix-C13.md >}}
 
 # References {.unnumbered}
 

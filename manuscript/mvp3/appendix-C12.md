@@ -103,4 +103,4 @@ The supplemental M9 label has a distinct record: 38,540.73 native seconds, 38,62
 
 ### C.12.2. Subsequent experimental phases
 
-Graph construction, serial/DDP training, inference, Start construction and the 45 fresh B/R/G optimisations receive their own phase records when executed. Graph and inference timing remains distinct from root acquisition. Training records host and GPU memory, ranks, allocation and the equivalent global work. Each B/R/G call records native/job time, first observed crossings, printed threads and process memory under the same measurement policy. The current data cut supplies preparation observations only.
+Graph construction, serial/DDP training, inference, Start construction and the 45 fresh B/R/G optimisations use their own phase records. Graph and inference timing remains distinct from root acquisition. Appendix C.13 reports the current training clocks, ranks, GPU memory and equivalent global work. Each planned B/R/G call records native and job time, first observed crossings, printed threads and process memory under the same measurement policy. The tables above retain the preparation data cut.

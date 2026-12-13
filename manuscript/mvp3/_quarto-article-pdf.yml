@@ -1,6 +1,6 @@
 format:
   pdf:
-    output-file: Artigo-MVP3-EN-20261205.pdf
+    output-file: Artigo-MVP3-EN-20261212.pdf
     template: pdf-template.tex
     cite-method: natbib
     biblio-style: elsarticle-harv

@@ -224,7 +224,7 @@ Memory reporting distinguishes the requested allocation from observed usage. Slu
 
 # Computational Results
 
-The completed development results and current preparation results address complementary questions. The former compare predictive quality, solver outcomes and measured training cost. The latter establish the coverage, quality and computational requirements of the new dataset. Each retains its own population and budget.
+The development experiments compare predictive quality, solver outcomes and measured training cost. The current programme measures dataset preparation and matched serial and distributed training on the 42/9/9 split. Each comparison retains its own population and budget.
 
 ## Development comparison of matched GPU training {#sec-gpu-matched}
 
@@ -251,6 +251,31 @@ Loop speedup is 2.167 with 54.17% efficiency; whole-job speedup is 1.831. Assign
 
 Communication and gradient synchronization can contribute to sublinear DDP speedup [@li2020ddp]. GNN workloads can also involve irregular data movement [@zheng2020distdgl]; here each rank processes complete instance graphs. Matched global batches do not establish identical floating-point trajectories [@pytorch21numerical]. CPU and GPU allocations change together. The single pair shows an F1 loss, but does not identify its cause. These weights do not replace the CPU predictor.
 
+\clearpage
+
+## Current comparison of matched GPU training
+
+Both arms completed 100 epochs, 16,800 graph presentations and 4,200 optimizer updates. The run records confirm the same starting state, class weight and ordered batches. The DDP training loop took 759.12 s compared with 1,764.30 s for serial training, a **2.32-fold** speedup. The complete Slurm jobs took 837 and 1,845 s, respectively, a **2.20-fold** speedup. The whole-job clock includes preparation, validation, checkpoint writing and other job overhead.
+
+| Measure | Serial, one V100 | DDP, four V100s |
+|:--|--:|--:|
+| Training loop (s) | 1764.30 | 759.12 |
+| Training and validation (s) | 1819.22 | 813.24 |
+| Whole Slurm job (s) | 1845 | 837 |
+| Epoch selected by validation | 55 | 74 |
+| Minimum validation weighted BCE | 0.071186 | 0.070715 |
+| Validation weighted BCE at epoch 100 | 0.080318 | 0.076146 |
+
+: Matched work, elapsed times and validation loss in the current training pair. {#tbl-s3-training-main}
+
+![Overlaid weighted BCE trajectories for the serial and DDP arms over 100 epochs. The validation markers identify the selected epoch in each arm. The vertical axes use a logarithmic scale.](figures/s3_training_curves.pdf){#fig-s3-training-curves width=96% fig-pos="htbp"}
+
+The minimum mean validation loss was slightly lower for DDP, so the prespecified rule selects its epoch 74 checkpoint for the current guidance pipeline. Both terminal checkpoints have higher validation loss than their selected checkpoints. The validation difference in this single pair supports the checkpoint decision. Appendices B.15 and C.13 give the loss landmarks and resource accounting.
+
+The selected model attained a pooled F1 of 0.5911 on the nine validation instances at a score threshold of 0.9972813. Applying that same threshold to the nine held-out instances gave mean parent precision 0.5500, recall 0.6072 and F1 0.5625. Mean parent average precision was 0.6242. Across the 6,360,800 binary coordinates, the model recovered 3,067 of 5,223 positives with 2,576 false positives. Appendix B.15 reports parent-level and pooled metrics. These observations quantify agreement with audited incumbents and motivate the separate evaluation of Start acceptance and solver performance.
+
+R and G each assign binary values at inclusive confidence tails of 0.10 and 0.90, up to ten percent of the original binaries. The ranking favours larger absolute deviations from 0.50 and breaks ties by original column order. R ranks root-relaxation values and G ranks sigmoid scores. The classification cutoff applies to the predictive metrics. The six hard instances enter the solver evaluation without learning labels. The evaluation regenerates R and G Starts on CPU and measures CPU preparation and optimization clocks.
+
 ## Development one-hour paired solver-seed comparison {#sec-pr94-results}
 
 All 144 runs yielded terminal records. On the six easy instances, every method attained the observed 0.01% gap in all 18 instance–seed pairs. At that target, geometric mean time ratios $T_R/T_B$, $T_G/T_B$ and $T_G/T_R$ were 1.038, 1.083 and 1.043, respectively. G was faster than B in ten of the 18 pairs, but the larger slowdowns on E0 and E29 raised the geometric mean.
@@ -260,7 +285,7 @@ For the ten medium instances, B, R and G attained a 10% gap in 9, 8 and 12 of 30
 
 ## Current root-feature acquisition
 
-The current preparation contains all 30 easy and 30 medium root vectors. Each easy model has 800 rows, 160,400 columns and 320,400 nonzeros; each medium model has 2,400 rows, 1,281,600 columns and 2,561,600 nonzeros. The median root observation occurs at 1.16 s for easy and 10.25 s for medium. Median complete native calls take 2.18 s and 18.66 s, respectively. These short calls stop after recording the qualified root relaxation with Presolve=0. @fig-current-root-times compares the two clocks by instance class.
+The 5 December preparation snapshot contains all 30 easy and 30 medium root vectors. Each easy model has 800 rows, 160,400 columns and 320,400 nonzeros; each medium model has 2,400 rows, 1,281,600 columns and 2,561,600 nonzeros. The median root observation occurs at 1.16 s for easy and 10.25 s for medium. Median complete native calls take 2.18 s and 18.66 s, respectively. These short calls stop after recording the qualified root relaxation with Presolve=0. @fig-current-root-times compares the two clocks in that snapshot. The closing collection supplies all six hard roots for transfer.
 
 ![Root-observation and complete native-call times by difficulty.](figures/current_root_times.pdf){#fig-current-root-times width=92%}
 
@@ -279,7 +304,7 @@ The intermediate interval contains 3,705 easy and 9,177 medium coordinates. All 
 
 At the 5 December 2026 data cut, 19 medium primary label calls have terminal records. Nine meet the original collector's acceptance rule: M0, M1, M8, M10, M11, M14, M15, M16 and M17. M15, M16 and M17 take 14,592.23 s, 4,785.24 s and 14,073.55 s of native time, respectively, and each has gap zero and a qualified final audit. M18 takes 9,741.22 s and reports gap zero, while its canonical point fails the feasibility audit. The 30 easy labels are accepted. This cut contains 109 primary native returns: 60 root calls, 30 easy-label calls and 19 medium-label calls.
 
-The retained final points from M5, M7 and M13 also meet the unchanged gap and audit criteria. Their artifact identities have been verified, allowing their reuse as terminal labels despite incomplete trajectory capture. The combined primary evidence thus supplies 12 usable medium final labels. M9 adds one accepted supplementary label, bringing usable coverage to 13 medium and 43 labels overall. The frozen population and learning roles remain unchanged. Appendix B provides all 66 primary rows, the selected label sources and the supplementary outcome.
+The retained final points from M5, M7 and M13 also meet the gap and audit criteria. Their verified artifact identities allow their reuse as terminal labels despite incomplete trajectory capture. The combined primary evidence in the 5 December snapshot supplied 12 usable medium final labels. M9 added one accepted supplementary label, bringing that snapshot to 13 medium and 43 labels overall. The closing collection provided 66 roots and 60 eligible labels for the frozen 42/9/9 split, including the final audited M6 label at gap zero. Appendix B gives the preparation snapshot and the label provenance used for training.
 
 M9 was resolved in a supplementary run with a 12 h native limit, a 14 h Slurm reservation, IntegralityFocus=1 and the corrected observer. It returned native OPTIMAL with reported gap zero after 38,540.73 s; the job elapsed time was 38,629 s. Its canonical audit records zero row, bound and integrality violations, an objective residual of $8.88\times10^{-16}$ and no changed coordinates during rounding. The log declares 32 physical cores, 64 logical processors and up to 32 threads, and its terminal summary reports 32 threads. @tbl-current-m9-targets gives its first observed target times.
 
@@ -318,15 +343,15 @@ The new root observations clarify the computational role of the relaxation featu
 
 The recovered terminal labels improve coverage without erasing incomplete observations. Their feasibility audits support their use as learning targets, and their trajectory records determine which time-to-quality statements can be made. M9 demonstrates that the supplementary preparation conditions can deliver a qualified label for a previously unresolved parent. The next comparison will use fresh, equally instrumented B/R/G runs; it will assess whether the resulting guidance repays its preparation cost.
 
-This distinction follows the computational-evaluation principles of @beiranvand2017 and the separation between predictive and optimisation outcomes discussed by @kibria2026feasibility. The recorded threads and step-level memory provide the resource context needed to interpret elapsed time. Training outcomes and paired optimisation effects will enter this analysis when their own phase records are available.
+This distinction follows the computational-evaluation principles of @beiranvand2017 and the separation between predictive and optimisation outcomes discussed by @kibria2026feasibility. The recorded threads and step-level memory provide the resource context needed to interpret elapsed time. In the current training experiment, DDP reduced elapsed time at equal optimizer work. Device usage and exclusive node allocation give different cost summaries, as detailed in Appendix C.13. The paired solver experiment will measure whether the selected predictor's guidance repays these preparation costs.
 
 # Final considerations, limitations and future work
 
 The study evaluates the practical contribution of GNN-based partial starting values through solution quality, time to common targets and computational cost. The completed development comparison shows target-dependent timing on easy instances and improvements in fixed-budget gap on several medium instances. The matched GPU pair reduces elapsed training time while increasing GPU-hour allocation and lowering the selected F1 score. These findings motivate the current controlled comparison with independent R/G policies and explicit preparation accounting.
 
-The current programme has acquired 60 qualified root vectors and 43 usable terminal labels, including the three retained labels recovered from incomplete captures and the supplementary M9 result. The complete 66-instance population remains the reporting denominator. Historical results are limited by the size and exposure of their cohorts, one-thread optimisation, approximate reference labels and incomplete cold-use measurements. Current label coverage, the numerical status of pending points, and missing peak-memory returns delimit the preparation findings. Solver-reported zero gap is interpreted with the stated point-audit tolerances.
+The current programme has acquired 66 qualified root vectors and 60 usable labels. The 42/9/9 split is complete, and the six hard parents contribute root features for transfer. Both current training arms completed equal work, and validation selected DDP at epoch 74. Historical results are limited by the size and exposure of their cohorts, one-thread optimisation, approximate reference labels and incomplete cold-use measurements. Solver-reported zero gap is interpreted with the stated point-audit tolerances.
 
-The remaining work completes medium recovery and hard transfer preparation, then compares equivalent-work serial/DDP training and 45 fresh B/R/G calls on 15 parents. The resulting analysis will combine predictive quality, common-target attainment, measured memory, printed thread counts and preparation/application costs. Negative outcomes and censored targets remain part of that analysis, allowing the research question to be answered for the conditions actually observed.
+The predictor and independent R and G rules are frozen. The remaining work generates the evaluation Starts on CPU and collects 45 fresh B/R/G calls on 15 parents. The resulting analysis will relate the observed predictive quality to common-target attainment, measured memory, printed thread counts and preparation and application costs. Negative outcomes and censored targets remain part of that analysis, allowing the research question to be answered for the conditions actually observed.
 
 Data and code availability. The [project repository](https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn) provides code, partitions, derived outcomes and scripts for tables and figures. Original models are obtained from MILPBench. Access to intermediate data and checkpoint bytes depends on their artifact-specific availability and redistribution terms. Appendix C identifies which steps can be reproduced from public material.
 

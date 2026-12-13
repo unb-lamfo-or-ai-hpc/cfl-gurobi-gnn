@@ -54,6 +54,7 @@ jobs:
           python -m pip install matplotlib==3.10.9 seaborn==0.13.2
           python scripts/manuscript/build_results_assets.py
           python scripts/manuscript/build_mvp3_assets.py
+          python scripts/manuscript/build_mvp3_training_assets.py
       - name: Render the Elsevier author-year manuscript
         # Quarto locates its private TinyTeX runtime; tlmgr is not on runner PATH.
         run: |
