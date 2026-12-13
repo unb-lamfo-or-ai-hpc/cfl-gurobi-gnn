@@ -1,6 +1,9 @@
 """Offline cases for the paired CPU ledger, telemetry and large partial Starts."""
 
+import os
 import runpy
+import shutil
+import subprocess
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -15,9 +18,105 @@ from cfl_gnn.mvp3.records import _validate_start
 
 BUNDLE = Path(__file__).resolve().parents[2] / "configs/mvp3/v1"
 OPERATOR = BUNDLE.parents[2] / "scripts/mvp3/run_s4_cpu.py"
+LAUNCHER = OPERATOR.with_name("launch_s4_npad.sh")
+TEST_BASH = os.environ.get("S4_TEST_BASH") or (
+    shutil.which("bash") if os.name == "posix" else None
+)
 
 
 class CpuEvaluationTests(unittest.TestCase):
+    @unittest.skipUnless(TEST_BASH, "Requires Bash")
+    def test_npad_launcher_passes_arguments_to_both_commands(self):
+        with TemporaryDirectory() as directory:
+            project = Path(directory).resolve()
+            base = project.as_posix()
+            if os.name == "nt":
+                base = f"/{base[0].lower()}{base[2:]}"
+            relative_stage = "incoming/s4-cpu-pr109-test/scripts/mvp3"
+            script = project / relative_stage / LAUNCHER.name
+            script.parent.mkdir(parents=True)
+            licence = project / "test.lic"
+            licence.touch()
+            script.write_text(
+                LAUNCHER.read_text()
+                .replace(
+                    "base=/home/vrrcelestino/cfl-gurobi-gnn-mvp30",
+                    f'base="{base}"',
+                )
+                .replace(
+                    "GRB_LICENSE_FILE=/home/vrrcelestino/cfl-gurobi-gnn/secrets/gurobi.lic",
+                    f'GRB_LICENSE_FILE="{base}/test.lic"',
+                ),
+                encoding="utf-8",
+                newline="\n",
+            )
+            fake_python = (
+                project
+                / "runs/66f6137379c6/environment-b99fa40b5b21-01/venv/bin/python"
+            )
+            fake_python.parent.mkdir(parents=True)
+            fake_python.write_text(
+                """#!/bin/bash
+set -eu
+if [[ "$3" == -c ]]; then exit 0; fi
+printf '%s\n' "$@" >"$S4_FIXTURE/$4.args"
+case "$4" in
+  prepare)
+    mkdir -- "$8"
+    touch -- "$8/config.json" "$8/plan.json"
+    ;;
+  dispatch)
+    for ((i=0; i<100; i++)); do
+      if [[ -f "$S4_FIXTURE/done" ]]; then exit 0; fi
+      sleep 0.1
+    done
+    exit 1
+    ;;
+  *) exit 2 ;;
+esac
+""",
+                encoding="utf-8",
+                newline="\n",
+            )
+            fake_python.chmod(0o700)
+            run = f"{base}/runs/s4-pr109-20261213-01"
+            try:
+                result = subprocess.run(
+                    [
+                        TEST_BASH,
+                        f"{base}/{relative_stage}/{LAUNCHER.name}",
+                        "launch",
+                        "0",
+                    ],
+                    env={**os.environ, "S4_FIXTURE": base},
+                    capture_output=True,
+                    text=True,
+                    timeout=15,
+                    check=True,
+                )
+                prepare = (project / "prepare.args").read_text().splitlines()
+                dispatch = (project / "dispatch.args").read_text().splitlines()
+                self.assertEqual(
+                    prepare[3:8], ["prepare", "--base", base, "--run", run]
+                )
+                self.assertEqual(len(prepare), 26)
+                self.assertNotIn("+", prepare)
+                self.assertEqual(
+                    dispatch[3:],
+                    [
+                        "dispatch",
+                        run,
+                        "--external-sessions",
+                        "0",
+                        "--acknowledgement",
+                        "AUTHOR_APPROVES_45_CPU_EVALUATION_CELLS_AND_DECLARED_GUROBI_SESSIONS",
+                    ],
+                )
+                self.assertIn(f"run_directory={run}\n", result.stdout)
+                self.assertIn(f"return_file={run}/collection.json", result.stdout)
+            finally:
+                (project / "done").touch()
+
     def test_dispatch_counts_own_in_flight_and_other_jobs_separately(self):
         capacity = runpy.run_path(str(OPERATOR))["dispatch_capacity"]
         self.assertEqual(capacity(set(), set(), 0, 0, 2), 2)

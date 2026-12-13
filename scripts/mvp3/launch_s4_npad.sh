@@ -34,7 +34,20 @@ if metadata.version("gurobipy") != "14.0.0" or metadata.version("torch") != "2.7
 '
 
 if [[ ! -e "$run" ]]; then
-  "$py" -I -B "$operator" prepare +    --base "$base" --run "$run" --data-root /home/Projeto_LAMFO_LAPPS/data/CFL +    --inputs "$base/incoming/s3-inputs-20261211/inputs.json" +    --preflight "$prep/input-preflight-20261211T175921137824Z.json" +    --guidance "$prep/s3b-2332388/guidance-freeze.json" +    --checkpoint "$prep/training-20261212-7DWkCa/ddp/best-model.pt" +    --s3b-source-zip "$base/incoming/s3b-20261213.zip" +    --account sxdsouza --qos preempt --approval-reference author-cli-pr109-s4-cpu-20261213-01
+  prepare_args=(
+    --base "$base"
+    --run "$run"
+    --data-root /home/Projeto_LAMFO_LAPPS/data/CFL
+    --inputs "$base/incoming/s3-inputs-20261211/inputs.json"
+    --preflight "$prep/input-preflight-20261211T175921137824Z.json"
+    --guidance "$prep/s3b-2332388/guidance-freeze.json"
+    --checkpoint "$prep/training-20261212-7DWkCa/ddp/best-model.pt"
+    --s3b-source-zip "$base/incoming/s3b-20261213.zip"
+    --account sxdsouza
+    --qos preempt
+    --approval-reference author-cli-pr109-s4-cpu-20261213-01
+  )
+  "$py" -I -B "$operator" prepare "${prepare_args[@]}"
 fi
 [[ -f "$run/config.json" && -f "$run/plan.json" ]] || {
   printf '%s\n' "Existing run is incomplete. Preserve it and inspect the preparation receipt." >&2
@@ -45,7 +58,12 @@ if [[ -f "$run/collection.json" ]]; then
   exit
 fi
 log="$(mktemp "$run/dispatcher.XXXXXXXX.log")"
-nohup "$py" -I -B "$operator" dispatch "$run" +  --external-sessions "$external_sessions" +  --acknowledgement AUTHOR_APPROVES_45_CPU_EVALUATION_CELLS_AND_DECLARED_GUROBI_SESSIONS +  </dev/null >>"$log" 2>&1 &
+dispatch_args=(
+  "$run"
+  --external-sessions "$external_sessions"
+  --acknowledgement AUTHOR_APPROVES_45_CPU_EVALUATION_CELLS_AND_DECLARED_GUROBI_SESSIONS
+)
+nohup "$py" -I -B "$operator" dispatch "${dispatch_args[@]}" </dev/null >>"$log" 2>&1 &
 pid=$!
 sleep 1
 if ! kill -0 "$pid" 2>/dev/null; then
@@ -53,4 +71,5 @@ if ! kill -0 "$pid" 2>/dev/null; then
   wait "$pid"
   exit
 fi
-printf 'controller_pid=%s\nrun_directory=%s\ncontroller_log=%s\nreturn_file=%s\n' +  "$pid" "$run" "$log" "$run/collection.json"
+output_args=("$pid" "$run" "$log" "$run/collection.json")
+printf 'controller_pid=%s\nrun_directory=%s\ncontroller_log=%s\nreturn_file=%s\n' "${output_args[@]}"
