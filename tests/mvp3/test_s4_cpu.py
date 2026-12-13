@@ -1,5 +1,6 @@
 """Offline cases for the paired CPU ledger, telemetry and large partial Starts."""
 
+import runpy
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -13,9 +14,20 @@ from cfl_gnn.mvp3.journal import AttemptStore, scan_journal
 from cfl_gnn.mvp3.records import _validate_start
 
 BUNDLE = Path(__file__).resolve().parents[2] / "configs/mvp3/v1"
+OPERATOR = BUNDLE.parents[2] / "scripts/mvp3/run_s4_cpu.py"
 
 
 class CpuEvaluationTests(unittest.TestCase):
+    def test_dispatch_counts_own_in_flight_and_other_jobs_separately(self):
+        capacity = runpy.run_path(str(OPERATOR))["dispatch_capacity"]
+        self.assertEqual(capacity(set(), set(), 0, 0, 2), 2)
+        self.assertEqual(capacity({"11"}, {"11"}, 1, 0, 2), 1)
+        self.assertEqual(capacity(set(), {"11"}, 1, 0, 2), 1)
+        self.assertEqual(capacity({"12"}, set(), 0, 0, 2), 1)
+        self.assertEqual(capacity({"12"}, {"11"}, 1, 0, 2), 0)
+        self.assertEqual(capacity(set(), set(), 0, 1, 2), 1)
+        self.assertEqual(capacity({"12", "13"}, set(), 0, 0, 2), 0)
+
     def test_frozen_plan_uses_cpu_and_retains_all_paired_orders(self):
         plan = cpu_plan(BUNDLE)
         self.assertEqual(set(plan["devices"].values()), {"cpu"})

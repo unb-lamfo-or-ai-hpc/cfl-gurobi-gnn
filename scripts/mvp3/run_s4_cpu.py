@@ -54,10 +54,43 @@ TERMINAL = {
 }
 
 
-def command(*args):
+def command(*args, env=None):
     return subprocess.run(
-        args, text=True, check=True, capture_output=True, timeout=30
+        args, text=True, check=True, capture_output=True, timeout=30, env=env
     ).stdout
+
+
+def source_identity():
+    manifest = REPO / "s4-source-manifest.json"
+    if not manifest.is_file():
+        return command("git", "-C", str(REPO), "rev-parse", "HEAD").strip(), None
+    data = load_json(manifest)
+    require(
+        data["schema_version"] == "mvp3-s4-source-export-v1"
+        and re.fullmatch(r"[0-9a-f]{40}", data["source_commit"]),
+        "Invalid S4 source manifest",
+    )
+    expected = {
+        "scripts/mvp3/run_s4_cpu.py",
+        "scripts/mvp3/launch_s4_npad.sh",
+        "src/cfl_gnn/__init__.py",
+        "src/cfl_gnn/models/__init__.py",
+        "src/cfl_gnn/models/gasse.py",
+        "src/cfl_gnn/models/gasse_calibrated.py",
+        "src/cfl_gnn/models/liang.py",
+    }
+    expected.update(path.relative_to(REPO).as_posix() for path in BUNDLE.glob("*.json"))
+    expected.update(
+        path.relative_to(REPO).as_posix()
+        for path in (REPO / "src/cfl_gnn/mvp3").glob("*.py")
+    )
+    require(set(data["files"]) == expected, "Unexpected or missing S4 source files")
+    for name, checksum in data["files"].items():
+        require(
+            file_sha256(inside(REPO, REPO / name)) == checksum,
+            f"S4 source file differs: {name}",
+        )
+    return data["source_commit"], file_sha256(manifest)
 
 
 def read_sealed(path, expected):
@@ -175,7 +208,7 @@ def prepare(args):
         require(str(root) == item["root_vector"]["path"], "Root mapping differs")
         inside(base, root if root.is_file() else root.with_suffix(root.suffix + ".gz"))
         models[alias], roots[alias] = str(model), str(root)
-    source_commit = command("git", "-C", str(REPO), "rev-parse", "HEAD").strip()
+    source_commit, source_manifest_sha256 = source_identity()
     run.mkdir(mode=0o700)
     durable_json(run / "plan.json", plan)
     durable_json(
@@ -193,6 +226,7 @@ def prepare(args):
             "qos": args.qos,
             "python": sys.executable,
             "source_commit": source_commit,
+            "source_manifest_sha256": source_manifest_sha256,
             "approval_reference": args.approval_reference,
         },
     )
@@ -314,8 +348,9 @@ def worker(run, cell_id, expected_config_sha, expected_plan_sha):
     )
     require(
         inside(Path(config["base"]), run) == run
-        and command("git", "-C", str(REPO), "rev-parse", "HEAD").strip()
-        == config["source_commit"],
+        and source_identity()
+        == (config["source_commit"], config["source_manifest_sha256"])
+        and str(Path(sys.executable)) == config["python"],
         "Worker source or run scope differs",
     )
     cpu_only(os.environ)
@@ -449,6 +484,11 @@ def dispatch(run, external_sessions, acknowledgement):
     plan = cpu_plan(BUNDLE)
     require(load_json(plan_path) == plan, "Run ledger differs")
     require(
+        source_identity()
+        == (config["source_commit"], config["source_manifest_sha256"]),
+        "Dispatcher source differs",
+    )
+    require(
         run.parent == Path(config["base"]) / "runs",
         "Run is outside the project runs directory",
     )
@@ -517,16 +557,23 @@ def dispatch(run, external_sessions, acknowledgement):
                         ],
                     },
                 )
+                print(
+                    json.dumps({"return_file": str(run / "collection.json")}),
+                    flush=True,
+                )
                 return
-            queue = command(
-                "squeue", "-h", "-u", os.environ["USER"], "-o", "%i"
-            ).splitlines()
+            queue = set(
+                command(
+                    "squeue", "--array", "-h", "-u", os.environ["USER"], "-o", "%i"
+                ).splitlines()
+            )
             submitted = {cell for cell, _ in receipts}
-            slots = min(
-                10 - len(queue),
-                plan["maximum_active_cells"]
-                - external_sessions
-                - len(submitted - settled),
+            slots = dispatch_capacity(
+                queue,
+                {job for _, job in receipts},
+                len(submitted - settled),
+                external_sessions,
+                plan["maximum_active_cells"],
             )
             for block in blocks.values():
                 if slots <= 0:
@@ -538,6 +585,17 @@ def dispatch(run, external_sessions, acknowledgement):
                     submit_cell(run, config, plan, next_cell, config_sha, plan_sha)
                     slots -= 1
             time.sleep(30)
+
+
+def dispatch_capacity(queue, owned_jobs, active, external_sessions, maximum):
+    # Reserve slots for other jobs in the account conservatively, including queued jobs.
+    return max(
+        0,
+        min(
+            10 - len(queue),
+            maximum - len(queue - owned_jobs) - external_sessions - active,
+        ),
+    )
 
 
 def submit_cell(run, config, plan, cell, config_sha, plan_sha):
@@ -553,8 +611,11 @@ def submit_cell(run, config, plan, cell, config_sha, plan_sha):
     call = shlex.join(
         [
             "srun",
+            "--nodes=1",
             "--ntasks=1",
             f"--cpus-per-task={cpus}",
+            "--threads-per-core=2",
+            "--cpu-bind=threads",
             config["python"],
             "-I",
             "-B",
@@ -577,6 +638,7 @@ def submit_cell(run, config, plan, cell, config_sha, plan_sha):
         "--exclusive",
         "--nodes=1",
         "--ntasks=1",
+        "--threads-per-core=2",
         f"--partition={profile['node_class']}",
         f"--cpus-per-task={cpus}",
         f"--mem={profile['memory_GiB']}G",
@@ -587,6 +649,12 @@ def submit_cell(run, config, plan, cell, config_sha, plan_sha):
         f"--output={folder}/slurm-%j.out",
         f"--error={folder}/slurm-%j.err",
         f"--wrap=umask 077; unset CUDA_VISIBLE_DEVICES; exec {call}",
+        env={
+            key: value
+            for key, value in os.environ.items()
+            if not key.startswith(("SBATCH_", "SRUN_"))
+            and key not in {"SLURM_CLUSTERS", "SLURM_EXPORT_ENV"}
+        },
     ).strip()
     job = raw.split(";", 1)[0]
     require(re.fullmatch(r"[1-9][0-9]*", job), "Ambiguous Slurm submission response")
@@ -623,6 +691,8 @@ def main():
     native.add_argument("plan_sha256")
     args = parser.parse_args()
     if args.operation == "plan":
+        if (REPO / "s4-source-manifest.json").is_file():
+            source_identity()
         print(json.dumps(cpu_plan(BUNDLE), indent=2))
     elif args.operation == "prepare":
         prepare(args)
