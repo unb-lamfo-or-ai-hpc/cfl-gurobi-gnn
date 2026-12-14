@@ -1,3 +1,11 @@
+# Current MVP3 continuity — 3 December 2026
+
+S2 has60 accepted roots and33 original accepted labels in the latest received metadata; nine medium calls have terminal records. Keep15 fresh B calls. The native code and executed repair packet are unchanged. Current transition evidence and historical status below are preserved without git stash. PR101/102 integration has explicit author authority; no further merge or native execution is implied.
+
+# CaptureLimit diagnosed; isolated correction prepared — 2 December 2026
+
+The received snapshot contains 60 root vectors and 32 accepted labels. M2/M3 exhausted the application's one-million-frame journal; M2 returned INTERRUPTED and M3 TIME_LIMIT, both with CaptureLimit in the observer. M2 also failed the canonical row audit. The additive v2 sampler and two-attempt repair keep historical workers/configs/controllers unchanged. Twelve-hour M2/M3 attempts are supplementary, manual and deferred until the existing medium-label cohort closes; no repair call has executed. All 232 offline tests passed locally with four Windows/POSIX skips using extended temporary paths; the 12 new tests exercise the observed cap and repair admission/scheduling. The author requires later article/appendix integration of diagnosis, correction, outcomes, costs and limitations. See [the detailed record](research/mvp3/s2-capture-limit-repair-20261202.md). Draft PR107 remains unmerged.
+
 # TR-02–TR-04 evidence integration prepared — 3 December 2026
 
 The author explicitly authorised merging PR102 into develop. All26 original transition files are retained at their original Git blob identities, including runtime, license qualification, migration, input inventory and checkout-binding receipts. Keep current MVP3 state and historical results. This integration does not execute the retained templates, repeat qualification, read a license or submit HPC work. Concluding PRs means preparing their merge; no git stash or disposal of valid results is permitted.
