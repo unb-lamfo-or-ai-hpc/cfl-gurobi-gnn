@@ -308,11 +308,11 @@ class NativeSession:
             == self.identity["variable_order_sha256"],
             "Start original-model identity mismatch",
         )
-        binary = [
+        binary = {
             index
             for index, variable in enumerate(self.matrix.variables)
             if variable["domain"] == "B"
-        ]
+        }
         require(
             start["original_variable_count"] == len(self.matrix.variables),
             "Start original-variable count mismatch",
@@ -382,8 +382,7 @@ class NativeSession:
             "Partial Start changed the mathematical model",
         )
         require(
-            self.store.append({"kind": "partial_start", "record": start}, critical=True)
-            is not None,
+            self.store.append_start(start) is not None,
             "Start admission could not be retained",
         )
         self.start_installed = True
@@ -409,6 +408,7 @@ class NativeSession:
         self.phase = "native_optimize"
         self.model.optimize(observer)
         wall = time.perf_counter() - started
+        returned = time.perf_counter()
         self.store.native_returned(int(self.model.Status))
         self.phase = "native_return_and_audit"
         require(
@@ -463,6 +463,8 @@ class NativeSession:
                 identity=self.identity,
             )
             root.pop("vector", None)
+        if stage == "evaluation":
+            raw["post_optimize_audit_seconds"] = time.perf_counter() - returned
         result = {
             "schema_version": "mvp3-s1b-native-v1",
             "binding_sha256": self.store.binding_sha256,

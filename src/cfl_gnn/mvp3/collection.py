@@ -17,6 +17,7 @@ def collect_attempt(folder, *, matrix=None, policy=None):
     receipts = {}
     for name in (
         "measurement-admission",
+        "partial-start",
         "optimize.intent",
         "native-return",
         "native-result",
@@ -59,6 +60,19 @@ def collect_attempt(folder, *, matrix=None, policy=None):
             "Terminal call markers disagree",
         )
     intent, returned = "optimize.intent" in receipts, "native-return" in receipts
+    if "partial-start" in receipts:
+        starts = [
+            frame for frame in journal["frames"] if frame.get("kind") == "partial_start"
+        ]
+        record = receipts["partial-start"]["record"]
+        require(
+            len(starts) == 1
+            and starts[0].get("record_sha256")
+            == file_sha256(folder / "partial-start.json")
+            and starts[0].get("support_count") == len(record["support"])
+            and record["key"] == binding["key"],
+            "External Start record differs from its journal binding",
+        )
     require(not returned or intent, "Native return without a durable intent")
     require(
         "native-result" not in receipts or returned,

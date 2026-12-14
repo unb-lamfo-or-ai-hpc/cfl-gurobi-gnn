@@ -150,6 +150,21 @@ class AttemptStore:
             self.unsynced = 0
         return checksum
 
+    def append_start(self, record):
+        frame = {"kind": "partial_start", "record": record}
+        if len(canonical_bytes(frame)) > 512 * 1024:
+            # Large hard-instance supports exceed the individual journal frame limit.
+            sha = durable_json(
+                self.folder / "partial-start.json",
+                {"binding_sha256": self.binding_sha256, "record": record},
+            )
+            frame = {
+                "kind": "partial_start",
+                "record_sha256": sha,
+                "support_count": len(record["support"]),
+            }
+        return self.append(frame, critical=True)
+
     def put_vector(self, values, *, final=False):
         """Reserve a separate mandatory final point; never evict an earlier point."""
         if not final and self.candidates >= self.candidate_limit:
@@ -246,6 +261,7 @@ class AttemptStore:
                     name: file_sha256(self.folder / name)
                     for name in (
                         "measurement-admission.json",
+                        "partial-start.json",
                         "optimize.intent.json",
                         "native-return.json",
                         "native-result.json",
