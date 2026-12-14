@@ -8,13 +8,19 @@ stage="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
   printf '%s\n' "Install the S4 ZIP inside the dedicated project incoming directory." >&2
   exit 2
 }
-if [[ "$#" != 2 || "$1" != launch || ! "$2" =~ ^[01]$ ]]; then
-  printf '%s\n' "Usage: bash launch_s4_npad.sh launch 0|1" >&2
+if [[ "$#" != 2 || ! "$1" =~ ^(launch|recover)$ || ! "$2" =~ ^[01]$ ]]; then
+  printf '%s\n' "Usage: bash launch_s4_npad.sh launch|recover 0|1" >&2
   printf '%s\n' "Use 0 with no additional session reservation or 1 to reserve an additional slot." >&2
   exit 2
 fi
 external_sessions="$2"
 run="$base/runs/s4-pr109-20261213-01"
+original="$run"
+release=author-cli-pr109-s4-cpu-20261213-01
+if [[ "$1" == recover ]]; then
+  run="$base/runs/s4-pr109-20261213-02"
+  release=author-cli-pr109-s4-graph-recovery-02
+fi
 py="$base/runs/66f6137379c6/environment-b99fa40b5b21-01/venv/bin/python"
 operator="$stage/scripts/mvp3/run_s4_cpu.py"
 prep="$base/runs/s3-preparation"
@@ -45,8 +51,11 @@ if [[ ! -e "$run" ]]; then
     --s3b-source-zip "$base/incoming/s3b-20261213.zip"
     --account sxdsouza
     --qos preempt
-    --approval-reference author-cli-pr109-s4-cpu-20261213-01
+    --approval-reference "$release"
   )
+  if [[ "$1" == recover ]]; then
+    prepare_args+=(--recover-from "$original")
+  fi
   "$py" -I -B "$operator" prepare "${prepare_args[@]}"
 fi
 [[ -f "$run/config.json" && -f "$run/plan.json" ]] || {
@@ -56,6 +65,41 @@ fi
 if [[ -f "$run/collection.json" ]]; then
   printf 'return_file=%s\n' "$run/collection.json"
   exit
+fi
+if [[ "$1" == recover && -r /proc/2581099/cmdline ]]; then
+  original_pid=2581099
+  original_operator="$base/incoming/s4-cpu-pr109-c1564a9545f7/scripts/mvp3/run_s4_cpu.py"
+  mapfile -d '' -t prior_argv < "/proc/$original_pid/cmdline"
+  if [[ "${prior_argv[3]:-}" == "$original_operator" &&
+        "${prior_argv[4]:-}" == dispatch &&
+        "${prior_argv[5]:-}" == "$original" ]]; then
+    kill -STOP "$original_pid"
+    trap 'kill -CONT "$original_pid" 2>/dev/null || true' EXIT
+    for ((i=0; i<20; i++)); do
+      status="$(ps -p "$original_pid" -o stat=)"
+      status="${status//[[:space:]]/}"
+      if [[ "$status" == T* ]]; then break; fi
+      sleep 0.1
+    done
+    [[ "$status" == T* ]] || exit 2
+    [[ -z "$(ps --ppid "$original_pid" -o pid=)" ]] || {
+      printf '%s\n' "The original dispatcher is issuing a scheduler command. Run recovery again in a few seconds." >&2
+      exit 2
+    }
+    "$py" -I -B -c '
+import json, sys
+from pathlib import Path
+for intent in Path(sys.argv[1]).glob("*/submission-intent.json"):
+    receipt = intent.with_name("submission.json")
+    if not receipt.is_file() or not str(json.loads(receipt.read_text())["job_id"]).isdigit():
+        raise SystemExit(f"Uncertain submission: {intent.parent}")
+' "$original"
+    kill -TERM "$original_pid"
+    kill -CONT "$original_pid"
+    trap - EXIT
+    printf 'stopped_original_dispatcher=%s\n' "$original_pid"
+    sleep 1
+  fi
 fi
 log="$(mktemp "$run/dispatcher.XXXXXXXX.log")"
 dispatch_args=(

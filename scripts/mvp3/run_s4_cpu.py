@@ -33,6 +33,7 @@ from cfl_gnn.mvp3.evaluation import (
     native_start,
 )
 from cfl_gnn.mvp3.journal import durable_json, file_sha256, scan_journal
+from cfl_gnn.mvp3.matrix import streamed_identity
 from cfl_gnn.mvp3.native import NativePermit, NativeSession
 
 BUNDLE = REPO / "configs/mvp3/v1"
@@ -40,6 +41,7 @@ S3B_ARCHIVE_SHA = "be50bd7e025e110318198f5dc3718c4d1b10001fdb75b237632cb403187cc
 BINDINGS_SHA = "702484cbe44f4bdf3d797a7d79d3d9f4d896b1bfaf01df648fbec263aec245b6"
 PREFLIGHT_SHA = "d7149b4622e9a641f924a65719f61249804820c598f8b7c64ff926aaeafdffb3"
 APPROVAL = "AUTHOR_APPROVES_45_CPU_EVALUATION_CELLS_AND_DECLARED_GUROBI_SESSIONS"
+ORIGINAL_LAUNCH = "c1564a9545f7f2eddec97dced283923d62d09bf9"
 TERMINAL = {
     "BOOT_FAIL",
     "CANCELLED",
@@ -209,6 +211,13 @@ def prepare(args):
         inside(base, root if root.is_file() else root.with_suffix(root.suffix + ".gz"))
         models[alias], roots[alias] = str(model), str(root)
     source_commit, source_manifest_sha256 = source_identity()
+    previous = (
+        inside(runs, args.recover_from) if args.recover_from is not None else None
+    )
+    require(
+        previous is None or previous.parent == runs and previous != run,
+        "Recovery requires a distinct original run in the project",
+    )
     run.mkdir(mode=0o700)
     durable_json(run / "plan.json", plan)
     durable_json(
@@ -228,6 +237,7 @@ def prepare(args):
             "source_commit": source_commit,
             "source_manifest_sha256": source_manifest_sha256,
             "approval_reference": args.approval_reference,
+            "recover_from": str(previous) if previous is not None else None,
         },
     )
     print(
@@ -239,6 +249,12 @@ def prepare(args):
             }
         )
     )
+
+
+def populate_graph(matrix, identity):
+    # GraphMatrix fills its arrays only as its rows are consumed.
+    require(streamed_identity(matrix) == identity, "Graph matrix identity differs")
+    return matrix
 
 
 def guide(config, item, session, method, phases):
@@ -279,6 +295,7 @@ def guide(config, item, session, method, phases):
                 session.identity["rows"],
                 session.identity["nonzeros"],
             )
+            populate_graph(matrix, session.identity)
             arrays = encode_graph(
                 np, matrix.variables, matrix.rhs, matrix.senses, matrix.edges, root
             )
@@ -472,6 +489,87 @@ def worker(run, cell_id, expected_config_sha, expected_plan_sha):
     )
 
 
+def slurm_states(job_ids):
+    if not job_ids:
+        return {}
+    state = {}
+    for line in command(
+        "sacct", "-n", "-X", "-P", "-j", ",".join(job_ids), "-o", "JobIDRaw,State%40"
+    ).splitlines():
+        job, value = line.split("|", 1)
+        if value.strip():
+            state[job.strip()] = value.split()[0].rstrip("+")
+    return state
+
+
+def submission(folder):
+    receipt = folder / "submission.json"
+    require(
+        receipt.exists() or not (folder / "submission-intent.json").exists(),
+        f"Reconcile uncertain submission before continuing: {folder}",
+    )
+    if not receipt.exists():
+        return None
+    job = load_json(receipt)["job_id"]
+    require(re.fullmatch(r"[1-9][0-9]*", job), f"Invalid job receipt: {receipt}")
+    return job
+
+
+def recovery_selection(previous, cells):
+    """Reuse the original terminal cells and select only untouched or pre-optimize G cells."""
+    receipts = {
+        cell["cell_id"]: job
+        for cell in cells
+        if (job := submission(cell_dir(previous, cell))) is not None
+    }
+    require(len(set(receipts.values())) == len(receipts), "Duplicate original job IDs")
+    while True:
+        states = slurm_states(list(receipts.values()))
+        active = [job for job in receipts.values() if states.get(job) not in TERMINAL]
+        if not active:
+            break
+        print(json.dumps({"draining_original_jobs": active}), flush=True)
+        time.sleep(30)
+
+    selected, preserved, replaced = [], {}, {}
+    for cell in cells:
+        key = cell["cell_id"]
+        job = receipts.get(key)
+        if job is None:
+            selected.append(cell)
+            continue
+        folder = cell_dir(previous, cell)
+        error = folder / f"slurm-{job}.err"
+        attempt = folder / "attempt"
+        observed_call = any(
+            (attempt / name).exists()
+            for name in (
+                "optimize.intent.json",
+                "native-return.json",
+                "native-result.json",
+            )
+        )
+        disposition = {
+            "job_id": job,
+            "scheduler_state": states[job],
+            "directory": str(folder),
+        }
+        if (
+            cell["method"] == "G"
+            and states[job] == "FAILED"
+            and not observed_call
+            and not (folder / "metrics.json").exists()
+            and error.is_file()
+            and "ValueError: Geometria ou atributos inválidos"
+            in error.read_text(encoding="utf-8", errors="replace")
+        ):
+            selected.append(cell)
+            replaced[key] = disposition
+        else:
+            preserved[key] = disposition
+    return selected, preserved, replaced
+
+
 def dispatch(run, external_sessions, acknowledgement):
     import fcntl
 
@@ -496,61 +594,95 @@ def dispatch(run, external_sessions, acknowledgement):
         print(json.dumps({"return_file": str(run / "collection.json")}))
         return
     config_sha, plan_sha = file_sha256(config_path), file_sha256(plan_path)
-    blocks = defaultdict(list)
-    for cell in plan["cells"]:
-        blocks[cell["block"]].append(cell)
     lock_file = Path(config["base"]) / "runs" / "s4-dispatch.lock"
     with lock_file.open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        while True:
-            receipts = []
-            for cell in plan["cells"]:
-                directory = cell_dir(run, cell)
-                receipt = directory / "submission.json"
+        cells, preserved = plan["cells"], {}
+        if config.get("recover_from"):
+            previous = inside(run.parent, config["recover_from"])
+            require(
+                previous.parent == run.parent
+                and previous != run
+                and load_json(previous / "config.json")["source_commit"]
+                == ORIGINAL_LAUNCH
+                and load_json(previous / "plan.json") == plan,
+                "Original S4 source or plan differs",
+            )
+            cells, preserved, replaced = recovery_selection(previous, cells)
+            mapping_file = run / "recovery.json"
+            mapping = {
+                "original_run": str(previous),
+                "preserved": preserved,
+                "pre_optimize_replacements": replaced,
+                "new_cells": [cell["cell_id"] for cell in cells],
+            }
+            if mapping_file.exists():
                 require(
-                    receipt.exists()
-                    or not (directory / "submission-intent.json").exists(),
-                    f"Reconcile uncertain submission before continuing: {directory.name}",
+                    load_json(mapping_file) == mapping, "Recovery selection changed"
                 )
-                if receipt.exists():
-                    receipts.append((cell["cell_id"], load_json(receipt)["job_id"]))
-            ids = ",".join(job for _, job in receipts)
-            state = {}
-            if ids:
-                for line in command(
-                    "sacct", "-n", "-X", "-P", "-j", ids, "-o", "JobIDRaw,State%40"
-                ).splitlines():
-                    job, value = line.split("|", 1)
-                    if value.strip():
-                        state[job] = value.split()[0].rstrip("+")
+            else:
+                durable_json(mapping_file, mapping)
+            print(
+                json.dumps(
+                    {"recovery_cells": len(cells), "preserved_cells": len(preserved)}
+                ),
+                flush=True,
+            )
+        blocks = defaultdict(list)
+        for cell in cells:
+            blocks[cell["block"]].append(cell)
+        while True:
+            receipts = [
+                (cell["cell_id"], job)
+                for cell in cells
+                if (job := submission(cell_dir(run, cell))) is not None
+            ]
+            state = slurm_states([job for _, job in receipts])
             settled = {cell for cell, job in receipts if state.get(job) in TERMINAL}
-            if len(settled) == len(plan["cells"]):
+            if len(settled) == len(cells):
+                jobs = dict(receipts)
+                jobs.update({key: row["job_id"] for key, row in preserved.items()})
+                state.update(
+                    {
+                        row["job_id"]: row["scheduler_state"]
+                        for row in preserved.values()
+                    }
+                )
+                folders = {
+                    cell["cell_id"]: (
+                        Path(preserved[cell["cell_id"]]["directory"])
+                        if cell["cell_id"] in preserved
+                        else cell_dir(run, cell)
+                    )
+                    for cell in plan["cells"]
+                }
                 accounting = command(
                     "sacct",
                     "-n",
                     "-P",
                     "-j",
-                    ids,
+                    ",".join(jobs.values()),
                     "-o",
                     "JobIDRaw,JobName%32,State%40,ElapsedRaw,ExitCode,ReqMem,AllocCPUS,MaxRSS",
                 )
-                jobs = dict(receipts)
                 durable_json(
                     run / "collection.json",
                     {
                         "state": "scheduler_terminal",
                         "planned_cells": len(plan["cells"]),
+                        "recovery_run": bool(config.get("recover_from")),
                         "accounting_pipe_delimited": accounting,
                         "cells": [
                             {
                                 "cell_id": cell["cell_id"],
                                 "job_id": jobs[cell["cell_id"]],
                                 "scheduler_state": state[jobs[cell["cell_id"]]],
+                                "directory": str(folders[cell["cell_id"]]),
                                 "metrics_available": (
-                                    cell_dir(run, cell) / "metrics.json"
+                                    folders[cell["cell_id"]] / "metrics.json"
                                 ).is_file(),
                                 "phase_resources_available": (
-                                    cell_dir(run, cell) / "phase-resources.json"
+                                    folders[cell["cell_id"]] / "phase-resources.json"
                                 ).is_file(),
                             }
                             for cell in plan["cells"]
@@ -680,6 +812,7 @@ def main():
         installation.add_argument(f"--{name}", type=Path, required=True)
     for name in ("account", "qos", "approval-reference"):
         installation.add_argument(f"--{name}", required=True)
+    installation.add_argument("--recover-from", type=Path)
     launch = sub.add_parser("dispatch")
     launch.add_argument("run", type=Path)
     launch.add_argument("--external-sessions", type=int, required=True)

@@ -1,5 +1,6 @@
 """Offline cases for the paired CPU ledger, telemetry and large partial Starts."""
 
+import json
 import os
 import runpy
 import shutil
@@ -9,11 +10,15 @@ from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
+from unittest.mock import patch
+
+from fixtures import model
 
 from cfl_gnn.mvp3.collection import collect_attempt
 from cfl_gnn.mvp3.contract import ContractError, load_json
 from cfl_gnn.mvp3.evaluation import EvaluationStore, cpu_only, cpu_plan, native_start
 from cfl_gnn.mvp3.journal import AttemptStore, scan_journal
+from cfl_gnn.mvp3.matrix import DescriptionMatrix, streamed_identity
 from cfl_gnn.mvp3.records import _validate_start
 
 BUNDLE = Path(__file__).resolve().parents[2] / "configs/mvp3/v1"
@@ -25,6 +30,69 @@ TEST_BASH = os.environ.get("S4_TEST_BASH") or (
 
 
 class CpuEvaluationTests(unittest.TestCase):
+    def test_cpu_graph_population_walks_original_rows(self):
+        class GraphMatrixFixture(DescriptionMatrix):
+            def rows(self):
+                for row in super().rows():
+                    visited.append(row["rhs"])
+                    yield row
+
+        populate = runpy.run_path(str(OPERATOR))["populate_graph"]
+        description = model()
+        identity = streamed_identity(DescriptionMatrix(description))
+        visited = []
+        graph = GraphMatrixFixture(description)
+        self.assertIs(populate(graph, identity), graph)
+        self.assertEqual(visited, [row["rhs"] for row in description["rows"]])
+        with self.assertRaises(ContractError):
+            populate(graph, {**identity, "rows": identity["rows"] + 1})
+
+    def test_recovery_retains_solves_and_only_replaces_confirmed_graph_failures(self):
+        operator = runpy.run_path(str(OPERATOR))
+        recovery = operator["recovery_selection"]
+        plan = cpu_plan(BUNDLE)
+        cells = [
+            cell
+            for cell in plan["cells"]
+            if (cell["alias"], cell["method"])
+            in {("E14", "B"), ("E14", "R"), ("E14", "G"), ("E17", "G"), ("H0", "G")}
+        ]
+        with TemporaryDirectory() as directory:
+            run = Path(directory)
+            states = {}
+            for job, alias, method, state in (
+                ("1", "E14", "B", "COMPLETED"),
+                ("2", "E14", "R", "COMPLETED"),
+                ("3", "E14", "G", "FAILED"),
+                ("4", "E17", "G", "FAILED"),
+            ):
+                states[job] = state
+                folder = run / f"{alias}-{method}"
+                folder.mkdir()
+                (folder / "submission.json").write_text(json.dumps({"job_id": job}))
+                if method == "G":
+                    (folder / f"slurm-{job}.err").write_text(
+                        "ValueError: Geometria ou atributos inválidos", encoding="utf-8"
+                    )
+                if job == "4":
+                    (folder / "attempt").mkdir()
+                    (folder / "attempt/optimize.intent.json").touch()
+            with patch.dict(recovery.__globals__, {"slurm_states": lambda _: states}):
+                selected, preserved, replaced = recovery(run, cells)
+                self.assertEqual(
+                    [cell["cell_id"] for cell in selected],
+                    ["evaluation/E14/G", "evaluation/H0/G"],
+                )
+                self.assertEqual(
+                    set(preserved),
+                    {"evaluation/E14/B", "evaluation/E14/R", "evaluation/E17/G"},
+                )
+                self.assertEqual(replaced["evaluation/E14/G"]["job_id"], "3")
+                (run / "E14-G/submission-intent.json").touch()
+                (run / "E14-G/submission.json").unlink()
+                with self.assertRaisesRegex(ContractError, "uncertain submission"):
+                    recovery(run, cells)
+
     @unittest.skipUnless(TEST_BASH, "Requires Bash")
     def test_npad_launcher_passes_arguments_to_both_commands(self):
         with TemporaryDirectory() as directory:
