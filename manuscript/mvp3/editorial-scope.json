@@ -8,5 +8,6 @@
     "abstract",
     "Introduction including research question and objectives"
   ],
-  "current_result_source_commit": "faa99d433e70b03b00c961345a6f07ca81f60686"
+  "current_result_source_commit": "faa99d433e70b03b00c961345a6f07ca81f60686",
+  "eth_addendum_prefix_sha256": "1c3e050746960def1ee4b3d1ef333b9d638fdab59d233dd73d9eff9944c2681c"
 }

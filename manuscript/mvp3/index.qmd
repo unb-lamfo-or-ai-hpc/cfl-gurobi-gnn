@@ -52,6 +52,8 @@ The research question is: Can partial initial values predicted by a graph neural
 
 Learning to Optimize uses learned information to assist decisions within an optimization process [@bengio2021; @chen2022primer]. The acceleration, estimation and adaptation perspectives reviewed by @chen2024tutorial help distinguish a proposal that changes search guidance from one that replaces the optimizer. Here the network proposes candidate binary values; the MILP solver retains responsibility for feasibility and optimality assessment.
 
+Recent advances in AI-assisted algorithmic discovery have produced reported refutations of the Exponential Time Hypothesis through deterministic subexponential-time algorithms for 3-SAT [@openai2026eth; @claude2026sat], motivating the investigation of alternative complexity hypotheses [@mitHardnessGroup2026sh]. These developments concern worst-case asymptotic complexity. The P versus NP question remains open, and practical performance gains for capacitated facility location require empirical evidence. The present study investigates instance-dependent guidance through graph neural networks, evaluating its computational contribution through controlled comparisons of solution quality, optimality gaps, execution time, and prediction and preparation costs.
+
 The variable--constraint bipartite representation follows @gasse2019, whose network learns branching choices. The present study adapts this representation to predict values for a partial start. This use complements broader work on graph-based combinatorial reasoning [@cappart2021].
 
 ## Learned primal guidance and partial starts
