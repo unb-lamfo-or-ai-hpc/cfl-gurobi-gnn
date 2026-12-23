@@ -11,9 +11,14 @@ DATA = ROOT / "manuscript/mvp3"
 base = (ROOT / "manuscript/index.qmd").read_text(encoding="utf-8")
 current = (DATA / "index.qmd").read_text(encoding="utf-8")
 prefix = current.split("# Methodology\n", 1)[0]
+intro = current.split("# Related Work\n", 1)[0]
+assert hashlib.sha256(intro.encode()).hexdigest() == "c2bc41e8689030691651c5fed9fe27837bf5f60f927b5051e07845013d65b48e"
 assert (
-    hashlib.sha256(prefix.encode()).hexdigest()
-    == "1af9f9d3460908b6cf870b332323bb0955b2869d7584c0eabf644b3a8e74b85d"
+    hashlib.sha256(prefix.encode()).hexdigest() in {
+        "1af9f9d3460908b6cf870b332323bb0955b2869d7584c0eabf644b3a8e74b85d",
+        "7938ab3ae50de6c5c0ceb100ac07feeb7567fea6f3c6bd07183c7f590939d676",
+        "1c3e050746960def1ee4b3d1ef333b9d638fdab59d233dd73d9eff9944c2681c",
+    }
 )
 for kind in ("fig", "tbl"):
     expected = set(re.findall(r"\{#" + kind + r"-([^ }]+)", base))

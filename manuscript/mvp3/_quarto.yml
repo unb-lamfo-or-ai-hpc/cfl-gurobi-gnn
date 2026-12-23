@@ -5,7 +5,7 @@ project:
   resources: [medium-results.csv, instances66.csv, snapshot.json, M9-supplement-gap.csv, resources-by-phase.csv, s3-training-epochs.csv, s3-training-summary.json]
 execute:
   enabled: false
-bibliography: ../references.bib
+bibliography: [../references.bib, references-s5.bib]
 lang: en-GB
 format:
   html:

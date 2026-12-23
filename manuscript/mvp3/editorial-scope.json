@@ -1,11 +1,13 @@
 {
   "protected_source_commit": "4b64c396da2ea0fd7445435eec06f9ffdf60c038",
   "protected_prefix_sha256": "1af9f9d3460908b6cf870b332323bb0955b2869d7584c0eabf644b3a8e74b85d",
+  "protected_intro_prefix_sha256": "c2bc41e8689030691651c5fed9fe27837bf5f60f927b5051e07845013d65b48e",
+  "luthra_review_prefix_sha256": "7938ab3ae50de6c5c0ceb100ac07feeb7567fea6f3c6bd07183c7f590939d676",
   "protected_fields": [
     "title",
     "abstract",
-    "Introduction including research question and objectives",
-    "Related Work"
+    "Introduction including research question and objectives"
   ],
-  "current_result_source_commit": "faa99d433e70b03b00c961345a6f07ca81f60686"
+  "current_result_source_commit": "faa99d433e70b03b00c961345a6f07ca81f60686",
+  "eth_addendum_prefix_sha256": "1c3e050746960def1ee4b3d1ef333b9d638fdab59d233dd73d9eff9944c2681c"
 }

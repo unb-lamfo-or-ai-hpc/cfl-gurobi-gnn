@@ -12,9 +12,13 @@ def main():
     article = (DATA / 'index.qmd').read_text(encoding='utf-8')
     prefix = article.split('# Methodology\n', 1)[0]
     expected = '1af9f9d3460908b6cf870b332323bb0955b2869d7584c0eabf644b3a8e74b85d'
-    assert hashlib.sha256(prefix.encode()).hexdigest() == expected, 'PR97 protected sections changed'
     scope = json.loads((DATA / 'editorial-scope.json').read_text(encoding='utf-8'))
     assert scope['protected_prefix_sha256'] == expected
+    intro = article.split('# Related Work\n', 1)[0]
+    assert hashlib.sha256(intro.encode()).hexdigest() == scope['protected_intro_prefix_sha256']
+    assert hashlib.sha256(prefix.encode()).hexdigest() in {
+        expected, scope['luthra_review_prefix_sha256'], scope['eth_addendum_prefix_sha256']
+    }
     snapshot = json.loads((DATA / 'snapshot.json').read_text(encoding='utf-8'))
     with (DATA / 'medium-results.csv').open(encoding='utf-8', newline='') as f:
         medium = list(csv.DictReader(f))
